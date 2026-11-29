@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using X20Ctl.Zone.Community;
 
@@ -66,7 +67,8 @@ public sealed class CreatorProfileDialog : Grid
             return false;
         }
 
-        _statusText.Text = "Disarming and uploading avatar...";
+        _statusText.Text = "Preparing and uploading avatar...";
+        bytes = await Task.Run(() => NormalizeAvatarBytes(bytes, isGif));
         var res = await _client.UpdateProfileAsync(pfpBytes: bytes, pfpDeclaredType: isGif ? "gif" : "image");
         if (res.Ok && res.Data != null)
         {
@@ -78,6 +80,74 @@ public sealed class CreatorProfileDialog : Grid
         }
         _statusText.Text = res.Error ?? "Avatar upload failed.";
         return false;
+    }
+
+    private static byte[] NormalizeAvatarBytes(byte[] rawBytes, bool isGif)
+    {
+        const int maxDim = 64;
+        const int maxFrames = 40;
+        const int maxBytes = 900_000;
+        try
+        {
+            using var ms = new MemoryStream(rawBytes);
+            if (!isGif)
+            {
+                var dec = new PngBitmapDecoder(ms, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                if (dec.Frames.Count == 0) return rawBytes;
+                var frame = dec.Frames[0];
+                if (frame.PixelWidth <= maxDim && frame.PixelHeight <= maxDim && rawBytes.Length <= maxBytes)
+                    return rawBytes;
+                double scale = Math.Min((double)maxDim / frame.PixelWidth, (double)maxDim / frame.PixelHeight);
+                int w = Math.Max(1, (int)Math.Round(frame.PixelWidth * scale));
+                int h = Math.Max(1, (int)Math.Round(frame.PixelHeight * scale));
+                var scaled = RenderScaledFrame(frame, w, h);
+                var enc = new PngBitmapEncoder();
+                enc.Frames.Add(BitmapFrame.Create(scaled));
+                using var outMs = new MemoryStream();
+                enc.Save(outMs);
+                return outMs.ToArray();
+            }
+
+            var gifDec = new GifBitmapDecoder(ms, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+            if (gifDec.Frames.Count == 0) return rawBytes;
+            int srcW = gifDec.Frames[0].PixelWidth;
+            int srcH = gifDec.Frames[0].PixelHeight;
+            if (srcW <= maxDim && srcH <= maxDim && gifDec.Frames.Count <= maxFrames && rawBytes.Length <= maxBytes)
+                return rawBytes;
+
+            double gScale = Math.Min(1.0, Math.Min((double)maxDim / Math.Max(1, srcW), (double)maxDim / Math.Max(1, srcH)));
+            int dstW = Math.Max(1, (int)Math.Round(srcW * gScale));
+            int dstH = Math.Max(1, (int)Math.Round(srcH * gScale));
+            int count = gifDec.Frames.Count;
+            int step = Math.Max(1, (int)Math.Ceiling(count / (double)maxFrames));
+
+            var gifEnc = new GifBitmapEncoder();
+            for (int i = 0; i < count && gifEnc.Frames.Count < maxFrames; i += step)
+            {
+                var scaled = RenderScaledFrame(gifDec.Frames[i], dstW, dstH);
+                gifEnc.Frames.Add(BitmapFrame.Create(scaled));
+            }
+            using var gifOut = new MemoryStream();
+            gifEnc.Save(gifOut);
+            return gifOut.ToArray();
+        }
+        catch
+        {
+            return rawBytes;
+        }
+    }
+
+    private static BitmapSource RenderScaledFrame(BitmapSource source, int width, int height)
+    {
+        var dv = new DrawingVisual();
+        using (var dc = dv.RenderOpen())
+        {
+            dc.DrawImage(source, new Rect(0, 0, width, height));
+        }
+        var rtb = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        rtb.Render(dv);
+        rtb.Freeze();
+        return rtb;
     }
 
     public async Task EquipBadgeAsync(string badgeId)
