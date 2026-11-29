@@ -157,7 +157,7 @@ Official builds from [**Release V0.027**](https://github.com/AmjadAAYD/x20ctl/re
 
 - **Special thanks to Kiin from Team EasySMX** for supplying a free X20 Pro controller.
 - **Thanks to [Edgard (edgardmessias)](https://github.com/edgardmessias)** for decoding the X10 Bluetooth protocol in [EasyGamepad](https://github.com/edgardmessias/easygamepad).
-- **Thanks to [Murphy605](https://github.com/Murphy605)** for the EasySMX D10 Direct USB and 6-axis motion protocol (`EP81`/`EP83`/`EP02` and `C0/5A` + `C0/5C` receiver interface) in [PadLab](https://github.com/Murphy605/PadLab) (GPL-3.0).
+- **Special thanks to [Murphy605](https://github.com/Murphy605):** EasySMX D10 Direct USB and 6-axis motion support (`EP81`/`EP83`/`EP02` and `C0/5A` + `C0/5C` receiver interface) is highly inspired by his [PadLab](https://github.com/Murphy605/PadLab) project (GPL-3.0).
 - **Thanks to [Monratis](https://github.com/Monratis)** for resolving simultaneous mouse/gamepad focus and testing X20 Pro hardware support.
 - **Thanks to [shazzaam7](https://github.com/shazzaam7)** for audio-reactive RGB envelope design inspiration from [DualSenseClient](https://github.com/DualSenseClient/DualSenseClient) (GPL-3.0).
 - **Thanks to [hifihedgehog](https://github.com/hifihedgehog)** for external profile import UX inspiration from [PadForge](https://github.com/hifihedgehog/PadForge).

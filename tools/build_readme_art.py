@@ -1073,11 +1073,12 @@ def _render_local_first(y0: float, total_h: int, softboxes: list[_Softbox], beam
 
 
 def _render_credits(y0: float, total_h: int, softboxes: list[_Softbox], beams: list[str]) -> tuple[str, int]:
-    h = 186
+    h = 208
     defs_bg, bg_g = _obsidian_bg(0, y0, W, h, total_h, softboxes, beams, "c_credits")
     style = f".s{{font-family:{FONT_SANS}}}.m{{font-family:{FONT_MONO}}}"
     lines = [
         ("Kiin & Team EasySMX:", "Special thanks for supplying an EasySMX X20 Pro to turn protocol guesses into verified hardware support."),
+        ("Murphy605 (PadLab):", "Special thanks to Murphy605 - EasySMX D10 Direct USB & 6-axis motion support is highly inspired by PadLab."),
         ("Edgard (edgardmessias):", "Thanks for decoding the X10 Bluetooth protocol in EasyGamepad; X10 read-back builds on his work."),
         ("Monratis:", "Thanks for resolving simultaneous mouse/gamepad focus and testing X20 Pro support on physical hardware."),
         ("Design & input inspiration:", "Console layout inspired by ApexSenseBridge (Kayn arts); mouse defaults inspired by Gopher360."),
@@ -1240,7 +1241,7 @@ def generate_all(tag: str, social_preview: bool = False) -> list[Path]:
         ("re_links", 52),
         ("local_first", 186),
         ("local_links", 52),
-        ("credits", 186),
+        ("credits", 208),
         ("cred_links", 52),
         ("license_note", 64),
         ("lic_links", 52),
