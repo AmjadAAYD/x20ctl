@@ -1535,7 +1535,7 @@ def generate_all(tag: str, social_preview: bool = False) -> list[Path]:
         beams,
         [
             ("EasyGamepad", "EasyGamepad", False),
-            ("Monratis", "Monratis", False),
+            ("PadLab", "PadLab", False),
             ("ApexSenseBridge", "ApexSenseBridge", False),
             ("Support on Ko-fi", "Support on Ko-fi", False),
         ],
