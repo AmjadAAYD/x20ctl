@@ -56,9 +56,9 @@ CONTROLLERS_LINEUP = [
     ("X20", CTRL_DIR / "x20/native/front-full.png", "Verified", "#22C55E", True),
     ("X20 Pro", CTRL_DIR / "x20_pro/native/front-full.png", "Full + RGB", "#22C55E", True),
     ("X15", CTRL_DIR / "x15/native/front-full.png", "PC Mode", "#60A5FA", False),
-    ("X10", CTRL_DIR / "x10/native/front-full.png", "BLE Read", "#F59E0B", False),
+    ("X10", CTRL_DIR / "x10/native/front-full.png", "Native BLE", "#22C55E", True),
     ("X05 Pro", CTRL_DIR / "x05_pro/native/front-full.png", "PC Mode", "#60A5FA", False),
-    ("D10", CTRL_DIR / "d10/native/front-full.png", "PC Mode", "#60A5E5", False),
+    ("D10", CTRL_DIR / "d10/native/front-full.png", "USB + Gyro", "#22C55E", True),
     ("Dune 8K", CTRL_DIR / "dune/native/front-full.png", "PC Mode", "#60A5FA", False),
 ]
 
@@ -857,11 +857,11 @@ def _render_models(y0: float, total_h: int, softboxes: list[_Softbox], beams: li
     # Bottom table covering honest capability matrix
     rows = [
         ("EasySMX X20", "Buttons, curves, macros (M1-M4), vibration + PC Mode", "Verified BLE GATT", "#22C55E"),
-        ("EasySMX X20 Pro", "Full on-device + 4-motor RGB + 160x80 screen + Dongle/BLE + PC Mode", "Verified BLE + USB", "#22C55E"),
+        ("EasySMX X20 Pro", "Full on-device + 4-motor vibe, RGB & 160x80 screen + Dongle/BLE", "Verified BLE + USB", "#22C55E"),
         ("EasySMX X15", "Read-only preview + Full Windows/Linux PC Mode", "PC Mode", "#60A5FA"),
-        ("EasySMX X10", "Experimental KRLY BLE read (from EasyGamepad) + PC Mode", "Unverified BLE", "#F59E0B"),
+        ("EasySMX X10", "Native BLE buttons, curves, macros, turbo, dual motors & cal + PC Mode", "Native BLE GATT", "#22C55E"),
         ("EasySMX X05 Pro", "Read-only preview + DInput recognition helper + PC Mode", "PC Mode", "#60A5FA"),
-        ("EasySMX D10", "Read-only preview + Full PC Mode curves, keyboard & mouse", "PC Mode", "#60A5FA"),
+        ("EasySMX D10", "Direct USB buttons, curves, macros, vibe & 6-axis gyro + PC Mode", "Native USB + Gyro", "#22C55E"),
         ("EasySMX Dune 8K", "4-motor haptic visual + M1-M4 layout + PC Mode (native unverified)", "PC Mode", "#60A5FA"),
     ]
     tbl_y = 258
@@ -1628,7 +1628,7 @@ def generate_all(tag: str, social_preview: bool = False) -> list[Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build full-page Obsidian Hardware Showroom README artwork.")
-    parser.add_argument("--tag", default="v0.026", help="Release tag (e.g. v0.026)")
+    parser.add_argument("--tag", default="v0.027", help="Release tag (e.g. v0.027)")
     parser.add_argument("--social-preview", action="store_true", help="Also render assets/social-preview.png (1280x640)")
     args = parser.parse_args()
     written = generate_all(args.tag, social_preview=args.social_preview)
