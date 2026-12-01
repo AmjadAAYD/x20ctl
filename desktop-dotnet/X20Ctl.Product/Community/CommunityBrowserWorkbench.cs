@@ -1077,15 +1077,24 @@ public sealed class CommunityBrowserWorkbench
         voteBtn.Tag = $"vote:{item.Id}";
         voteBtn.Click += async (_, _) =>
         {
-            item.Upvotes += 1;
-            voteBtn.Content = $"▲ {item.Upvotes}";
-            var r = await _client.VoteItemAsync(item.Id, 1);
-            if (r.Ok) await RefreshAsync();
-            else
+            voteBtn.IsEnabled = false;
+            try
             {
-                item.Upvotes = Math.Max(0, item.Upvotes - 1);
-                voteBtn.Content = $"▲ {item.Upvotes}";
-                _statusLine.Text = r.Error ?? "Sign in first to upvote.";
+                var r = await _client.VoteItemAsync(item.Id, 1);
+                if (r.Ok && r.Data != null)
+                {
+                    item.Upvotes = r.Data.Upvotes;
+                    voteBtn.Content = $"▲ {item.Upvotes}";
+                    await RefreshAsync();
+                }
+                else
+                {
+                    _statusLine.Text = r.Error ?? "Sign in first to upvote.";
+                }
+            }
+            finally
+            {
+                voteBtn.IsEnabled = true;
             }
         };
         DockPanel.SetDock(voteBtn, Dock.Right);
@@ -1114,16 +1123,22 @@ public sealed class CommunityBrowserWorkbench
         installBtn.Margin = new Thickness(0, 0, 6, 0);
         installBtn.Click += async (_, _) =>
         {
-            item.Installs += 1;
-            installsChipText.Text = $"\u2B07 {item.Installs} {(item.Installs == 1 ? "install" : "installs")}";
-            var updated = await _client.RecordInstallAsync(item.Id);
-            if (updated != null)
+            installBtn.IsEnabled = false;
+            try
             {
-                item.Installs = updated.Installs;
-                installsChipText.Text = $"\u2B07 {item.Installs} {(item.Installs == 1 ? "install" : "installs")}";
+                var updated = await _client.RecordInstallAsync(item.Id);
+                if (updated != null)
+                {
+                    item.Installs = updated.Installs;
+                    installsChipText.Text = $"\u2B07 {item.Installs} {(item.Installs == 1 ? "install" : "installs")}";
+                }
+                InstallItemRequested?.Invoke(item, Array.Empty<string>());
+                _statusLine.Text = $"Installed '{item.Title}' ({item.Installs} {(item.Installs == 1 ? "install" : "installs")}).";
             }
-            InstallItemRequested?.Invoke(item, Array.Empty<string>());
-            _statusLine.Text = $"Installed '{item.Title}' ({item.Installs} {(item.Installs == 1 ? "install" : "installs")}).";
+            finally
+            {
+                installBtn.IsEnabled = true;
+            }
         };
         var inspectBtn = CommunityUI.RectButton("Inspect", RectBtnKind.Secondary, 28, 11.5);
         inspectBtn.Margin = new Thickness(0, 0, 6, 0);
@@ -1532,17 +1547,6 @@ public sealed class CommunityBrowserWorkbench
             var r = await _client.ToggleWatchAsync(targetUid);
             return r.Ok ? r.Data : (profile.IsWatching, profile.WatchersCount);
         };
-        card.MessageCreatorRequested += target =>
-        {
-            CloseModal();
-            _subTab = "lounge";
-            _filterUid = null;
-            RebuildTopTabs();
-            var chat = EnsureChatWorkbench();
-            ShowChatInWorkspace(chat);
-            chat.StartPolling();
-            _ = chat.OpenDirectMessageAsync(target);
-        };
         card.FilterByCreatorRequested += targetUid =>
         {
             _filterUid = targetUid;
@@ -1811,22 +1815,6 @@ public sealed class CommunityBrowserWorkbench
                 var member = m;
                 var row = new DockPanel();
                 var actions = new StackPanel { Orientation = Orientation.Horizontal };
-                if (member.Uid != _client.Identity.Uid)
-                {
-                    var dmBtn = CommunityUI.RectButton("Message", RectBtnKind.Primary, 26, 11);
-                    dmBtn.Margin = new Thickness(0, 0, 6, 0);
-                    dmBtn.Click += (_, _) =>
-                    {
-                        CloseModal();
-                        _subTab = "lounge";
-                        RebuildTopTabs();
-                        var chat = EnsureChatWorkbench();
-                        ShowChatInWorkspace(chat);
-                        chat.StartPolling();
-                        _ = chat.OpenDirectMessageAsync(member);
-                    };
-                    actions.Children.Add(dmBtn);
-                }
                 var profBtn = CommunityUI.RectButton("Profile", RectBtnKind.Secondary, 26, 11);
                 profBtn.Click += async (_, _) => await ShowCreatorCardAsync(member);
                 actions.Children.Add(profBtn);

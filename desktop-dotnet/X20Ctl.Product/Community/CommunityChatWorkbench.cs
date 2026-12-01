@@ -380,26 +380,6 @@ public sealed class CommunityChatWorkbench : Grid
             };
             _channelsStack.Children.Add(btn);
         }
-
-        _channelsStack.Children.Add(Kit.Text("DIRECT MESSAGES", 10, "DS.AccentHi", FontWeights.Bold)
-            .Also(t => t.Margin = new Thickness(4, 14, 0, 6)));
-
-        if (peers.Count == 0)
-        {
-            _channelsStack.Children.Add(Kit.Text("Click any member on the right to start a DM.", 11, "DS.TextMuted")
-                .Also(t => { t.TextWrapping = TextWrapping.Wrap; t.Margin = new Thickness(4, 2, 4, 0); }));
-        }
-        else
-        {
-            foreach (var peer in peers)
-            {
-                bool active = _activeChannel == "dm" && _activePeerUid == peer.Uid;
-                var row = BuildSidebarMemberBtn(peer, active);
-                var captured = peer;
-                row.Click += async (_, _) => await OpenDirectMessageAsync(captured);
-                _channelsStack.Children.Add(row);
-            }
-        }
     }
 
     private Button BuildSidebarMemberBtn(CreatorProfile peer, bool active)

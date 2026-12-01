@@ -116,12 +116,6 @@ public sealed class CreatorHoverCard : Border
         var actions = new StackPanel { Orientation = Orientation.Horizontal };
         if (!isSelf)
         {
-            var msgBtn = CommunityUI.RectButton("Message", RectBtnKind.Primary, 32, 12);
-            msgBtn.Tag = "creator:message";
-            msgBtn.Margin = new Thickness(0, 0, 8, 0);
-            msgBtn.Click += (_, _) => MessageCreatorRequested?.Invoke(creator);
-            actions.Children.Add(msgBtn);
-
             var watchBtn = CommunityUI.RectButton(creator.IsWatching ? "Watching Maker" : "Watch Maker", creator.IsWatching ? RectBtnKind.Primary : RectBtnKind.Secondary, 32, 12);
             watchBtn.Margin = new Thickness(0, 0, 8, 0);
             watchBtn.Click += async (_, _) =>
