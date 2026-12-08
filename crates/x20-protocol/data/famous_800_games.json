@@ -1,0 +1,8701 @@
+[
+  {
+    "id": "elden-ring",
+    "title": "ELDEN RING",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "eldenring",
+      "er",
+      "elden"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dark-souls",
+    "title": "Dark Souls",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "darksouls",
+      "ds"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dark-souls-ii",
+    "title": "Dark Souls II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "darksoulsii",
+      "dsi"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dark-souls-iii",
+    "title": "Dark Souls III",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "darksoulsiii",
+      "dsi"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "bloodborne",
+    "title": "Bloodborne",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "bloodborne"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "sekiro-shadows-die-twice",
+    "title": "Sekiro Shadows Die Twice",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "sekiroshadowsdietwice",
+      "ssdt"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "demon-s-souls",
+    "title": "Demon's Souls",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "demonssouls",
+      "ds"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "lies-of-p",
+    "title": "Lies of P",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "liesofp",
+      "lop"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "nioh",
+    "title": "Nioh",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "nioh"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "nioh-2",
+    "title": "Nioh 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "nioh2",
+      "n2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "wo-long-fallen-dynasty",
+    "title": "Wo Long Fallen Dynasty",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "wolongfallendynasty",
+      "wlfd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "black-myth-wukong",
+    "title": "Black Myth Wukong",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "blackmythwukong",
+      "bmw",
+      "wukong",
+      "blackmyth"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-witcher-3-wild-hunt",
+    "title": "The Witcher 3 Wild Hunt",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "thewitcher3wildhunt",
+      "tw3wh",
+      "witcher3",
+      "tw3",
+      "w3"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-witcher-2-assassins-of-kings",
+    "title": "The Witcher 2 Assassins of Kings",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "thewitcher2assassinsofkings",
+      "tw2aok"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "cyberpunk-2077",
+    "title": "Cyberpunk 2077",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "cyberpunk2077",
+      "c2",
+      "cp2077",
+      "cyberpunk"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dragon-s-dogma",
+    "title": "Dragon's Dogma",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "dragonsdogma",
+      "dd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dragon-s-dogma-2",
+    "title": "Dragon's Dogma 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "dragonsdogma2",
+      "dd2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "monster-hunter-world",
+    "title": "Monster Hunter World",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "monsterhunterworld",
+      "mhw"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "monster-hunter-rise",
+    "title": "Monster Hunter Rise",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "monsterhunterrise",
+      "mhr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "monster-hunter-wilds",
+    "title": "Monster Hunter Wilds",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "monsterhunterwilds",
+      "mhw",
+      "mhwilds"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "diablo-ii-resurrected",
+    "title": "Diablo II Resurrected",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "diabloiiresurrected",
+      "dir"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "diablo-iii",
+    "title": "Diablo III",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "diabloiii",
+      "di"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "diablo-iv",
+    "title": "Diablo IV",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "diabloiv",
+      "di"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "path-of-exile",
+    "title": "Path of Exile",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "pathofexile",
+      "poe"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "path-of-exile-2",
+    "title": "Path of Exile 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "pathofexile2",
+      "poe2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "grim-dawn",
+    "title": "Grim Dawn",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "grimdawn",
+      "gd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "last-epoch",
+    "title": "Last Epoch",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "lastepoch",
+      "le"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "torchlight-ii",
+    "title": "Torchlight II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "torchlightii",
+      "ti"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "titan-quest",
+    "title": "Titan Quest",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "titanquest",
+      "tq"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "god-of-war",
+    "title": "God of War",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "godofwar",
+      "gow"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "god-of-war-ragnarok",
+    "title": "God of War Ragnarok",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "godofwarragnarok",
+      "gowr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "ghost-of-tsushima",
+    "title": "Ghost of Tsushima",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "ghostoftsushima",
+      "got"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "horizon-zero-dawn",
+    "title": "Horizon Zero Dawn",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "horizonzerodawn",
+      "hzd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "horizon-forbidden-west",
+    "title": "Horizon Forbidden West",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "horizonforbiddenwest",
+      "hfw"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "final-fantasy-xvi",
+    "title": "Final Fantasy XVI",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "finalfantasyxvi",
+      "ffx"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "final-fantasy-vii-remake",
+    "title": "Final Fantasy VII Remake",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "finalfantasyviiremake",
+      "ffvr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "final-fantasy-vii-rebirth",
+    "title": "Final Fantasy VII Rebirth",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "finalfantasyviirebirth",
+      "ffvr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "kingdom-hearts-iii",
+    "title": "Kingdom Hearts III",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "kingdomheartsiii",
+      "khi"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "nier-automata",
+    "title": "NieR Automata",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "nierautomata",
+      "na"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "nier-replicant",
+    "title": "NieR Replicant",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "nierreplicant",
+      "nr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "scarlet-nexus",
+    "title": "Scarlet Nexus",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "scarletnexus",
+      "sn"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "tales-of-arise",
+    "title": "Tales of Arise",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "talesofarise",
+      "toa"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "tales-of-berseria",
+    "title": "Tales of Berseria",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "talesofberseria",
+      "tob"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "ys-viii-lacrimosa-of-dana",
+    "title": "Ys VIII Lacrimosa of Dana",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "ysviiilacrimosaofdana",
+      "yvlod"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "ys-ix-monstrum-nox",
+    "title": "Ys IX Monstrum Nox",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "ysixmonstrumnox",
+      "yimn"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "code-vein",
+    "title": "Code Vein",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "codevein",
+      "cv"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-surge",
+    "title": "The Surge",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "thesurge",
+      "ts"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-surge-2",
+    "title": "The Surge 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "thesurge2",
+      "ts2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "lords-of-the-fallen",
+    "title": "Lords of the Fallen",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "lordsofthefallen",
+      "lotf"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "remnant-from-the-ashes",
+    "title": "Remnant From the Ashes",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "remnantfromtheashes",
+      "rfta"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "remnant-ii",
+    "title": "Remnant II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "remnantii",
+      "ri"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "mortal-shell",
+    "title": "Mortal Shell",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "mortalshell",
+      "ms"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "thymesia",
+    "title": "Thymesia",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "thymesia"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "steelrising",
+    "title": "Steelrising",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "steelrising"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "asterigos-curse-of-the-stars",
+    "title": "Asterigos Curse of the Stars",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "asterigoscurseofthestars",
+      "acots"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "flintlock-the-siege-of-dawn",
+    "title": "Flintlock The Siege of Dawn",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "flintlockthesiegeofdawn",
+      "ftsod"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "another-crab-s-treasure",
+    "title": "Another Crab's Treasure",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "anothercrabstreasure",
+      "act"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "mass-effect-legendary-edition",
+    "title": "Mass Effect Legendary Edition",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "masseffectlegendaryedition",
+      "mele"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "mass-effect-2",
+    "title": "Mass Effect 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "masseffect2",
+      "me2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "mass-effect-3",
+    "title": "Mass Effect 3",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "masseffect3",
+      "me3"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dragon-age-origins",
+    "title": "Dragon Age Origins",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "dragonageorigins",
+      "dao"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dragon-age-inquisition",
+    "title": "Dragon Age Inquisition",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "dragonageinquisition",
+      "dai"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "dragon-age-the-veilguard",
+    "title": "Dragon Age The Veilguard",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "dragonagetheveilguard",
+      "datv"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "starfield",
+    "title": "Starfield",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "starfield"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "fallout-4",
+    "title": "Fallout 4",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "fallout4",
+      "f4"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "fallout-new-vegas",
+    "title": "Fallout New Vegas",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "falloutnewvegas",
+      "fnv"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "fallout-3",
+    "title": "Fallout 3",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "fallout3",
+      "f3"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-elder-scrolls-v-skyrim",
+    "title": "The Elder Scrolls V Skyrim",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "theelderscrollsvskyrim",
+      "tesvs"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "the-elder-scrolls-iv-oblivion",
+    "title": "The Elder Scrolls IV Oblivion",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "theelderscrollsivoblivion",
+      "tesio"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "morrowind",
+    "title": "Morrowind",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "morrowind"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "baldur-s-gate-3",
+    "title": "Baldur's Gate 3",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "baldursgate3",
+      "bg3"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "divinity-original-sin-2",
+    "title": "Divinity Original Sin 2",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "divinityoriginalsin2",
+      "dos2"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "divinity-original-sin",
+    "title": "Divinity Original Sin",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "divinityoriginalsin",
+      "dos"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "pillars-of-eternity",
+    "title": "Pillars of Eternity",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "pillarsofeternity",
+      "poe"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "mount-blade-ii-bannerlord",
+    "title": "Mount & Blade II Bannerlord",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "mountbladeiibannerlord",
+      "mbib"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "kingdom-come-deliverance",
+    "title": "Kingdom Come Deliverance",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "kingdomcomedeliverance",
+      "kcd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "kingdom-come-deliverance-ii",
+    "title": "Kingdom Come Deliverance II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "kingdomcomedeliveranceii",
+      "kcdi"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "outward",
+    "title": "Outward",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "outward"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "greedfall",
+    "title": "GreedFall",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "greedfall"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "vampyr",
+    "title": "Vampyr",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "vampyr"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "banishers-ghosts-of-new-eden",
+    "title": "Banishers Ghosts of New Eden",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "banishersghostsofneweden",
+      "bgone"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "atlas-fallen",
+    "title": "Atlas Fallen",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "atlasfallen",
+      "af"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "immortal-unchained",
+    "title": "Immortal Unchained",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "immortalunchained",
+      "iu"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "elex",
+    "title": "Elex",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "elex"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "elex-ii",
+    "title": "Elex II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "elexii",
+      "ei"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "risen",
+    "title": "Risen",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "risen"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "gothic",
+    "title": "Gothic",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "gothic"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "gothic-ii",
+    "title": "Gothic II",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "gothicii",
+      "gi"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "kena-bridge-of-spirits",
+    "title": "Kena Bridge of Spirits",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "kenabridgeofspirits",
+      "kbos"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "hogwarts-legacy",
+    "title": "Hogwarts Legacy",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "hogwartslegacy",
+      "hl"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "fable-anniversary",
+    "title": "Fable Anniversary",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "fableanniversary",
+      "fa"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "jade-empire",
+    "title": "Jade Empire",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "jadeempire",
+      "je"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "crosscode",
+    "title": "CrossCode",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "crosscode"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "tunic",
+    "title": "Tunic",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "tunic"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "death-s-door",
+    "title": "Death's Door",
+    "genre": "Action RPG",
+    "recommended_profile": "Action RPG Balanced",
+    "aliases": [
+      "deathsdoor",
+      "dd"
+    ],
+    "accent_hex": "#E5A952"
+  },
+  {
+    "id": "call-of-duty-black-ops-6",
+    "title": "Call of Duty Black Ops 6",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutyblackops6",
+      "codbo6",
+      "bo6"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "call-of-duty-modern-warfare-iii",
+    "title": "Call of Duty Modern Warfare III",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutymodernwarfareiii",
+      "codmwi",
+      "mw3",
+      "mwiii",
+      "cod"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "call-of-duty-modern-warfare-ii",
+    "title": "Call of Duty Modern Warfare II",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutymodernwarfareii",
+      "codmwi"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "call-of-duty-warzone",
+    "title": "Call of Duty Warzone",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutywarzone",
+      "codw",
+      "wz",
+      "warzone"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "call-of-duty-black-ops-iii",
+    "title": "Call of Duty Black Ops III",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutyblackopsiii",
+      "codboi"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "call-of-duty-world-at-war",
+    "title": "Call of Duty World at War",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "callofdutyworldatwar",
+      "codwaw"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "apex-legends",
+    "title": "Apex Legends",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "apexlegends",
+      "al"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "titanfall-2",
+    "title": "Titanfall 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "titanfall2",
+      "t2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "titanfall",
+    "title": "Titanfall",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "titanfall"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "counter-strike-2",
+    "title": "Counter-Strike 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "counterstrike2",
+      "c2",
+      "cs2",
+      "csgo",
+      "counterstrike"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "valorant",
+    "title": "Valorant",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "valorant"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "overwatch-2",
+    "title": "Overwatch 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "overwatch2",
+      "o2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "halo-infinite",
+    "title": "Halo Infinite",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "haloinfinite",
+      "hi"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "halo-the-master-chief-collection",
+    "title": "Halo The Master Chief Collection",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "halothemasterchiefcollection",
+      "htmcc"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "halo-reach",
+    "title": "Halo Reach",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "haloreach",
+      "hr"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "halo-3",
+    "title": "Halo 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "halo3",
+      "h3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "doom-eternal",
+    "title": "Doom Eternal",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "doometernal",
+      "de"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "doom-2016",
+    "title": "Doom 2016",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "doom2016",
+      "d2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "doom-the-dark-ages",
+    "title": "Doom The Dark Ages",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "doomthedarkages",
+      "dtda"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "quake",
+    "title": "Quake",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "quake"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "quake-champions",
+    "title": "Quake Champions",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "quakechampions",
+      "qc"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "ultrakill",
+    "title": "Ultrakill",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "ultrakill"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "dusk",
+    "title": "Dusk",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "dusk"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "turbo-overkill",
+    "title": "Turbo Overkill",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "turbooverkill",
+      "to"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "prodeus",
+    "title": "Prodeus",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "prodeus"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "borderlands-2",
+    "title": "Borderlands 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "borderlands2",
+      "b2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "borderlands-3",
+    "title": "Borderlands 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "borderlands3",
+      "b3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "borderlands",
+    "title": "Borderlands",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "borderlands"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "tiny-tina-s-wonderlands",
+    "title": "Tiny Tina's Wonderlands",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "tinytinaswonderlands",
+      "ttw"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "destiny-2",
+    "title": "Destiny 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "destiny2",
+      "d2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "the-finals",
+    "title": "The Finals",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "thefinals",
+      "tf"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "xdefiant",
+    "title": "XDefiant",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "xdefiant"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlefield-2042",
+    "title": "Battlefield 2042",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlefield2042",
+      "b2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlefield-v",
+    "title": "Battlefield V",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlefieldv",
+      "bv"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlefield-1",
+    "title": "Battlefield 1",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlefield1",
+      "b1"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlefield-4",
+    "title": "Battlefield 4",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlefield4",
+      "b4"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlefield-3",
+    "title": "Battlefield 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlefield3",
+      "b3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "battlebit-remastered",
+    "title": "BattleBit Remastered",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "battlebitremastered",
+      "br"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "metro-exodus",
+    "title": "Metro Exodus",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "metroexodus",
+      "me"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "metro-last-light",
+    "title": "Metro Last Light",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "metrolastlight",
+      "mll"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "metro-2033-redux",
+    "title": "Metro 2033 Redux",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "metro2033redux",
+      "m2r"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "s-t-a-l-k-e-r-2-heart-of-chornobyl",
+    "title": "S.T.A.L.K.E.R. 2 Heart of Chornobyl",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "stalker2heartofchornobyl",
+      "s2hoc"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "bioshock-infinite",
+    "title": "BioShock Infinite",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "bioshockinfinite",
+      "bi"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "bioshock",
+    "title": "BioShock",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "bioshock"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "bioshock-2",
+    "title": "BioShock 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "bioshock2",
+      "b2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "prey",
+    "title": "Prey",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "prey"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "dishonored",
+    "title": "Dishonored",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "dishonored"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "dishonored-2",
+    "title": "Dishonored 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "dishonored2",
+      "d2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "deathloop",
+    "title": "Deathloop",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "deathloop"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "wolfenstein-ii-the-new-colossus",
+    "title": "Wolfenstein II The New Colossus",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "wolfensteiniithenewcolossus",
+      "witnc"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "wolfenstein-the-new-order",
+    "title": "Wolfenstein The New Order",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "wolfensteintheneworder",
+      "wtno"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "wolfenstein-the-old-blood",
+    "title": "Wolfenstein The Old Blood",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "wolfensteintheoldblood",
+      "wtob"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "far-cry-6",
+    "title": "Far Cry 6",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "farcry6",
+      "fc6"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "far-cry-5",
+    "title": "Far Cry 5",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "farcry5",
+      "fc5"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "far-cry-4",
+    "title": "Far Cry 4",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "farcry4",
+      "fc4"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "far-cry-3",
+    "title": "Far Cry 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "farcry3",
+      "fc3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "far-cry-2",
+    "title": "Far Cry 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "farcry2",
+      "fc2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "crysis-remastered",
+    "title": "Crysis Remastered",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "crysisremastered",
+      "cr"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "crysis-2",
+    "title": "Crysis 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "crysis2",
+      "c2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "crysis-3",
+    "title": "Crysis 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "crysis3",
+      "c3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "half-life-2",
+    "title": "Half-Life 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "halflife2",
+      "h2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "half-life-alyx",
+    "title": "Half-Life Alyx",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "halflifealyx",
+      "ha"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "black-mesa",
+    "title": "Black Mesa",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "blackmesa",
+      "bm"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "portal",
+    "title": "Portal",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "portal"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "portal-2",
+    "title": "Portal 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "portal2",
+      "p2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "left-4-dead-2",
+    "title": "Left 4 Dead 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "left4dead2",
+      "l4d2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "back-4-blood",
+    "title": "Back 4 Blood",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "back4blood",
+      "b4b"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "payday-2",
+    "title": "Payday 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "payday2",
+      "p2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "payday-3",
+    "title": "Payday 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "payday3",
+      "p3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "killing-floor-2",
+    "title": "Killing Floor 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "killingfloor2",
+      "kf2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "deep-rock-galactic",
+    "title": "Deep Rock Galactic",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "deeprockgalactic",
+      "drg"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "warhammer-40000-darktide",
+    "title": "Warhammer 40000 Darktide",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "warhammer40000darktide",
+      "w4d"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "risk-of-rain-2",
+    "title": "Risk of Rain 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "riskofrain2",
+      "ror2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "gunfire-reborn",
+    "title": "Gunfire Reborn",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "gunfirereborn",
+      "gr"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "roboquest",
+    "title": "Roboquest",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "roboquest"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "deadlink",
+    "title": "Deadlink",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "deadlink"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "neon-white",
+    "title": "Neon White",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "neonwhite",
+      "nw"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "ghostrunner",
+    "title": "Ghostrunner",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "ghostrunner"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "ghostrunner-2",
+    "title": "Ghostrunner 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "ghostrunner2",
+      "g2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "mirror-s-edge",
+    "title": "Mirror's Edge",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "mirrorsedge",
+      "me"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "mirror-s-edge-catalyst",
+    "title": "Mirror's Edge Catalyst",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "mirrorsedgecatalyst",
+      "mec"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "trepang2",
+    "title": "Trepang2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "trepang2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "f-e-a-r",
+    "title": "F.E.A.R.",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "fear"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "serious-sam-4",
+    "title": "Serious Sam 4",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "serioussam4",
+      "ss4"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "bulletstorm",
+    "title": "Bulletstorm",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "bulletstorm"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "superhot",
+    "title": "Superhot",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "superhot"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "rage-2",
+    "title": "Rage 2",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "rage2",
+      "r2"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "singularity",
+    "title": "Singularity",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "singularity"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "timeshift",
+    "title": "Timeshift",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "timeshift"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "shadow-warrior-3",
+    "title": "Shadow Warrior 3",
+    "genre": "FPS",
+    "recommended_profile": "Competitive FPS",
+    "aliases": [
+      "shadowwarrior3",
+      "sw3"
+    ],
+    "accent_hex": "#3D8BFF"
+  },
+  {
+    "id": "tom-clancy-s-rainbow-six-siege",
+    "title": "Tom Clancy's Rainbow Six Siege",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancysrainbowsixsiege",
+      "tcrss",
+      "r6",
+      "r6s",
+      "r6siege",
+      "siege",
+      "rainbowsix"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "ready-or-not",
+    "title": "Ready or Not",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "readyornot",
+      "ron"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "escape-from-tarkov",
+    "title": "Escape from Tarkov",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "escapefromtarkov",
+      "eft"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "insurgency-sandstorm",
+    "title": "Insurgency Sandstorm",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "insurgencysandstorm",
+      "is"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "hell-let-loose",
+    "title": "Hell Let Loose",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "hellletloose",
+      "hll"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "squad",
+    "title": "Squad",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "squad"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "arma-3",
+    "title": "Arma 3",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "arma3",
+      "a3"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "arma-reforger",
+    "title": "Arma Reforger",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "armareforger",
+      "ar"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "gray-zone-warfare",
+    "title": "Gray Zone Warfare",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "grayzonewarfare",
+      "gzw"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "arena-breakout-infinite",
+    "title": "Arena Breakout Infinite",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "arenabreakoutinfinite",
+      "abi"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "hunt-showdown-1896",
+    "title": "Hunt Showdown 1896",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "huntshowdown1896",
+      "hs1"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "tom-clancy-s-ghost-recon-wildlands",
+    "title": "Tom Clancy's Ghost Recon Wildlands",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancysghostreconwildlands",
+      "tcgrw"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "tom-clancy-s-ghost-recon-breakpoint",
+    "title": "Tom Clancy's Ghost Recon Breakpoint",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancysghostreconbreakpoint",
+      "tcgrb"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "tom-clancy-s-the-division-2",
+    "title": "Tom Clancy's The Division 2",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancysthedivision2",
+      "tctd2"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "tom-clancy-s-the-division",
+    "title": "Tom Clancy's The Division",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancysthedivision",
+      "tctd"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "tom-clancy-s-splinter-cell-blacklist",
+    "title": "Tom Clancy's Splinter Cell Blacklist",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "tomclancyssplintercellblacklist",
+      "tcscb"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "splinter-cell-chaos-theory",
+    "title": "Splinter Cell Chaos Theory",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "splintercellchaostheory",
+      "scct"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "metal-gear-solid-v-the-phantom-pain",
+    "title": "Metal Gear Solid V The Phantom Pain",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "metalgearsolidvthephantompain",
+      "mgsvtpp"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "metal-gear-solid-delta-snake-eater",
+    "title": "Metal Gear Solid Delta Snake Eater",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "metalgearsoliddeltasnakeeater",
+      "mgsdse"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "hitman-world-of-assassination",
+    "title": "Hitman World of Assassination",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "hitmanworldofassassination",
+      "hwoa"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "hitman-blood-money",
+    "title": "Hitman Blood Money",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "hitmanbloodmoney",
+      "hbm"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "sniper-elite-5",
+    "title": "Sniper Elite 5",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "sniperelite5",
+      "se5"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "sniper-elite-4",
+    "title": "Sniper Elite 4",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "sniperelite4",
+      "se4"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "sniper-ghost-warrior-contracts-2",
+    "title": "Sniper Ghost Warrior Contracts 2",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "sniperghostwarriorcontracts2",
+      "sgwc2"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "six-days-in-fallujah",
+    "title": "Six Days in Fallujah",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "sixdaysinfallujah",
+      "sdif"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "ground-branch",
+    "title": "Ground Branch",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "groundbranch",
+      "gb"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "zero-hour",
+    "title": "Zero Hour",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "zerohour",
+      "zh"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "gtfo",
+    "title": "GTFO",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "gtfo"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "rainbow-six-vegas-2",
+    "title": "Rainbow Six Vegas 2",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "rainbowsixvegas2",
+      "rsv2"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "swat-4",
+    "title": "SWAT 4",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "swat4",
+      "s4"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "delta-force",
+    "title": "Delta Force",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "deltaforce",
+      "df"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "bodycam",
+    "title": "Bodycam",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "bodycam"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "pubg-battlegrounds",
+    "title": "PUBG Battlegrounds",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "pubgbattlegrounds",
+      "pb"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "fortnite",
+    "title": "Fortnite",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "fortnite"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "naraka-bladepoint",
+    "title": "Naraka Bladepoint",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "narakabladepoint",
+      "nb"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "escape-from-tarkov-arena",
+    "title": "Escape from Tarkov Arena",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "escapefromtarkovarena",
+      "efta"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "marauders",
+    "title": "Marauders",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "marauders"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "the-cycle-frontier",
+    "title": "The Cycle Frontier",
+    "genre": "Tactical",
+    "recommended_profile": "Hair Trigger Tactical",
+    "aliases": [
+      "thecyclefrontier",
+      "tcf"
+    ],
+    "accent_hex": "#60A5FA"
+  },
+  {
+    "id": "forza-horizon-5",
+    "title": "Forza Horizon 5",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "forzahorizon5",
+      "fh5",
+      "forza5"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "forza-horizon-4",
+    "title": "Forza Horizon 4",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "forzahorizon4",
+      "fh4",
+      "forza4"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "forza-motorsport",
+    "title": "Forza Motorsport",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "forzamotorsport",
+      "fm"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "gran-turismo-7",
+    "title": "Gran Turismo 7",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "granturismo7",
+      "gt7"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "assetto-corsa",
+    "title": "Assetto Corsa",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "assettocorsa",
+      "ac"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "assetto-corsa-competizione",
+    "title": "Assetto Corsa Competizione",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "assettocorsacompetizione",
+      "acc"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "assetto-corsa-evo",
+    "title": "Assetto Corsa Evo",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "assettocorsaevo",
+      "ace"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "f1-24",
+    "title": "F1 24",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "f124",
+      "f2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "f1-23",
+    "title": "F1 23",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "f123",
+      "f2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "f1-22",
+    "title": "F1 22",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "f122",
+      "f2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "ea-sports-wrc",
+    "title": "EA Sports WRC",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "easportswrc",
+      "esw"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "dirt-rally-2-0",
+    "title": "Dirt Rally 2.0",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "dirtrally20",
+      "dr2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "dirt-5",
+    "title": "Dirt 5",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "dirt5",
+      "d5"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "need-for-speed-unbound",
+    "title": "Need for Speed Unbound",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "needforspeedunbound",
+      "nfsu"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "need-for-speed-heat",
+    "title": "Need for Speed Heat",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "needforspeedheat",
+      "nfsh"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "need-for-speed-most-wanted",
+    "title": "Need for Speed Most Wanted",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "needforspeedmostwanted",
+      "nfsmw"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "need-for-speed-hot-pursuit-remastered",
+    "title": "Need for Speed Hot Pursuit Remastered",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "needforspeedhotpursuitremastered",
+      "nfshpr"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "burnout-paradise-remastered",
+    "title": "Burnout Paradise Remastered",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "burnoutparadiseremastered",
+      "bpr"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "beamng-drive",
+    "title": "BeamNG.drive",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "beamngdrive"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "iracing",
+    "title": "iRacing",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "iracing"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "rfactor-2",
+    "title": "rFactor 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "rfactor2",
+      "r2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "automobilista-2",
+    "title": "Automobilista 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "automobilista2",
+      "a2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "project-cars-2",
+    "title": "Project CARS 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "projectcars2",
+      "pc2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "grid-legends",
+    "title": "Grid Legends",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "gridlegends",
+      "gl"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "the-crew-motorfest",
+    "title": "The Crew Motorfest",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "thecrewmotorfest",
+      "tcm"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "the-crew-2",
+    "title": "The Crew 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "thecrew2",
+      "tc2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "test-drive-unlimited-solar-crown",
+    "title": "Test Drive Unlimited Solar Crown",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "testdriveunlimitedsolarcrown",
+      "tdusc"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "wreckfest",
+    "title": "Wreckfest",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "wreckfest"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "trackmania",
+    "title": "Trackmania",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "trackmania"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "rocket-league",
+    "title": "Rocket League",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "rocketleague",
+      "rl"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "mario-kart-8-deluxe",
+    "title": "Mario Kart 8 Deluxe",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "mariokart8deluxe",
+      "mk8d"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "sonic-all-stars-racing-transformed",
+    "title": "Sonic & All-Stars Racing Transformed",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "sonicallstarsracingtransformed",
+      "sart"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "hot-wheels-unleashed-2",
+    "title": "Hot Wheels Unleashed 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "hotwheelsunleashed2",
+      "hwu2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "motogp-24",
+    "title": "MotoGP 24",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "motogp24",
+      "m2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "ride-5",
+    "title": "Ride 5",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "ride5",
+      "r5"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "mx-bikes",
+    "title": "MX Bikes",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "mxbikes",
+      "mb"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "snowrunner",
+    "title": "SnowRunner",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "snowrunner"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "mudrunner",
+    "title": "MudRunner",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "mudrunner"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "expeditions-a-mudrunner-game",
+    "title": "Expeditions A MudRunner Game",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "expeditionsamudrunnergame",
+      "eamg"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "euro-truck-simulator-2",
+    "title": "Euro Truck Simulator 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "eurotrucksimulator2",
+      "ets2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "american-truck-simulator",
+    "title": "American Truck Simulator",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "americantrucksimulator",
+      "ats"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "art-of-rally",
+    "title": "Art of Rally",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "artofrally",
+      "aor"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "inertial-drift",
+    "title": "Inertial Drift",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "inertialdrift",
+      "id"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "carx-drift-racing-online",
+    "title": "CarX Drift Racing Online",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "carxdriftracingonline",
+      "cdro"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "jdm-japanese-drift-master",
+    "title": "JDM Japanese Drift Master",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "jdmjapanesedriftmaster",
+      "jjdm"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "tokyo-xtreme-racer",
+    "title": "Tokyo Xtreme Racer",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "tokyoxtremeracer",
+      "txr"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "le-mans-ultimate",
+    "title": "Le Mans Ultimate",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "lemansultimate",
+      "lmu"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "redout-2",
+    "title": "Redout 2",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "redout2",
+      "r2"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "wipeout-omega-collection",
+    "title": "Wipeout Omega Collection",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "wipeoutomegacollection",
+      "woc"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "distance",
+    "title": "Distance",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "distance"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "horizon-chase-turbo",
+    "title": "Horizon Chase Turbo",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "horizonchaseturbo",
+      "hct"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "f-zero-99",
+    "title": "F-Zero 99",
+    "genre": "Racing",
+    "recommended_profile": "Linear Trigger Sim",
+    "aliases": [
+      "fzero99",
+      "f9"
+    ],
+    "accent_hex": "#34D399"
+  },
+  {
+    "id": "street-fighter-6",
+    "title": "Street Fighter 6",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "streetfighter6",
+      "sf6"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "street-fighter-v",
+    "title": "Street Fighter V",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "streetfighterv",
+      "sfv"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "ultra-street-fighter-iv",
+    "title": "Ultra Street Fighter IV",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "ultrastreetfighteriv",
+      "usfi"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "tekken-8",
+    "title": "Tekken 8",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "tekken8",
+      "t8"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "tekken-7",
+    "title": "Tekken 7",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "tekken7",
+      "t7"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "mortal-kombat-1",
+    "title": "Mortal Kombat 1",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "mortalkombat1",
+      "mk1"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "mortal-kombat-11",
+    "title": "Mortal Kombat 11",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "mortalkombat11",
+      "mk1"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "mortal-kombat-x",
+    "title": "Mortal Kombat X",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "mortalkombatx",
+      "mkx"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "guilty-gear-strive",
+    "title": "Guilty Gear Strive",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "guiltygearstrive",
+      "ggs",
+      "ggst",
+      "strive"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "guilty-gear-xrd-rev-2",
+    "title": "Guilty Gear Xrd Rev 2",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "guiltygearxrdrev2",
+      "ggxr2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "dragon-ball-fighterz",
+    "title": "Dragon Ball FighterZ",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "dragonballfighterz",
+      "dbf"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "dragon-ball-sparking-zero",
+    "title": "Dragon Ball Sparking ZERO",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "dragonballsparkingzero",
+      "dbsz"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "dragon-ball-xenoverse-2",
+    "title": "Dragon Ball Xenoverse 2",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "dragonballxenoverse2",
+      "dbx2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "granblue-fantasy-versus-rising",
+    "title": "Granblue Fantasy Versus Rising",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "granbluefantasyversusrising",
+      "gfvr"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "king-of-fighters-xv",
+    "title": "King of Fighters XV",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "kingoffightersxv",
+      "kofx"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "under-night-in-birth-ii-sys-celes",
+    "title": "Under Night In-Birth II Sys Celes",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "undernightinbirthiisysceles",
+      "uniisc"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "blazblue-centralfiction",
+    "title": "BlazBlue Centralfiction",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "blazbluecentralfiction",
+      "bc"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "skullgirls-2nd-encore",
+    "title": "Skullgirls 2nd Encore",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "skullgirls2ndencore",
+      "s2e"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "marvel-vs-capcom-3-ultimate",
+    "title": "Marvel vs Capcom 3 Ultimate",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "marvelvscapcom3ultimate",
+      "mvc3u"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "marvel-vs-capcom-infinite",
+    "title": "Marvel vs Capcom Infinite",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "marvelvscapcominfinite",
+      "mvci"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "injustice-2",
+    "title": "Injustice 2",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "injustice2",
+      "i2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "soulcalibur-vi",
+    "title": "Soulcalibur VI",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "soulcaliburvi",
+      "sv"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "virtua-fighter-5-ultimate-showdown",
+    "title": "Virtua Fighter 5 Ultimate Showdown",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "virtuafighter5ultimateshowdown",
+      "vf5us"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "dead-or-alive-6",
+    "title": "Dead or Alive 6",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "deadoralive6",
+      "doa6"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "multiversus",
+    "title": "Multiversus",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "multiversus"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "brawlhalla",
+    "title": "Brawlhalla",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "brawlhalla"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "rivals-of-aether",
+    "title": "Rivals of Aether",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "rivalsofaether",
+      "roa"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "rivals-of-aether-ii",
+    "title": "Rivals of Aether II",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "rivalsofaetherii",
+      "roai"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "nickelodeon-all-star-brawl-2",
+    "title": "Nickelodeon All-Star Brawl 2",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "nickelodeonallstarbrawl2",
+      "nab2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "super-smash-bros-ultimate",
+    "title": "Super Smash Bros Ultimate",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "supersmashbrosultimate",
+      "ssbu"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "super-smash-bros-melee",
+    "title": "Super Smash Bros Melee",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "supersmashbrosmelee",
+      "ssbm"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "dnf-duel",
+    "title": "DNF Duel",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "dnfduel",
+      "dd"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "melty-blood-type-lumina",
+    "title": "Melty Blood Type Lumina",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "meltybloodtypelumina",
+      "mbtl"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "samurai-shodown",
+    "title": "Samurai Shodown",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "samuraishodown",
+      "ss"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "killer-instinct",
+    "title": "Killer Instinct",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "killerinstinct",
+      "ki"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "sifu",
+    "title": "Sifu",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "sifu"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "absolver",
+    "title": "Absolver",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "absolver"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "nidhogg-2",
+    "title": "Nidhogg 2",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "nidhogg2",
+      "n2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "gang-beasts",
+    "title": "Gang Beasts",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "gangbeasts",
+      "gb"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "stick-fight-the-game",
+    "title": "Stick Fight The Game",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "stickfightthegame",
+      "sftg"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "wwe-2k24",
+    "title": "WWE 2K24",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "wwe2k24",
+      "w2"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "aew-fight-forever",
+    "title": "AEW Fight Forever",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "aewfightforever",
+      "aff"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "ufc-5",
+    "title": "UFC 5",
+    "genre": "Fighting",
+    "recommended_profile": "Zero Deadzone Fighter",
+    "aliases": [
+      "ufc5",
+      "u5"
+    ],
+    "accent_hex": "#F87171"
+  },
+  {
+    "id": "grand-theft-auto-v",
+    "title": "Grand Theft Auto V",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "grandtheftautov",
+      "gtav",
+      "gta5",
+      "gta v"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "grand-theft-auto-iv",
+    "title": "Grand Theft Auto IV",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "grandtheftautoiv",
+      "gtai"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "grand-theft-auto-san-andreas",
+    "title": "Grand Theft Auto San Andreas",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "grandtheftautosanandreas",
+      "gtasa"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "red-dead-redemption-2",
+    "title": "Red Dead Redemption 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "reddeadredemption2",
+      "rdr2",
+      "reddead2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "red-dead-redemption",
+    "title": "Red Dead Redemption",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "reddeadredemption",
+      "rdr"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "the-legend-of-zelda-breath-of-the-wild",
+    "title": "The Legend of Zelda Breath of the Wild",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "thelegendofzeldabreathofthewild",
+      "tlozbotw"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "the-legend-of-zelda-tears-of-the-kingdom",
+    "title": "The Legend of Zelda Tears of the Kingdom",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "thelegendofzeldatearsofthekingdom",
+      "tloztotk"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "spider-man-remastered",
+    "title": "Spider-Man Remastered",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "spidermanremastered",
+      "sr"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "spider-man-miles-morales",
+    "title": "Spider-Man Miles Morales",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "spidermanmilesmorales",
+      "smm"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "marvel-s-spider-man-2",
+    "title": "Marvel's Spider-Man 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "marvelsspiderman2",
+      "ms2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "batman-arkham-knight",
+    "title": "Batman Arkham Knight",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "batmanarkhamknight",
+      "bak"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "batman-arkham-city",
+    "title": "Batman Arkham City",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "batmanarkhamcity",
+      "bac"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "batman-arkham-asylum",
+    "title": "Batman Arkham Asylum",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "batmanarkhamasylum",
+      "baa"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "batman-arkham-origins",
+    "title": "Batman Arkham Origins",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "batmanarkhamorigins",
+      "bao"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "sleeping-dogs",
+    "title": "Sleeping Dogs",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "sleepingdogs",
+      "sd"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "mafia-definitive-edition",
+    "title": "Mafia Definitive Edition",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "mafiadefinitiveedition",
+      "mde"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "mafia-ii",
+    "title": "Mafia II",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "mafiaii",
+      "mi"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "watch-dogs-2",
+    "title": "Watch Dogs 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "watchdogs2",
+      "wd2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "watch-dogs-legion",
+    "title": "Watch Dogs Legion",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "watchdogslegion",
+      "wdl"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "watch-dogs",
+    "title": "Watch Dogs",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "watchdogs",
+      "wd"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "just-cause-3",
+    "title": "Just Cause 3",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "justcause3",
+      "jc3"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "just-cause-4",
+    "title": "Just Cause 4",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "justcause4",
+      "jc4"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "saints-row-the-third",
+    "title": "Saints Row The Third",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "saintsrowthethird",
+      "srtt"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "saints-row-iv",
+    "title": "Saints Row IV",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "saintsrowiv",
+      "sri"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-valhalla",
+    "title": "Assassin's Creed Valhalla",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedvalhalla",
+      "acv"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-odyssey",
+    "title": "Assassin's Creed Odyssey",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedodyssey",
+      "aco"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-origins",
+    "title": "Assassin's Creed Origins",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedorigins",
+      "aco"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-mirage",
+    "title": "Assassin's Creed Mirage",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedmirage",
+      "acm"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-shadows",
+    "title": "Assassin's Creed Shadows",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedshadows",
+      "acs"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-black-flag",
+    "title": "Assassin's Creed Black Flag",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedblackflag",
+      "acbf"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-unity",
+    "title": "Assassin's Creed Unity",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedunity",
+      "acu"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "assassin-s-creed-ii",
+    "title": "Assassin's Creed II",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "assassinscreedii",
+      "aci"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "middle-earth-shadow-of-war",
+    "title": "Middle-earth Shadow of War",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "middleearthshadowofwar",
+      "msow"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "middle-earth-shadow-of-mordor",
+    "title": "Middle-earth Shadow of Mordor",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "middleearthshadowofmordor",
+      "msom"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "mad-max",
+    "title": "Mad Max",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "madmax",
+      "mm"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "days-gone",
+    "title": "Days Gone",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "daysgone",
+      "dg"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "dying-light",
+    "title": "Dying Light",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "dyinglight",
+      "dl"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "dying-light-2-stay-human",
+    "title": "Dying Light 2 Stay Human",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "dyinglight2stayhuman",
+      "dl2sh"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "dead-island-2",
+    "title": "Dead Island 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "deadisland2",
+      "di2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "state-of-decay-2",
+    "title": "State of Decay 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "stateofdecay2",
+      "sod2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "death-stranding",
+    "title": "Death Stranding",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "deathstranding",
+      "ds"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "infamous-second-son",
+    "title": "Infamous Second Son",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "infamoussecondson",
+      "iss"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "prototype",
+    "title": "Prototype",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "prototype"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "prototype-2",
+    "title": "Prototype 2",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "prototype2",
+      "p2"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "sable",
+    "title": "Sable",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "sable"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "immortals-fenyx-rising",
+    "title": "Immortals Fenyx Rising",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "immortalsfenyxrising",
+      "ifr"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "genshin-impact",
+    "title": "Genshin Impact",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "genshinimpact",
+      "gi"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "wuthering-waves",
+    "title": "Wuthering Waves",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "wutheringwaves",
+      "ww"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "honkai-star-rail",
+    "title": "Honkai Star Rail",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "honkaistarrail",
+      "hsr"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "zenless-zone-zero",
+    "title": "Zenless Zone Zero",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "zenlesszonezero",
+      "zzz"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "palworld",
+    "title": "Palworld",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "palworld"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "subnautica",
+    "title": "Subnautica",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "subnautica"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "subnautica-below-zero",
+    "title": "Subnautica Below Zero",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "subnauticabelowzero",
+      "sbz"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "no-man-s-sky",
+    "title": "No Man's Sky",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "nomanssky",
+      "nms"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "sea-of-thieves",
+    "title": "Sea of Thieves",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "seaofthieves",
+      "sot"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "grounded",
+    "title": "Grounded",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "grounded"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "valheim",
+    "title": "Valheim",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "valheim"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "enshrouded",
+    "title": "Enshrouded",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "enshrouded"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "v-rising",
+    "title": "V Rising",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "vrising",
+      "vr"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "ark-survival-ascended",
+    "title": "ARK Survival Ascended",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "arksurvivalascended",
+      "asa"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "rust",
+    "title": "Rust",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "rust"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "conan-exiles",
+    "title": "Conan Exiles",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "conanexiles",
+      "ce"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "the-forest",
+    "title": "The Forest",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "theforest",
+      "tf"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "sons-of-the-forest",
+    "title": "Sons of the Forest",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "sonsoftheforest",
+      "sotf"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "green-hell",
+    "title": "Green Hell",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "greenhell",
+      "gh"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "project-zomboid",
+    "title": "Project Zomboid",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "projectzomboid",
+      "pz"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "7-days-to-die",
+    "title": "7 Days to Die",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "7daystodie",
+      "7dtd"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "raft",
+    "title": "Raft",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "raft"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "outer-wilds",
+    "title": "Outer Wilds",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "outerwilds",
+      "ow"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "solar-ash",
+    "title": "Solar Ash",
+    "genre": "Open World",
+    "recommended_profile": "Open World Explorer",
+    "aliases": [
+      "solarash",
+      "sa"
+    ],
+    "accent_hex": "#38BDF8"
+  },
+  {
+    "id": "hollow-knight",
+    "title": "Hollow Knight",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hollowknight",
+      "hk"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "hollow-knight-silksong",
+    "title": "Hollow Knight Silksong",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hollowknightsilksong",
+      "hks"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "celeste",
+    "title": "Celeste",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "celeste"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "ori-and-the-blind-forest",
+    "title": "Ori and the Blind Forest",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "oriandtheblindforest",
+      "oatbf"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "ori-and-the-will-of-the-wisps",
+    "title": "Ori and the Will of the Wisps",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "oriandthewillofthewisps",
+      "oatwotw"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "cuphead",
+    "title": "Cuphead",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "cuphead"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "dead-cells",
+    "title": "Dead Cells",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "deadcells",
+      "dc"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "hades",
+    "title": "Hades",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hades"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "hades-ii",
+    "title": "Hades II",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hadesii",
+      "hi"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "shovel-knight-treasure-trove",
+    "title": "Shovel Knight Treasure Trove",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "shovelknighttreasuretrove",
+      "sktt"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "prince-of-persia-the-lost-crown",
+    "title": "Prince of Persia The Lost Crown",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "princeofpersiathelostcrown",
+      "poptlc"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "nine-sols",
+    "title": "Nine Sols",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "ninesols",
+      "ns"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "blasphemous",
+    "title": "Blasphemous",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "blasphemous"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "blasphemous-2",
+    "title": "Blasphemous 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "blasphemous2",
+      "b2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "bloodstained-ritual-of-the-night",
+    "title": "Bloodstained Ritual of the Night",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "bloodstainedritualofthenight",
+      "brotn"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "castlevania-symphony-of-the-night",
+    "title": "Castlevania Symphony of the Night",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "castlevaniasymphonyofthenight",
+      "csotn"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "metroid-dread",
+    "title": "Metroid Dread",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "metroiddread",
+      "md"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "metroid-prime-remastered",
+    "title": "Metroid Prime Remastered",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "metroidprimeremastered",
+      "mpr"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "super-mario-odyssey",
+    "title": "Super Mario Odyssey",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "supermarioodyssey",
+      "smo"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "super-mario-bros-wonder",
+    "title": "Super Mario Bros Wonder",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "supermariobroswonder",
+      "smbw"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "sonic-frontiers",
+    "title": "Sonic Frontiers",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "sonicfrontiers",
+      "sf"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "sonic-mania",
+    "title": "Sonic Mania",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "sonicmania",
+      "sm"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "sonic-x-shadow-generations",
+    "title": "Sonic X Shadow Generations",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "sonicxshadowgenerations",
+      "sxsg"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "crash-bandicoot-n-sane-trilogy",
+    "title": "Crash Bandicoot N Sane Trilogy",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "crashbandicootnsanetrilogy",
+      "cbnst"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "crash-bandicoot-4-it-s-about-time",
+    "title": "Crash Bandicoot 4 It's About Time",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "crashbandicoot4itsabouttime",
+      "cb4iat"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "spyro-reignited-trilogy",
+    "title": "Spyro Reignited Trilogy",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "spyroreignitedtrilogy",
+      "srt"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "ratchet-clank-rift-apart",
+    "title": "Ratchet & Clank Rift Apart",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "ratchetclankriftapart",
+      "rcra"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "astro-bot",
+    "title": "Astro Bot",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "astrobot",
+      "ab"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "astro-s-playroom",
+    "title": "Astro's Playroom",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "astrosplayroom",
+      "ap"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "a-hat-in-time",
+    "title": "A Hat in Time",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "ahatintime",
+      "ahit"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "psychonauts-2",
+    "title": "Psychonauts 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "psychonauts2",
+      "p2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "psychonauts",
+    "title": "Psychonauts",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "psychonauts"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "rayman-legends",
+    "title": "Rayman Legends",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "raymanlegends",
+      "rl"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "rayman-origins",
+    "title": "Rayman Origins",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "raymanorigins",
+      "ro"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "it-takes-two",
+    "title": "It Takes Two",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "ittakestwo",
+      "itt"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "split-fiction",
+    "title": "Split Fiction",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "splitfiction",
+      "sf"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "a-way-out",
+    "title": "A Way Out",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "awayout",
+      "awo"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "unravel-two",
+    "title": "Unravel Two",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "unraveltwo",
+      "ut"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "little-nightmares",
+    "title": "Little Nightmares",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "littlenightmares",
+      "ln"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "little-nightmares-ii",
+    "title": "Little Nightmares II",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "littlenightmaresii",
+      "lni"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "inside",
+    "title": "Inside",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "inside"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "limbo",
+    "title": "Limbo",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "limbo"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "braid",
+    "title": "Braid",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "braid"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "super-meat-boy",
+    "title": "Super Meat Boy",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "supermeatboy",
+      "smb"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "the-messenger",
+    "title": "The Messenger",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "themessenger",
+      "tm"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "sea-of-stars",
+    "title": "Sea of Stars",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "seaofstars",
+      "sos"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "pizza-tower",
+    "title": "Pizza Tower",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "pizzatower",
+      "pt"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "antonblast",
+    "title": "Antonblast",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "antonblast"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "spelunky-2",
+    "title": "Spelunky 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "spelunky2",
+      "s2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "rogue-legacy-2",
+    "title": "Rogue Legacy 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "roguelegacy2",
+      "rl2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "katana-zero",
+    "title": "Katana Zero",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "katanazero",
+      "kz"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "hotline-miami",
+    "title": "Hotline Miami",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hotlinemiami",
+      "hm"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "hotline-miami-2-wrong-number",
+    "title": "Hotline Miami 2 Wrong Number",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "hotlinemiami2wrongnumber",
+      "hm2wn"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "mark-of-the-ninja",
+    "title": "Mark of the Ninja",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "markoftheninja",
+      "motn"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "gris",
+    "title": "Gris",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "gris"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "neva",
+    "title": "Neva",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "neva"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "animal-well",
+    "title": "Animal Well",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "animalwell",
+      "aw"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "fez",
+    "title": "Fez",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "fez"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "rain-world",
+    "title": "Rain World",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "rainworld",
+      "rw"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "cave-story-plus",
+    "title": "Cave Story Plus",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "cavestoryplus",
+      "csp"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "momodora",
+    "title": "Momodora",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "momodora"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "ender-lilies",
+    "title": "Ender Lilies",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "enderlilies",
+      "el"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "ender-magnolia",
+    "title": "Ender Magnolia",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "endermagnolia",
+      "em"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "guacamelee-2",
+    "title": "Guacamelee 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "guacamelee2",
+      "g2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "axiom-verge",
+    "title": "Axiom Verge",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "axiomverge",
+      "av"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "environmental-station-alpha",
+    "title": "Environmental Station Alpha",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "environmentalstationalpha",
+      "esa"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "steamworld-dig-2",
+    "title": "SteamWorld Dig 2",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "steamworlddig2",
+      "sd2"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "aeterna-noctis",
+    "title": "Aeterna Noctis",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "aeternanoctis",
+      "an"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "afterimage",
+    "title": "Afterimage",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "afterimage"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "f-i-s-t-forged-in-shadow-torch",
+    "title": "F.I.S.T. Forged In Shadow Torch",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "fistforgedinshadowtorch",
+      "ffist"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "klonoa-phantasy-reverie",
+    "title": "Klonoa Phantasy Reverie",
+    "genre": "Platformer",
+    "recommended_profile": "Crisp D-Pad Platformer",
+    "aliases": [
+      "klonoaphantasyreverie",
+      "kpr"
+    ],
+    "accent_hex": "#A78BFA"
+  },
+  {
+    "id": "resident-evil-4",
+    "title": "Resident Evil 4",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "residentevil4",
+      "re4"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "resident-evil-2",
+    "title": "Resident Evil 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "residentevil2",
+      "re2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "resident-evil-3",
+    "title": "Resident Evil 3",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "residentevil3",
+      "re3"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "resident-evil-village",
+    "title": "Resident Evil Village",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "residentevilvillage",
+      "rev"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "resident-evil-7-biohazard",
+    "title": "Resident Evil 7 Biohazard",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "residentevil7biohazard",
+      "re7b"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "silent-hill-2",
+    "title": "Silent Hill 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "silenthill2",
+      "sh2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "silent-hill-f",
+    "title": "Silent Hill f",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "silenthillf",
+      "shf"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "alan-wake-2",
+    "title": "Alan Wake 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "alanwake2",
+      "aw2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "alan-wake",
+    "title": "Alan Wake",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "alanwake",
+      "aw"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "control",
+    "title": "Control",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "control"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "dead-space",
+    "title": "Dead Space",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "deadspace",
+      "ds"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "dead-space-2",
+    "title": "Dead Space 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "deadspace2",
+      "ds2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "the-callisto-protocol",
+    "title": "The Callisto Protocol",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "thecallistoprotocol",
+      "tcp"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "signalis",
+    "title": "Signalis",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "signalis"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "crow-country",
+    "title": "Crow Country",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "crowcountry",
+      "cc"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "tormented-souls",
+    "title": "Tormented Souls",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "tormentedsouls",
+      "ts"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "amnesia-the-bunker",
+    "title": "Amnesia The Bunker",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "amnesiathebunker",
+      "atb"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "amnesia-the-dark-descent",
+    "title": "Amnesia The Dark Descent",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "amnesiathedarkdescent",
+      "atdd"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "soma",
+    "title": "SOMA",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "soma"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "outlast",
+    "title": "Outlast",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "outlast"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "outlast-2",
+    "title": "Outlast 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "outlast2",
+      "o2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "the-outlast-trials",
+    "title": "The Outlast Trials",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "theoutlasttrials",
+      "tot"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "alien-isolation",
+    "title": "Alien Isolation",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "alienisolation",
+      "ai"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "phasmophobia",
+    "title": "Phasmophobia",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "phasmophobia"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "lethal-company",
+    "title": "Lethal Company",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "lethalcompany",
+      "lc"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "content-warning",
+    "title": "Content Warning",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "contentwarning",
+      "cw"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "dead-by-daylight",
+    "title": "Dead by Daylight",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "deadbydaylight",
+      "dbd"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "texas-chain-saw-massacre",
+    "title": "Texas Chain Saw Massacre",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "texaschainsawmassacre",
+      "tcsm"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "evil-within",
+    "title": "Evil Within",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "evilwithin",
+      "ew"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "the-evil-within-2",
+    "title": "The Evil Within 2",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "theevilwithin2",
+      "tew2"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "until-dawn",
+    "title": "Until Dawn",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "untildawn",
+      "ud"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "the-quarry",
+    "title": "The Quarry",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "thequarry",
+      "tq"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "the-dark-pictures-house-of-ashes",
+    "title": "The Dark Pictures House of Ashes",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "thedarkpictureshouseofashes",
+      "tdphoa"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "dredge",
+    "title": "Dredge",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "dredge"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "darkwood",
+    "title": "Darkwood",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "darkwood"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "fear-hunger",
+    "title": "Fear & Hunger",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "fearhunger",
+      "fh"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "system-shock",
+    "title": "System Shock",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "systemshock",
+      "ss"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "layers-of-fear",
+    "title": "Layers of Fear",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "layersoffear",
+      "lof"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "visage",
+    "title": "Visage",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "visage"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "madison",
+    "title": "Madison",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "madison"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "devour",
+    "title": "Devour",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "devour"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "demonologist",
+    "title": "Demonologist",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "demonologist"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "pacific-drive",
+    "title": "Pacific Drive",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "pacificdrive",
+      "pd"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "scorn",
+    "title": "Scorn",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "scorn"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "observer-system-redux",
+    "title": "Observer System Redux",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "observersystemredux",
+      "osr"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "cry-of-fear",
+    "title": "Cry of Fear",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "cryoffear",
+      "cof"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "mouthwashing",
+    "title": "Mouthwashing",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "mouthwashing"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "still-wakes-the-deep",
+    "title": "Still Wakes the Deep",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "stillwakesthedeep",
+      "swtd"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "fatal-frame-mask-of-the-lunar-eclipse",
+    "title": "Fatal Frame Mask of the Lunar Eclipse",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "fatalframemaskofthelunareclipse",
+      "ffmotle"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "siren",
+    "title": "Siren",
+    "genre": "Horror",
+    "recommended_profile": "Survival Tension",
+    "aliases": [
+      "siren"
+    ],
+    "accent_hex": "#94A3B8"
+  },
+  {
+    "id": "helldivers-2",
+    "title": "Helldivers 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "helldivers2",
+      "h2",
+      "hd2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "helldivers",
+    "title": "Helldivers",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "helldivers"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "warframe",
+    "title": "Warframe",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "warframe"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "monster-hunter-generations-ultimate",
+    "title": "Monster Hunter Generations Ultimate",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "monsterhuntergenerationsultimate",
+      "mhgu"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "left-4-dead",
+    "title": "Left 4 Dead",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "left4dead",
+      "l4d"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "vermintide-2",
+    "title": "Vermintide 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "vermintide2",
+      "v2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "world-war-z",
+    "title": "World War Z",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "worldwarz",
+      "wwz"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "aliens-fireteam-elite",
+    "title": "Aliens Fireteam Elite",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "aliensfireteamelite",
+      "afe"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "space-marine-2",
+    "title": "Space Marine 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "spacemarine2",
+      "sm2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "starship-troopers-extermination",
+    "title": "Starship Troopers Extermination",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "starshiptroopersextermination",
+      "ste"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "valheim-mistlands",
+    "title": "Valheim Mistlands",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "valheimmistlands",
+      "vm"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "overcooked-all-you-can-eat",
+    "title": "Overcooked All You Can Eat",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "overcookedallyoucaneat",
+      "oayce"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "moving-out-2",
+    "title": "Moving Out 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "movingout2",
+      "mo2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "lovers-in-a-dangerous-spacetime",
+    "title": "Lovers in a Dangerous Spacetime",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "loversinadangerousspacetime",
+      "liads"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "portal-knights",
+    "title": "Portal Knights",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "portalknights",
+      "pk"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "castle-crashers",
+    "title": "Castle Crashers",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "castlecrashers",
+      "cc"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "battleblock-theater",
+    "title": "BattleBlock Theater",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "battleblocktheater",
+      "bt"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "tmnt-shredder-s-revenge",
+    "title": "TMNT Shredder's Revenge",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "tmntshreddersrevenge",
+      "tsr"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "streets-of-rage-4",
+    "title": "Streets of Rage 4",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "streetsofrage4",
+      "sor4"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "double-dragon-gaiden",
+    "title": "Double Dragon Gaiden",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "doubledragongaiden",
+      "ddg"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "phogs",
+    "title": "Phogs",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "phogs"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "human-fall-flat",
+    "title": "Human Fall Flat",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "humanfallflat",
+      "hff"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "fall-guys",
+    "title": "Fall Guys",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "fallguys",
+      "fg"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "among-us",
+    "title": "Among Us",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "amongus",
+      "au"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "party-animals",
+    "title": "Party Animals",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "partyanimals",
+      "pa"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "pummel-party",
+    "title": "Pummel Party",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "pummelparty",
+      "pp"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "pico-park",
+    "title": "Pico Park",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "picopark",
+      "pp"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "grounded-fully-yoked",
+    "title": "Grounded Fully Yoked",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "groundedfullyyoked",
+      "gfy"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "core-keeper",
+    "title": "Core Keeper",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "corekeeper",
+      "ck"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "terraria",
+    "title": "Terraria",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "terraria"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "starbound",
+    "title": "Starbound",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "starbound"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "don-t-starve-together",
+    "title": "Don't Starve Together",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "dontstarvetogether",
+      "dst"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "project-zomboid-build-42",
+    "title": "Project Zomboid Build 42",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "projectzomboidbuild42",
+      "pzb4"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "chivalry-2",
+    "title": "Chivalry 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "chivalry2",
+      "c2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "mordhau",
+    "title": "Mordhau",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "mordhau"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "for-honor",
+    "title": "For Honor",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "forhonor",
+      "fh"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "risk-of-rain-returns",
+    "title": "Risk of Rain Returns",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "riskofrainreturns",
+      "rorr"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "payday-the-heist",
+    "title": "Payday The Heist",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "paydaytheheist",
+      "pth"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "astroneer",
+    "title": "ASTRONEER",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "astroneer"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "satisfactory",
+    "title": "Satisfactory",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "satisfactory"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "factorio",
+    "title": "Factorio",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "factorio"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "dyson-sphere-program",
+    "title": "Dyson Sphere Program",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "dysonsphereprogram",
+      "dsp"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "minecraft"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "minecraft-dungeons",
+    "title": "Minecraft Dungeons",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "minecraftdungeons",
+      "md"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "roblox",
+    "title": "Roblox",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "roblox"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "phantasy-star-online-2",
+    "title": "Phantasy Star Online 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "phantasystaronline2",
+      "pso2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "final-fantasy-xiv",
+    "title": "Final Fantasy XIV",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "finalfantasyxiv",
+      "ffx"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "elder-scrolls-online",
+    "title": "Elder Scrolls Online",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "elderscrollsonline",
+      "eso"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "guild-wars-2",
+    "title": "Guild Wars 2",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "guildwars2",
+      "gw2"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "world-of-warcraft",
+    "title": "World of Warcraft",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "worldofwarcraft",
+      "wow"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "lost-ark",
+    "title": "Lost Ark",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "lostark",
+      "la"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "new-world-aeternum",
+    "title": "New World Aeternum",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "newworldaeternum",
+      "nwa"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "throne-and-liberty",
+    "title": "Throne and Liberty",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "throneandliberty",
+      "tal"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "black-desert-online",
+    "title": "Black Desert Online",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "blackdesertonline",
+      "bdo"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "destiny",
+    "title": "Destiny",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "destiny"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "sea-of-thieves-safer-seas",
+    "title": "Sea of Thieves Safer Seas",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "seaofthievessaferseas",
+      "sotss"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "barotrauma",
+    "title": "Barotrauma",
+    "genre": "Co-op",
+    "recommended_profile": "Co-op Action Ready",
+    "aliases": [
+      "barotrauma"
+    ],
+    "accent_hex": "#7DB6FF"
+  },
+  {
+    "id": "ea-sports-fc-25",
+    "title": "EA Sports FC 25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "easportsfc25",
+      "esf2",
+      "fc25",
+      "fifa25"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "ea-sports-fc-24",
+    "title": "EA Sports FC 24",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "easportsfc24",
+      "esf2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "fifa-23",
+    "title": "FIFA 23",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "fifa23",
+      "f2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "efootball",
+    "title": "eFootball",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "efootball"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "nba-2k25",
+    "title": "NBA 2K25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "nba2k25",
+      "n2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "nba-2k24",
+    "title": "NBA 2K24",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "nba2k24",
+      "n2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "madden-nfl-25",
+    "title": "Madden NFL 25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "maddennfl25",
+      "mn2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "ea-sports-college-football-25",
+    "title": "EA Sports College Football 25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "easportscollegefootball25",
+      "escf2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "mlb-the-show-24",
+    "title": "MLB The Show 24",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "mlbtheshow24",
+      "mts2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "nhl-25",
+    "title": "NHL 25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "nhl25",
+      "n2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "pga-tour-2k23",
+    "title": "PGA Tour 2K23",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "pgatour2k23",
+      "pt2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "ea-sports-pga-tour",
+    "title": "EA Sports PGA Tour",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "easportspgatour",
+      "espt"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "topspin-2k25",
+    "title": "TopSpin 2K25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "topspin2k25",
+      "t2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "tiebreak",
+    "title": "Tiebreak",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "tiebreak"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "undisputed",
+    "title": "Undisputed",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "undisputed"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "fight-night-champion",
+    "title": "Fight Night Champion",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "fightnightchampion",
+      "fnc"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "tony-hawk-s-pro-skater-1-2",
+    "title": "Tony Hawk's Pro Skater 1 + 2",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "tonyhawksproskater12",
+      "thps12"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "skate-3",
+    "title": "Skate 3",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "skate3",
+      "s3"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "session-skate-sim",
+    "title": "Session Skate Sim",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "sessionskatesim",
+      "sss"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "skater-xl",
+    "title": "Skater XL",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "skaterxl",
+      "sx"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "riders-republic",
+    "title": "Riders Republic",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "ridersrepublic",
+      "rr"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "steep",
+    "title": "Steep",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "steep"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "descenders",
+    "title": "Descenders",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "descenders"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "lonely-mountains-downhill",
+    "title": "Lonely Mountains Downhill",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "lonelymountainsdownhill",
+      "lmd"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "olliolli-world",
+    "title": "OlliOlli World",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "olliolliworld",
+      "ow"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "bomb-rush-cyberfunk",
+    "title": "Bomb Rush Cyberfunk",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "bombrushcyberfunk",
+      "brc"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "jet-set-radio",
+    "title": "Jet Set Radio",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "jetsetradio",
+      "jsr"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "super-mega-baseball-4",
+    "title": "Super Mega Baseball 4",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "supermegabaseball4",
+      "smb4"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "rematch",
+    "title": "Rematch",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "rematch"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "captain-tsubasa-rise-of-new-champions",
+    "title": "Captain Tsubasa Rise of New Champions",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "captaintsubasariseofnewchampions",
+      "ctronc"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "mario-strikers-battle-league",
+    "title": "Mario Strikers Battle League",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "mariostrikersbattleleague",
+      "msbl"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "nintendo-switch-sports",
+    "title": "Nintendo Switch Sports",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "nintendoswitchsports",
+      "nss"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "wii-sports-resort",
+    "title": "Wii Sports Resort",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "wiisportsresort",
+      "wsr"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "football-manager-2024",
+    "title": "Football Manager 2024",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "footballmanager2024",
+      "fm2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "out-of-the-park-baseball-25",
+    "title": "Out of the Park Baseball 25",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "outoftheparkbaseball25",
+      "ootpb2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "golf-with-your-friends",
+    "title": "Golf With Your Friends",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "golfwithyourfriends",
+      "gwyf"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "walkabout-mini-golf",
+    "title": "Walkabout Mini Golf",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "walkaboutminigolf",
+      "wmg"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "pyre",
+    "title": "Pyre",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "pyre"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "windjammers-2",
+    "title": "Windjammers 2",
+    "genre": "Sports",
+    "recommended_profile": "Pro Sports Analog",
+    "aliases": [
+      "windjammers2",
+      "w2"
+    ],
+    "accent_hex": "#22C55E"
+  },
+  {
+    "id": "persona-5-royal",
+    "title": "Persona 5 Royal",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "persona5royal",
+      "p5r",
+      "persona5"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "persona-3-reload",
+    "title": "Persona 3 Reload",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "persona3reload",
+      "p3r",
+      "persona3"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "persona-4-golden",
+    "title": "Persona 4 Golden",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "persona4golden",
+      "p4g"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "metaphor-refantazio",
+    "title": "Metaphor ReFantazio",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "metaphorrefantazio",
+      "mr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "shin-megami-tensei-v-vengeance",
+    "title": "Shin Megami Tensei V Vengeance",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "shinmegamitenseivvengeance",
+      "smtvv"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "shin-megami-tensei-iii-nocturne",
+    "title": "Shin Megami Tensei III Nocturne",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "shinmegamitenseiiiinocturne",
+      "smtin"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "yakuza-like-a-dragon",
+    "title": "Yakuza Like a Dragon",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "yakuzalikeadragon",
+      "ylad"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "like-a-dragon-infinite-wealth",
+    "title": "Like a Dragon Infinite Wealth",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "likeadragoninfinitewealth",
+      "ladiw"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "like-a-dragon-ishin",
+    "title": "Like a Dragon Ishin",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "likeadragonishin",
+      "ladi"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "yakuza-0",
+    "title": "Yakuza 0",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "yakuza0",
+      "y0"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "yakuza-kiwami",
+    "title": "Yakuza Kiwami",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "yakuzakiwami",
+      "yk"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "yakuza-kiwami-2",
+    "title": "Yakuza Kiwami 2",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "yakuzakiwami2",
+      "yk2"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "judgment",
+    "title": "Judgment",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "judgment"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "lost-judgment",
+    "title": "Lost Judgment",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "lostjudgment",
+      "lj"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "final-fantasy-x-x-2-hd-remaster",
+    "title": "Final Fantasy X X-2 HD Remaster",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "finalfantasyxx2hdremaster",
+      "ffxxhr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "final-fantasy-xii-the-zodiac-age",
+    "title": "Final Fantasy XII The Zodiac Age",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "finalfantasyxiithezodiacage",
+      "ffxtza"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "final-fantasy-xv",
+    "title": "Final Fantasy XV",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "finalfantasyxv",
+      "ffx"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "final-fantasy-ix",
+    "title": "Final Fantasy IX",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "finalfantasyix",
+      "ffi"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "final-fantasy-xiv-dawntrail",
+    "title": "Final Fantasy XIV Dawntrail",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "finalfantasyxivdawntrail",
+      "ffxd"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "dragon-quest-xi-s",
+    "title": "Dragon Quest XI S",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "dragonquestxis",
+      "dqxs"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "dragon-quest-iii-hd-2d-remake",
+    "title": "Dragon Quest III HD-2D Remake",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "dragonquestiiihd2dremake",
+      "dqihr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "octopath-traveler",
+    "title": "Octopath Traveler",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "octopathtraveler",
+      "ot"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "octopath-traveler-ii",
+    "title": "Octopath Traveler II",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "octopathtravelerii",
+      "oti"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "triangle-strategy",
+    "title": "Triangle Strategy",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "trianglestrategy",
+      "ts"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "live-a-live",
+    "title": "Live A Live",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "livealive",
+      "lal"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "bravely-default-ii",
+    "title": "Bravely Default II",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "bravelydefaultii",
+      "bdi"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "xenoblade-chronicles-definitive-edition",
+    "title": "Xenoblade Chronicles Definitive Edition",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "xenobladechroniclesdefinitiveedition",
+      "xcde"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "xenoblade-chronicles-2",
+    "title": "Xenoblade Chronicles 2",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "xenobladechronicles2",
+      "xc2"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "xenoblade-chronicles-3",
+    "title": "Xenoblade Chronicles 3",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "xenobladechronicles3",
+      "xc3"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "fire-emblem-three-houses",
+    "title": "Fire Emblem Three Houses",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "fireemblemthreehouses",
+      "feth"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "fire-emblem-engage",
+    "title": "Fire Emblem Engage",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "fireemblemengage",
+      "fee"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "chrono-trigger",
+    "title": "Chrono Trigger",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "chronotrigger",
+      "ct"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "chained-echoes",
+    "title": "Chained Echoes",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "chainedechoes",
+      "ce"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "eiyuden-chronicle-hundred-heroes",
+    "title": "Eiyuden Chronicle Hundred Heroes",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "eiyudenchroniclehundredheroes",
+      "echh"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "suikoden-i-ii-hd-remaster",
+    "title": "Suikoden I & II HD Remaster",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "suikodeniiihdremaster",
+      "siihr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "trails-in-the-sky",
+    "title": "Trails in the Sky",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "trailsinthesky",
+      "tits"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "trails-through-daybreak",
+    "title": "Trails through Daybreak",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "trailsthroughdaybreak",
+      "ttd"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "trails-of-cold-steel",
+    "title": "Trails of Cold Steel",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "trailsofcoldsteel",
+      "tocs"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "ni-no-kuni-wrath-of-the-white-witch",
+    "title": "Ni no Kuni Wrath of the White Witch",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "ninokuniwrathofthewhitewitch",
+      "nnkwotww"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "visions-of-mana",
+    "title": "Visions of Mana",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "visionsofmana",
+      "vom"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "trials-of-mana",
+    "title": "Trials of Mana",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "trialsofmana",
+      "tom"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "star-ocean-the-second-story-r",
+    "title": "Star Ocean The Second Story R",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "staroceanthesecondstoryr",
+      "sotssr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "atelier-ryza",
+    "title": "Atelier Ryza",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "atelierryza",
+      "ar"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "valkyria-chronicles",
+    "title": "Valkyria Chronicles",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "valkyriachronicles",
+      "vc"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "valkyria-chronicles-4",
+    "title": "Valkyria Chronicles 4",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "valkyriachronicles4",
+      "vc4"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "unicorn-overlord",
+    "title": "Unicorn Overlord",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "unicornoverlord",
+      "uo"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "13-sentinels-aegis-rim",
+    "title": "13 Sentinels Aegis Rim",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "13sentinelsaegisrim",
+      "1sar"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "golden-sun",
+    "title": "Golden Sun",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "goldensun",
+      "gs"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "earthbound",
+    "title": "EarthBound",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "earthbound"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "paper-mario-the-thousand-year-door",
+    "title": "Paper Mario The Thousand-Year Door",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "papermariothethousandyeardoor",
+      "pmttd"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "super-mario-rpg",
+    "title": "Super Mario RPG",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "supermariorpg",
+      "smr"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "pokemon-legends-arceus",
+    "title": "Pokemon Legends Arceus",
+    "genre": "JRPG",
+    "recommended_profile": "Classic Console RPG",
+    "aliases": [
+      "pokemonlegendsarceus",
+      "pla"
+    ],
+    "accent_hex": "#F472B6"
+  },
+  {
+    "id": "balatro",
+    "title": "Balatro",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "balatro"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "slay-the-spire",
+    "title": "Slay the Spire",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "slaythespire",
+      "sts"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "vampire-survivors",
+    "title": "Vampire Survivors",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "vampiresurvivors",
+      "vs"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "dave-the-diver",
+    "title": "Dave the Diver",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "davethediver",
+      "dtd"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "hades-olympic-update",
+    "title": "Hades Olympic Update",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "hadesolympicupdate",
+      "hou"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "stardew-valley",
+    "title": "Stardew Valley",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "stardewvalley",
+      "sv"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "celeste-classic",
+    "title": "Celeste Classic",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "celesteclassic",
+      "cc"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "disco-elysium",
+    "title": "Disco Elysium",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "discoelysium",
+      "de"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "outer-wilds-echoes-of-the-eye",
+    "title": "Outer Wilds Echoes of the Eye",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "outerwildsechoesoftheeye",
+      "oweote"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "tunic-fox",
+    "title": "Tunic Fox",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "tunicfox",
+      "tf"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "chants-of-sennaar",
+    "title": "Chants of Sennaar",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "chantsofsennaar",
+      "cos"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "return-of-the-obra-dinn",
+    "title": "Return of the Obra Dinn",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "returnoftheobradinn",
+      "rotod"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "papers-please",
+    "title": "Papers Please",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "papersplease",
+      "pp"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "case-of-the-golden-idol",
+    "title": "Case of the Golden Idol",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "caseofthegoldenidol",
+      "cotgi"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "inscription",
+    "title": "Inscription",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "inscription"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "inscryption",
+    "title": "Inscryption",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "inscryption"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "enter-the-gungeon",
+    "title": "Enter the Gungeon",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "enterthegungeon",
+      "etg"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "binding-of-isaac-repentance",
+    "title": "Binding of Isaac Repentance",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "bindingofisaacrepentance",
+      "boir"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "nuclear-throne",
+    "title": "Nuclear Throne",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "nuclearthrone",
+      "nt"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "crypt-of-the-necrodancer",
+    "title": "Crypt of the NecroDancer",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "cryptofthenecrodancer",
+      "cotn"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "ftl-faster-than-light",
+    "title": "FTL Faster Than Light",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "ftlfasterthanlight",
+      "fftl"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "into-the-breach",
+    "title": "Into the Breach",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "intothebreach",
+      "itb"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "darkest-dungeon",
+    "title": "Darkest Dungeon",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "darkestdungeon",
+      "dd"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "darkest-dungeon-ii",
+    "title": "Darkest Dungeon II",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "darkestdungeonii",
+      "ddi"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "cult-of-the-lamb",
+    "title": "Cult of the Lamb",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "cultofthelamb",
+      "cotl"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "moonlighter",
+    "title": "Moonlighter",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "moonlighter"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "dredge-the-iron-rig",
+    "title": "Dredge The Iron Rig",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "dredgetheironrig",
+      "dtir"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "spiritfarer",
+    "title": "Spiritfarer",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "spiritfarer"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "night-in-the-woods",
+    "title": "Night in the Woods",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "nightinthewoods",
+      "nitw"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "firewatch",
+    "title": "Firewatch",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "firewatch"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "what-remains-of-edith-finch",
+    "title": "What Remains of Edith Finch",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "whatremainsofedithfinch",
+      "wroef"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "journey",
+    "title": "Journey",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "journey"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "abzu",
+    "title": "Abzu",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "abzu"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "flower",
+    "title": "Flower",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "flower"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "shadow-of-the-colossus",
+    "title": "Shadow of the Colossus",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "shadowofthecolossus",
+      "sotc"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "the-last-guardian",
+    "title": "The Last Guardian",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "thelastguardian",
+      "tlg"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "ico",
+    "title": "Ico",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "ico"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "untitled-goose-game",
+    "title": "Untitled Goose Game",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "untitledgoosegame",
+      "ugg"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "a-short-hike",
+    "title": "A Short Hike",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "ashorthike",
+      "ash"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "lil-gator-game",
+    "title": "Lil Gator Game",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "lilgatorgame",
+      "lgg"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "webfishing",
+    "title": "Webfishing",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "webfishing"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "brotato",
+    "title": "Brotato",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "brotato"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "holocure",
+    "title": "Holocure",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "holocure"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "geometry-wars-3",
+    "title": "Geometry Wars 3",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "geometrywars3",
+      "gw3"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "rez-infinite",
+    "title": "Rez Infinite",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "rezinfinite",
+      "ri"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "tetris-effect-connected",
+    "title": "Tetris Effect Connected",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "tetriseffectconnected",
+      "tec"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "lumines-remastered",
+    "title": "Lumines Remastered",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "luminesremastered",
+      "lr"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "thumper",
+    "title": "Thumper",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "thumper"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "beat-saber",
+    "title": "Beat Saber",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "beatsaber",
+      "bs"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "hi-fi-rush",
+    "title": "Hi-Fi Rush",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "hifirush",
+      "hr"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "no-straight-roads",
+    "title": "No Straight Roads",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "nostraightroads",
+      "nsr"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "sayonara-wild-hearts",
+    "title": "Sayonara Wild Hearts",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "sayonarawildhearts",
+      "swh"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "hyper-light-drifter",
+    "title": "Hyper Light Drifter",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "hyperlightdrifter",
+      "hld"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "hotline-miami-collection",
+    "title": "Hotline Miami Collection",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "hotlinemiamicollection",
+      "hmc"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "wizard-of-legend",
+    "title": "Wizard of Legend",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "wizardoflegend",
+      "wol"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "children-of-morta",
+    "title": "Children of Morta",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "childrenofmorta",
+      "com"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "undertale",
+    "title": "Undertale",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "undertale"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "deltarune",
+    "title": "Deltarune",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "deltarune"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "omori",
+    "title": "Omori",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "omori"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "oneshot",
+    "title": "OneShot",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "oneshot"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "to-the-moon",
+    "title": "To the Moon",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "tothemoon",
+      "ttm"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "stray",
+    "title": "Stray",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "stray"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "little-kitty-big-city",
+    "title": "Little Kitty Big City",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "littlekittybigcity",
+      "lkbc"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "neon-abyss",
+    "title": "Neon Abyss",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "neonabyss",
+      "na"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "skul-the-hero-slayer",
+    "title": "Skul The Hero Slayer",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "skultheheroslayer",
+      "sths"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "20-minutes-till-dawn",
+    "title": "20 Minutes Till Dawn",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "20minutestilldawn",
+      "2mtd"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "have-a-nice-death",
+    "title": "Have a Nice Death",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "haveanicedeath",
+      "hand"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "curse-of-the-dead-gods",
+    "title": "Curse of the Dead Gods",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "curseofthedeadgods",
+      "cotdg"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "cobalt-core",
+    "title": "Cobalt Core",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "cobaltcore",
+      "cc"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "monster-train",
+    "title": "Monster Train",
+    "genre": "Indie",
+    "recommended_profile": "Indie Precision",
+    "aliases": [
+      "monstertrain",
+      "mt"
+    ],
+    "accent_hex": "#818CF8"
+  },
+  {
+    "id": "armored-core-vi-fires-of-rubicon",
+    "title": "Armored Core VI Fires of Rubicon",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "armoredcorevifiresofrubicon",
+      "acvfor",
+      "ac6",
+      "armoredcore6"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "civilization-vi",
+    "title": "Civilization VI",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "civilizationvi",
+      "cv"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "civilization-vii",
+    "title": "Civilization VII",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "civilizationvii",
+      "cv"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "xcom-2",
+    "title": "XCOM 2",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "xcom2",
+      "x2"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "xcom-enemy-unknown",
+    "title": "XCOM Enemy Unknown",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "xcomenemyunknown",
+      "xeu"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "age-of-empires-ii-definitive-edition",
+    "title": "Age of Empires II Definitive Edition",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "ageofempiresiidefinitiveedition",
+      "aoeide"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "age-of-empires-iv",
+    "title": "Age of Empires IV",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "ageofempiresiv",
+      "aoei"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "age-of-mythology-retold",
+    "title": "Age of Mythology Retold",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "ageofmythologyretold",
+      "aomr"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "starcraft-ii",
+    "title": "StarCraft II",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "starcraftii",
+      "si"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "warcraft-iii-reforged",
+    "title": "Warcraft III Reforged",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "warcraftiiireforged",
+      "wir"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "command-conquer-remastered",
+    "title": "Command & Conquer Remastered",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "commandconquerremastered",
+      "ccr"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "company-of-heroes-3",
+    "title": "Company of Heroes 3",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "companyofheroes3",
+      "coh3"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "total-war-warhammer-iii",
+    "title": "Total War Warhammer III",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "totalwarwarhammeriii",
+      "twwi"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "total-war-rome-ii",
+    "title": "Total War Rome II",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "totalwarromeii",
+      "twri"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "total-war-shogun-2",
+    "title": "Total War Shogun 2",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "totalwarshogun2",
+      "tws2"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "crusader-kings-iii",
+    "title": "Crusader Kings III",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "crusaderkingsiii",
+      "cki"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "europa-universalis-iv",
+    "title": "Europa Universalis IV",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "europauniversalisiv",
+      "eui"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "hearts-of-iron-iv",
+    "title": "Hearts of Iron IV",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "heartsofironiv",
+      "hoii"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "stellaris",
+    "title": "Stellaris",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "stellaris"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "victoria-3",
+    "title": "Victoria 3",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "victoria3",
+      "v3"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "frostpunk",
+    "title": "Frostpunk",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "frostpunk"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "frostpunk-2",
+    "title": "Frostpunk 2",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "frostpunk2",
+      "f2"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "manor-lords",
+    "title": "Manor Lords",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "manorlords",
+      "ml"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "cities-skylines",
+    "title": "Cities Skylines",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "citiesskylines",
+      "cs"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "cities-skylines-ii",
+    "title": "Cities Skylines II",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "citiesskylinesii",
+      "csi"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "planet-coaster-2",
+    "title": "Planet Coaster 2",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "planetcoaster2",
+      "pc2"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "planet-zoo",
+    "title": "Planet Zoo",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "planetzoo",
+      "pz"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "two-point-hospital",
+    "title": "Two Point Hospital",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "twopointhospital",
+      "tph"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "two-point-campus",
+    "title": "Two Point Campus",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "twopointcampus",
+      "tpc"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "rimworld",
+    "title": "RimWorld",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "rimworld"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "dwarf-fortress",
+    "title": "Dwarf Fortress",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "dwarffortress",
+      "df"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "oxygen-not-included",
+    "title": "Oxygen Not Included",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "oxygennotincluded",
+      "oni"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "factorio-space-age",
+    "title": "Factorio Space Age",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "factoriospaceage",
+      "fsa"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "timberborn",
+    "title": "Timberborn",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "timberborn"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "anno-1800",
+    "title": "Anno 1800",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "anno1800",
+      "a1"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "tropico-6",
+    "title": "Tropico 6",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "tropico6",
+      "t6"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "against-the-storm",
+    "title": "Against the Storm",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "againstthestorm",
+      "ats"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "marvel-s-midnight-suns",
+    "title": "Marvel's Midnight Suns",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "marvelsmidnightsuns",
+      "mms"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "shadow-tactics-blades-of-the-shogun",
+    "title": "Shadow Tactics Blades of the Shogun",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "shadowtacticsbladesoftheshogun",
+      "stbots"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "desperados-iii",
+    "title": "Desperados III",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "desperadosiii",
+      "di"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "commandos-origins",
+    "title": "Commandos Origins",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "commandosorigins",
+      "co"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "homeworld-3",
+    "title": "Homeworld 3",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "homeworld3",
+      "h3"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "battletech",
+    "title": "BattleTech",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "battletech"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "phoenix-point",
+    "title": "Phoenix Point",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "phoenixpoint",
+      "pp"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "wartales",
+    "title": "Wartales",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "wartales"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "wildfrost",
+    "title": "Wildfrost",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "wildfrost"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "wargroove",
+    "title": "Wargroove",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "wargroove"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "advance-wars-1-2",
+    "title": "Advance Wars 1+2",
+    "genre": "Strategy",
+    "recommended_profile": "Tactical Pointer Hybrid",
+    "aliases": [
+      "advancewars12",
+      "aw1"
+    ],
+    "accent_hex": "#9CA3AF"
+  },
+  {
+    "id": "microsoft-flight-simulator",
+    "title": "Microsoft Flight Simulator",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "microsoftflightsimulator",
+      "mfs"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "microsoft-flight-simulator-2024",
+    "title": "Microsoft Flight Simulator 2024",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "microsoftflightsimulator2024",
+      "mfs2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "dcs-world",
+    "title": "DCS World",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "dcsworld",
+      "dw"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "war-thunder",
+    "title": "War Thunder",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "warthunder",
+      "wt"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "ace-combat-7-skies-unknown",
+    "title": "Ace Combat 7 Skies Unknown",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "acecombat7skiesunknown",
+      "ac7su"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "project-wingman",
+    "title": "Project Wingman",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "projectwingman",
+      "pw"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "star-wars-squadrons",
+    "title": "Star Wars Squadrons",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "starwarssquadrons",
+      "sws"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "elite-dangerous",
+    "title": "Elite Dangerous",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "elitedangerous",
+      "ed"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "star-citizen",
+    "title": "Star Citizen",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "starcitizen",
+      "sc"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "kerbal-space-program",
+    "title": "Kerbal Space Program",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "kerbalspaceprogram",
+      "ksp"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "no-man-s-sky-worlds",
+    "title": "No Man's Sky Worlds",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "nomansskyworlds",
+      "nmsw"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "farming-simulator-25",
+    "title": "Farming Simulator 25",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "farmingsimulator25",
+      "fs2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "farming-simulator-22",
+    "title": "Farming Simulator 22",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "farmingsimulator22",
+      "fs2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "powerwash-simulator",
+    "title": "PowerWash Simulator",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "powerwashsimulator",
+      "ps"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "house-flipper-2",
+    "title": "House Flipper 2",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "houseflipper2",
+      "hf2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "pc-building-simulator-2",
+    "title": "PC Building Simulator 2",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "pcbuildingsimulator2",
+      "pbs2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "car-mechanic-simulator-2021",
+    "title": "Car Mechanic Simulator 2021",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "carmechanicsimulator2021",
+      "cms2"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "train-sim-world-5",
+    "title": "Train Sim World 5",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "trainsimworld5",
+      "tsw5"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "subwaysim-hamburg",
+    "title": "SubwaySim Hamburg",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "subwaysimhamburg",
+      "sh"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "thehunter-call-of-the-wild",
+    "title": "theHunter Call of the Wild",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "thehuntercallofthewild",
+      "tcotw"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "way-of-the-hunter",
+    "title": "Way of the Hunter",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "wayofthehunter",
+      "woth"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "fishing-planet",
+    "title": "Fishing Planet",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "fishingplanet",
+      "fp"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "call-of-the-wild-the-angler",
+    "title": "Call of the Wild The Angler",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "callofthewildtheangler",
+      "cotwta"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "construction-simulator",
+    "title": "Construction Simulator",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "constructionsimulator",
+      "cs"
+    ],
+    "accent_hex": "#2DD4BF"
+  },
+  {
+    "id": "police-simulator-patrol-officers",
+    "title": "Police Simulator Patrol Officers",
+    "genre": "Sim",
+    "recommended_profile": "Analog Sim Control",
+    "aliases": [
+      "policesimulatorpatrolofficers",
+      "pspo"
+    ],
+    "accent_hex": "#2DD4BF"
+  }
+]

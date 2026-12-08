@@ -1,0 +1,10 @@
+[package]
+name = "x20-agent"
+version = "0.28.0"
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+x20-protocol = { path = "../x20-protocol" }

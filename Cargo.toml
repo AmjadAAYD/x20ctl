@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/x20-protocol",
+    "crates/x20-transport",
+    "crates/x20-pcmode",
+    "crates/x20-haptics",
+    "crates/x20-community",
+    "crates/x20-agent",
+    "src-tauri",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

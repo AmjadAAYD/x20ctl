@@ -1,0 +1,15 @@
+[package]
+name = "x20-pcmode"
+version = "0.28.0"
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+x20-protocol = { path = "../x20-protocol" }
+x20-transport = { path = "../x20-transport" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+vigem-client = "0.1"
