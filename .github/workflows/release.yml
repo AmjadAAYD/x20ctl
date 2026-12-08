@@ -127,6 +127,8 @@ jobs:
         run: cargo test --workspace
 
       - name: Build Linux .deb, AppImage, and binary
+        env:
+          NO_STRIP: "true"
         run: npx tauri build --bundles deb,appimage
 
       - name: Collect canonical Linux release files
@@ -180,15 +182,40 @@ jobs:
           sha256sum * | sort -k2 > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Create or update draft GitHub Release
+      - name: Create or update GitHub Release (Pre-release for preview/beta/rc, Draft for stable)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG_CLEAN="${TAG#v}"
           TAG_CLEAN="${TAG_CLEAN#V}"
           TITLE="X20CTL V${TAG_CLEAN}"
+          IS_PRE=false
+          case "${TAG,,}" in
+            *-preview*|*-beta*|*-alpha*|*-rc*) IS_PRE=true ;;
+          esac
+
+          cat > /tmp/release-notes.md <<'NOTES_EOF'
+          ## X20CTL V0.028 Pre-Release (Rust + Tauri v2)
+
+          This pre-release packages the full Rust + Tauri v2 cross-platform rewrite of **X20CTL** for Windows and Linux testing. Existing stable `V0.027` auto-updaters intentionally ignore pre-releases.
+
+          ### Highlights
+          - **Native Multi-Brand Support:** EasySMX (KeyLinker BLE, X10 KRLY, D10 WinUSB, X20 Pro 160x80 LCD), GameSir (native VID `0x3537` HID up to 8000 Hz, onboard banks, Home Ring & 4-zone RGB, `GAMESIR:...` share codes, fast battery reader, real Eco Mode), and Xbox / Generic controllers.
+          - **Full Linux Parity:** `/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput` virtual PC Mode, PipeWire/PulseAudio audio haptics, MPRIS media controls, XDG Discord RPC, and `install-linux.sh` udev setup.
+          - **Universal Integrated-GPU Fast Mode:** Auto-detects Intel UHD/HD/Iris and AMD Radeon/Vega laptops for instant clicks and tab switches, with a live override under `Settings -> Appearance & Motion`.
+          - **Diagnostics & Polish:** Guided Smart Diagnosis, Disconnect Watchdog flight recorder, Feedback & interactive Controller Scan, Dashboard game right-click menu, Handle claim prompt, in-app FAQ, Windows 11 Task Manager `Apps` visibility, lean LZMA setup with optional SHA-256-verified ViGEmBus (never HidHide), and 6 full languages (`EN`, `FR`, `DE`, `ES`, `JA`, `AR`).
+
+          ### Verify Downloads
+          All binaries and installers in this release were compiled from source in GitHub Actions and match the checksums in `SHA256SUMS.txt`.
+          NOTES_EOF
+
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
+          elif [ "$IS_PRE" = "true" ]; then
+            gh release create "$TAG" dist/* \
+              --title "$TITLE" \
+              --notes-file /tmp/release-notes.md \
+              --prerelease
           else
             gh release create "$TAG" dist/* \
               --title "$TITLE" \
