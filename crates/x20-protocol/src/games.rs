@@ -294,15 +294,17 @@ pub fn parse_riot_client_installs(content: &str) -> Vec<(String, PathBuf, Option
         for (raw_dir, rc_exe) in map {
             let clean = raw_dir.trim_end_matches(['/', '\\']).replace('/', "\\");
             let p = PathBuf::from(&clean);
-            let name = p
-                .file_name()
-                .and_then(|n| n.to_str())
-                .map(|s| s.to_string())
-                .unwrap_or_default();
+            let segments: Vec<&str> = clean
+                .split(['/', '\\'])
+                .filter(|s| !s.is_empty())
+                .collect();
+            let name = segments.last().copied().unwrap_or_default().to_string();
             let title = if name.eq_ignore_ascii_case("live") || name.eq_ignore_ascii_case("pbe") {
-                p.parent()
-                    .and_then(|pp| pp.file_name())
-                    .and_then(|n| n.to_str())
+                segments
+                    .iter()
+                    .rev()
+                    .nth(1)
+                    .copied()
                     .unwrap_or(&name)
                     .to_string()
             } else {
