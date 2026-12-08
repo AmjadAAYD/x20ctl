@@ -1,0 +1,24 @@
+# X20CTL Linux udev Rules
+# Grants unprivileged user access (uaccess) to EasySMX, GameSir, and /dev/uinput for PC Mode.
+# Install to: /etc/udev/rules.d/99-x20ctl-controllers.rules
+# Then reload: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Linux PC Mode virtual controller, mouse, and keyboard output (/dev/uinput)
+KERNEL=="uinput", MODE="0660", GROUP="input", TAG+="uaccess"
+
+# GameSir VID 0x3537 (G7 Pro 8K, G7 Pro, Cyclone 2, Tarantula Pro 8K, G7 SE)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3537", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="3537", MODE="0660", TAG+="uaccess"
+
+# EasySMX X20 / X20 Pro 2.4 GHz Receiver & Composite USB (VID 0x413D)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="413d", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="413d", MODE="0660", TAG+="uaccess"
+
+# EasySMX D10 Wired / 2.4 GHz Receiver (VID 0x2345 PID 0xE062 & 0x2DC8)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2345", ATTRS{idProduct}=="e062", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2345", ATTR{idProduct}=="e062", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2dc8", ATTR{idProduct}=="3109", MODE="0660", TAG+="uaccess"
+
+# EasySMX X20 Pro Front Screen White Flash Mode Serial Port (VID 0xEEEF PID 0x268A)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="eeef", ATTRS{idProduct}=="268a", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="eeef", ATTR{idProduct}=="268a", MODE="0660", TAG+="uaccess"
