@@ -13,7 +13,7 @@
   "dependencies": {
     "@tauri-apps/api": "^2.9.1",
     "@types/three": "^0.187.0",
-    "framer-motion": "^12.4.10",
+    "framer-motion": "^15.0.1",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
