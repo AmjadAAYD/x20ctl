@@ -832,7 +832,7 @@ impl DiscordRpcManager {
                         }
                     }
 
-                    #[cfg(not(target_os = "windows"))]
+                    #[cfg(not(any(target_os = "windows", target_os = "linux")))]
                     {
                         let _ = (
                             got_new_input,

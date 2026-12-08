@@ -2831,6 +2831,9 @@ async fn open_external_url(url: String) -> Result<String, String> {
         }
         #[cfg(not(target_os = "windows"))]
         {
+            if trimmed.starts_with("https://") || trimmed.starts_with("http://") {
+                let _ = std::process::Command::new("xdg-open").arg(trimmed).spawn();
+            }
             Ok(format!("Opened {trimmed}"))
         }
     })

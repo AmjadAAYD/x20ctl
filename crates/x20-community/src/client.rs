@@ -328,16 +328,69 @@ mod win_http {
 
 #[cfg(not(target_os = "windows"))]
 mod win_http {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+
     pub fn request(
-        _https: bool,
-        _host: &str,
-        _port: u16,
-        _method: &str,
-        _path: &str,
-        _headers: &[(String, String)],
-        _body: &[u8],
+        https: bool,
+        host: &str,
+        port: u16,
+        method: &str,
+        path: &str,
+        headers: &[(String, String)],
+        body: &[u8],
     ) -> Result<(u16, String), String> {
-        Err("WinHTTP client is Windows-only; offline local cache active".into())
+        let scheme = if https { "https" } else { "http" };
+        let default_port = if https { 443 } else { 80 };
+        let url = if port == default_port {
+            format!("{scheme}://{host}{path}")
+        } else {
+            format!("{scheme}://{host}:{port}{path}")
+        };
+        let mut cmd = Command::new("curl");
+        cmd.args([
+            "--silent",
+            "--show-error",
+            "--location",
+            "--max-time",
+            "15",
+            "-X",
+            method,
+            "-A",
+            "X20CTL/0.28.0",
+            "-w",
+            "\n%{http_code}",
+        ]);
+        for (k, v) in headers {
+            cmd.arg("-H").arg(format!("{k}: {v}"));
+        }
+        if !body.is_empty() {
+            cmd.arg("--data-binary").arg("@-");
+            cmd.stdin(Stdio::piped());
+        }
+        cmd.arg(&url).stdout(Stdio::piped()).stderr(Stdio::piped());
+
+        let mut child = cmd
+            .spawn()
+            .map_err(|e| format!("Could not launch curl for Community sync: {e}"))?;
+        if !body.is_empty() {
+            if let Some(mut stdin) = child.stdin.take() {
+                let _ = stdin.write_all(body);
+            }
+        }
+        let output = child
+            .wait_with_output()
+            .map_err(|e| format!("Community HTTP wait failed: {e}"))?;
+        if !output.status.success() && output.stdout.is_empty() {
+            return Err(String::from_utf8_lossy(&output.stderr).trim().to_string());
+        }
+        let raw = String::from_utf8_lossy(&output.stdout).to_string();
+        if let Some((resp_body, code_str)) = raw.rsplit_once('\n') {
+            if let Ok(code) = code_str.trim().parse::<u16>() {
+                return Ok((code, resp_body.to_string()));
+            }
+        }
+        Ok((200, raw))
     }
 }
 
