@@ -1,52 +1,51 @@
 # Contributing to X20CTL
 
-Thank you for helping improve **X20CTL**. This guide covers the V0.025 codebase layout, local verification checks, and safe protocol/controller contributions.
+Thank you for helping improve **X20CTL**. This guide covers the Rust + Tauri v2 repository layout, local verification checks, and hardware protocol guidelines.
 
-## Repository layout
+## Repository Layout
 
 | Path | Purpose |
 |---|---|
-| `desktop-dotnet/X20Ctl.Product/` | Windows desktop app (.NET 10 WPF) and native C++ input helper (`tools/web-setup`, native engine) |
-| `desktop-dotnet/X20Ctl.Linux/` | Linux Studio frontend (.NET 10 Avalonia) sharing core logic from `X20Ctl.Zone` |
-| `desktop-dotnet/X20Ctl.Linux.Review/` | Headless Avalonia screen renderer and input-ownership verification harness |
-| `desktop-dotnet/X20Ctl.Zone/` | Shared cross-platform core: drafts, protocols (X20, X20 Pro, experimental X10), offline Agent XCTL, docs search |
-| `desktop-dotnet/X20Ctl.Simulation/` | Deterministic simulation fixtures for UI & controller flows |
-| `desktop-dotnet/X20Ctl.Zone.Tests/` | xUnit suite covering protocol frames, docs search, offline Agent, updater, and profiles |
-| `x20ctl/` | Python CLI (`x20`), model catalog (`x20ctl/controllers/catalog.json`), and protocol helpers |
-| `tools/controller-scan-kit/` | Read-only Windows Controller Scan Kit (`x20ctl-scanner`) for hardware evidence collection |
-| `tools/linux_controller_check/` | Standalone Python 3 scripts for Linux Controller Check and PC Mode |
-| `tools/linux-studio/` | Linux tarball, AppImage, and Flatpak packaging scripts & manifests |
-| `tools/wpf-ui-checks/` | Headless WPF UI invariant checks (`UiChecks`) |
-| `src/assets/controllers/` | Layered controller artwork, finishes, hit regions, and haptics contours |
+| `crates/x20-protocol/` | Controller catalog, EasySMX KeyLinker/KRLY/D10 codecs, GameSir `0x3537` HID bank codecs, Precision Response DSP curves, game scanner, official artwork cache, backups, and GitHub SHA-256 updater |
+| `crates/x20-transport/` | Cross-platform hardware transport for Windows & Linux (BLE GATT, HID / `hidraw`, D10 WinUSB, sysfs/PnP detection, fast battery reader, LT165 screen flashing) |
+| `crates/x20-pcmode/` | Virtual PC Mode engine (`ViGEmBus` on Windows, `/dev/uinput` + `evdev` on Linux), foreground game auto-switching, keyboard/mouse injection, macro playback |
+| `crates/x20-haptics/` | Offline 4-motor neural audio-to-haptics engine (WASAPI on Windows, PulseAudio/PipeWire on Linux) and audio-reactive RGB FFT pipeline |
+| `crates/x20-community/` | Community Workshop & Public Chat client (`x20ctl-workshop.aaydamjad.workers.dev`), local ECDSA identity vault, and moderation rules |
+| `crates/x20-agent/` | 100% offline Agent XCTL assistant and lighting/troubleshooting resolver |
+| `src-tauri/` | Tauri v2 desktop host, async command bridge, Win32 Task Manager visibility subclass, SMTC / MPRIS media session, Discord RPC, Disconnect Watchdog, and NSIS hooks |
+| `src/` | React 19 + TypeScript Studio UI, PS5 Horizon & Classic themes, 6-language i18n, and Universal iGPU Fast Mode (`src/lib/gpuTier.ts`) |
+| `public/` | Controller front/rear renders, brand wallpapers, platform badges, and UI audio cues |
+| `packaging/` | Linux udev rules + `install-linux.sh` installer and Windows MSIX packaging templates |
 
-## Local checks
+## Local Verification Checks
 
-Run these before committing changes:
+Run these before opening a pull request:
 
 ```powershell
-# Research boundary guard (no private captures/binaries in Git)
-python tools/check_research_boundary.py
+# 1. Rust workspace unit tests across all crates
+cargo test --workspace
 
-# Python regression suite (root + scan kit)
-python -m pytest -q -p no:cacheprovider
+# 2. TypeScript type-check and production Vite frontend bundle
+npm ci
+npm run build
 
-# Core .NET tests (protocol, Agent, docs, release versions)
-dotnet test desktop-dotnet/X20Ctl.Zone.Tests/X20Ctl.Zone.Tests.csproj
-
-# Windows WPF Studio + UI checks + Linux Studio builds (Windows host)
-dotnet build desktop-dotnet/X20Ctl.Product/X20Ctl.Product.csproj
-dotnet build tools/wpf-ui-checks/UiChecks.csproj
-dotnet build desktop-dotnet/X20Ctl.Linux/X20Ctl.Linux.csproj
-dotnet build desktop-dotnet/X20Ctl.Linux.Review/X20Ctl.Linux.Review.csproj
+# 3. Tauri desktop host compilation check
+cargo check --manifest-path src-tauri/Cargo.toml
 ```
 
-## Contributing controller support & protocol research
+On Linux, install the Tauri system dependencies first (Debian/Ubuntu example):
 
-- Follow [`docs/research-policy.md`](docs/research-policy.md). Never upload proprietary manufacturer DLLs, APKs, raw captures, or personal device identifiers (serials, MAC addresses) to public issues or PRs.
-- Use **Controller Check** / **Diagnostics** inside X20CTL, or the templates under [`docs/controller-scan-kit/templates/`](docs/controller-scan-kit/templates/), when reporting a controller layout or capture.
-- Never guess or claim unverified hardware writes. New native configuration commands require read-back verification and explicit documentation in [`docs/01-protocol.md`](docs/01-protocol.md).
+```bash
+sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libudev-dev libdbus-1-dev
+```
 
-## Pull requests & code style
+## Contributing Hardware Support & Protocol Research
 
-- Keep changes focused, tested, and honest about what was actually run on hardware vs. fixtures/offscreen renders.
-- Source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
+- Never upload proprietary manufacturer DLLs, APKs, raw unredacted captures, serial numbers, or Bluetooth MAC addresses to issues or pull requests.
+- Use **Settings -> Feedback & Support -> Controller Scan** inside X20CTL to capture sanitized hardware diagnostics when requesting new controller support.
+- Never guess or add unverified hardware write packets. Every native write path must include unit tests covering frame encoding/decoding and clear documentation of whether it was verified on physical hardware or fixtures.
+
+## Pull Requests & Licensing
+
+- Keep commits focused, tested, and honest about what was verified on physical controllers versus automated tests.
+- All contributions are licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).

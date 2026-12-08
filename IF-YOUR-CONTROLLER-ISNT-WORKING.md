@@ -1,41 +1,41 @@
 # If Your Controller Isn't Working
 
-<p><img src="assets/readme/header-troubleshoot.svg" alt="X20CTL Troubleshooting guide header" width="100%"></p>
+Quick troubleshooting guide for **EasySMX**, **GameSir**, and **Xbox / Generic** controllers on Windows and Linux.
 
-This guide covers quick fixes for V0.025 on Windows and Linux.
+> **Start inside the app first:** Open **Settings -> Smart Diagnosis** to run guided hardware, USB power, and driver checks, or use **Settings -> Feedback & Support -> Controller Scan** for step-by-step input verification.
 
-## The tester shows no input
+## Controller does not appear in scan
 
-- **Check how the controller is connected:** Make sure the USB cable supports data (some charging cables do not) or the 2.4 GHz wireless receiver is seated directly in a PC USB port rather than an unpowered hub.
-- **X20 Pro / X20 on 2.4 GHz dongle or DInput (`STK-7024X` / `0079:181C`):** If Steam or Windows reports a generic DInput pad (`STK-7024X`) and inputs do not appear in XInput tests, switch the physical controller back to **XInput mode** (PC mode on the controller hardware, not X20CTL's virtual PC Mode). Shared `0079:181C` DInput devices remain `Unconfirmed` because DInput descriptors are ambiguous across models.
-- **Steam Input conflict:** Steam Input can intercept or double-read your pad when PC Mode is active. Turn off **Steam Input** for that game or for generic controllers in Steam Settings while testing.
-- **Linux permissions / exclusive grab:** Ensure your user has read access to `/dev/input/event*` and, for PC Mode, write permission to `/dev/uinput` (see [`docs/linux-user-guide.md`](docs/linux-user-guide.md)).
+- **Power & mode check:** Confirm the controller is powered on and visible in Windows (`joy.cpl` or **Settings -> Bluetooth & devices**) or Linux (`ls /dev/input/event*` and `ls /dev/hidraw*`).
+- **GameSir controllers (VID `0x3537`):** Make sure the controller is in PC / XInput or native HID mode (not Switch or Android mode) when flashing onboard banks. Over 2.4 GHz or wired USB, close GameSir Nexus before applying changes so both apps do not contend for the `0xFFF0` HID interface.
+- **EasySMX X20 / X20 Pro over 2.4 GHz + BLE:** You can play over the 2.4 GHz receiver while X20CTL configures lighting and native settings over BLE. Keep your PC's Bluetooth radio turned on (no manual Windows pairing is required for KeyLinker BLE discovery).
+- **Linux permissions:** Run `./packaging/linux/install-linux.sh --with-pc-mode` (or install `packaging/linux/99-x20ctl-controllers.rules` to `/etc/udev/rules.d/` and add your user to the `input` group), then **unplug and replug** the controller (or log out and back in once).
 
-## I closed the app, or it seems to be still running
+## Random mid-game disconnects (G7 Pro 8K, 2.4 GHz dongles, USB)
 
-- Clicking the window **X** button can minimize X20CTL to the **system tray** so active **PC Mode** profiles stay live while you game. Look for the X20CTL icon in the Windows notification area (system tray) or Linux tray bar, right-click it, and choose **Quit** to close completely.
-- Closing or quitting X20CTL releases the virtual **PC Mode** controller (`ViGEmBus` / `uinput`) and restores normal hardware input immediately. If a game still sees a phantom controller after a crash, unplug and replug your physical pad or toggle HidHide/controller state.
+- Open **Studio -> Device -> Disconnect Watchdog** (or **Settings -> Smart Diagnosis**) to inspect the real-time event log and Windows **USB Selective Suspend** power audit.
+- Plug 8000 Hz / 2.4 GHz receivers directly into a rear motherboard USB port instead of an unpowered front-panel hub.
+- Disable USB Selective Suspend in your active Windows power plan if the Watchdog flags USB sleep dropouts.
 
-## Nothing appears in the scan
+## Battery level takes time or shows unavailable
 
-- Power on the controller and verify Windows Settings -> **Bluetooth & devices** (or `joy.cpl` / `ls /dev/input/event*` on Linux) sees the hardware or dongle.
-- **X20 Pro simultaneous 2.4 GHz dongle + BLE:** You can play over the 2.4 GHz receiver (`413D:2131`) while X20CTL configures RGB lighting and supported settings over simultaneous unpaired BLE — just make sure **PC Bluetooth is turned on** (no manual Windows Bluetooth pairing needed).
-- **Incorrect model popup (`Detected <other>, not <chosen>`):** In V0.025, if Windows identifies another EasySMX model than the tile you picked, choose **Continue as \<chosen\>** only if you are certain of the physical hardware, **Enter Studio as \<detected\>** to switch, or **Cancel**. Native BLE writes still double-check the hardware's own identity before writing.
+- **GameSir (`0x3537`):** X20CTL polls battery status within ~450 ms of connection and refreshes every 12 seconds. Wired-only pads (such as G7 SE) do not carry an internal battery.
+- **EasySMX BLE:** KeyLinker reports 4-level battery brackets over BLE. Make sure Bluetooth is enabled if you are connected via 2.4 GHz dongle.
+- **Xbox / Generic XInput:** Windows XInput reports 4-step battery levels for wireless Xbox pads; wired third-party XInput controllers may report wired/full status only.
 
-## A saved-profile error appeared
+## PC Mode is not working or games see double inputs
 
-- If X20CTL reports a **saved-profile error**, the local JSON file for your draft or PC Mode profile could not be read cleanly (for example, after an interrupted write).
-- X20CTL preserves the damaged file rather than silently overwriting it. Use **Reset selected profile** (under PC Mode / Dashboard) or **Reset** in **Tools**, or move the broken file out of `%LocalAppData%\X20CTL` (Windows) / `~/.config/x20ctl` (Linux) and re-save your setup.
+- **Windows:** Open **Studio -> PC Mode** to verify that **ViGEmBus 1.22.0** is installed. X20CTL never installs HidHide (to keep Bluetooth stable); if a game reads both the physical pad and virtual pad simultaneously, enable Steam Input exclusion or switch to native onboard hardware banks where supported (EasySMX X20/X20 Pro/X10/D10 and GameSir models).
+- **Linux:** Confirm `/dev/uinput` exists and is writable (`ls -l /dev/uinput`) and that the `uinput` kernel module is loaded (`lsmod | grep uinput`).
+- **Auto-disconnect safety:** Removing your controller from your active list or quitting X20CTL immediately tears down the virtual PC Mode gamepad so no phantom controller stays attached.
 
-## A write failed
+## App feels slow on integrated graphics or an older laptop
 
-- Move closer to the PC or use a wired USB connection / freshly paired Bluetooth link (`Tools -> Bluetooth manager`) before applying native changes on X20 or X20 Pro.
-- Close competing controller configuration apps (official EasySMX software, KeyLinker, or active game updaters) that may lock the Bluetooth GATT or USB serial interface.
-- Keep **PC Mode off** when saving native button/curve/macro/screen changes directly onto an X20 or X20 Pro. When PC Mode is on for any supported model, **Apply to PC mode** updates local software remapping instead of flashing controller memory.
-- Note: Linux Studio currently reads native settings via the optional Python `x20` client and does not write native settings over Bluetooth.
+- X20CTL automatically enables **Fast (iGPU)** mode on Intel UHD/HD/Iris, AMD Radeon/Vega integrated graphics, and low-core systems.
+- You can manually switch between **Auto**, **Fast (iGPU)**, **Balanced**, and **Full Visuals** anytime under **Settings -> Appearance & Motion -> Graphics & Performance Mode**.
 
-## Reset and reporting
+## Hardware factory reset & firmware notes
 
-- **Hardware factory reset (X20 / X20 Pro):** Hold **C** on the controller for 5 seconds (see [`docs/00-findings.md`](docs/00-findings.md)), or re-save defaults cleanly in Studio. X20CTL never flashes firmware.
-- **App reset:** Open **Tools** to reset local drafts/preferences or run **Controller Check** -> **Write scan** (read-only identify & read-back diagnostics).
-- **Need help?** Open **Diagnostics -> Copy report** (or **Agent XCTL -> Check-up**), verify no personal note you typed contains private info, and submit via the **Feedback** tab or GitHub Issues.
+- **X20CTL never flashes firmware.** If you need to upgrade or downgrade manufacturer firmware, open **Settings -> Feedback & Support -> Controller Scan** and select the firmware option for direct, model-specific official instructions.
+- **EasySMX X20 / X20 Pro hardware reset:** Hold **C** on the controller for 5 seconds to restore factory onboard defaults.
+- **App reset:** Delete `%LocalAppData%\X20Ctl` (Windows) or `~/.config/x20ctl` (Linux), or use **Settings -> Reset** inside X20CTL.

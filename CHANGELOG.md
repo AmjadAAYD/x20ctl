@@ -1,6 +1,24 @@
 # Changelog
 
-<p><img src="assets/readme/header-changelog.svg" alt="X20CTL Changelog header" width="100%"></p>
+## [Unreleased] - V0.028
+
+Full Rust + Tauri v2 + React 19 cross-platform rewrite of X20CTL unifying Windows and Linux under a single lean codebase while expanding native hardware support from EasySMX to GameSir and Xbox / Generic controllers. The archived `.NET` codebase from `V0.027` remains permanently browsable on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
+
+### Added
+
+- **Native Rust + Tauri v2 Architecture (Windows & Linux Parity).** Rebuilt the entire core across 6 Rust crates (`x20-protocol`, `x20-transport`, `x20-pcmode`, `x20-haptics`, `x20-community`, `x20-agent`) and a Tauri v2 desktop host. Added full Linux parity (`/dev/hidraw*`, sysfs PnP detection, `evdev` live telemetry, `/dev/uinput` virtual PC Mode, PulseAudio/PipeWire audio haptics, MPRIS media controls, XDG Discord RPC, Steam/Lutris/Heroic game discovery, and `packaging/linux/install-linux.sh` with udev rules).
+- **Native GameSir Support (VID `0x3537`, Usage Page `0xFFF0`).** Full native protocol support for **G7 Pro 8K**, **G7 Pro**, **Cyclone 2**, **Tarantula Pro 8K**, and **G7 SE**, including hardware memory banks, per-model RGB / Home Ring / dock controls, `GAMESIR:...` share-code import/export, rear paddle inspection renders, fast battery polling (~450 ms initial / 12 s live refresh), and real GameSir Eco Battery Saver (`250 Hz` wireless step-down, 5-minute sleep, LED/motor zeroing & clean restore).
+- **Xbox & Generic Controller Support.** Added a dedicated **Xbox / Generic** brand category with honest XInput/evdev detection (preventing phantom EasySMX X20 auto-connect), live telemetry, diagnostics, and PC Mode remapping/curves/macros.
+- **Precision Response Engine & Per-Game Profiles.** Added custom stick response curves, anti-deadzone, outer threshold, axial/radial calibration, onboard memory bank switching, and right-click game tile actions (`Play`, `Play with a Profile`, `Change Wallpaper`, `Remove Game from Dashboard` with permanent-hide confirmation).
+- **Smart Diagnosis, Disconnect Watchdog & Feedback Support.** Added a guided **Smart Diagnosis** wizard (with explicit safety consent before internal USB/HID/power probes), live **Disconnect Watchdog** ("Black Box" flight recorder + USB Selective Suspend audit), and a dedicated **Settings -> Feedback & Support** tab with interactive **Controller Scan** and model-specific firmware guidance.
+- **Universal Integrated-GPU Fast Mode.** Auto-detects Intel UHD/HD/Iris, AMD Radeon/Vega iGPUs, software renderers, and low-core systems at startup to disable WebGL2 shaders, `backdrop-filter` blur passes, and multi-layer hero bloat, with a manual **Graphics & Performance Mode** selector (`Auto / Fast (iGPU) / Balanced / Full Visuals`) in Settings.
+- **In-App FAQ, Handle Claim Prompt & Full 6-Language UI.** Added an in-app **FAQ** (leading with open-source security verification), a first-launch **Claim Your Handle** popup (with `"Do not remind me again"` and 2-day snooze), separated EasySMX/GameSir Eco details modal, lean LZMA NSIS setup with optional SHA-256-verified ViGEmBus PC Mode prompt, Windows 11 Task Manager `Apps` visibility (`WS_CAPTION` + `WM_NCCALCSIZE` subclass), and complete `EN`, `FR`, `DE`, `ES`, `JA`, and `AR` localization.
+
+### Changed
+
+- **Automatic Boot & Disconnect Safety.** Removed phantom USB connect sound and premature PC Mode activation on launch; removing a controller from your active list automatically tears down PC Mode and any virtual gamepad.
+- **Streamlined Community & Theme Guidance.** Removed redundant game filter chips in Community, added a `"Compatible with My Pad"` filter, updated non-affiliation notices for EasySMX and GameSir, and marked the legacy Apex theme as deprecated (`Not Recommended`).
+- **Auto-Updater Placement & Continuity.** Anchored the GitHub update banner dead-center at the top of the Dashboard and preserved the 3-digit `V0.017+` version comparator (`V0.028`) for seamless upgrades from `V0.027`.
 
 ## [V0.027] - 2026-11-28
 

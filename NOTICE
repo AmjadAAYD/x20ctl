@@ -11,51 +11,28 @@ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 Licence change: releases up to and including 4.1.0 Preview 2 were published
-under the MIT licence. From 4.1.0 Preview 3 the project is GPL-3.0-or-later.
-Code contributed under MIT keeps its MIT notice, reproduced in
-licenses/MIT-BEFORE-4.1.0-preview.3.txt; MIT code may be combined into a GPL
-work. Third-party notices are in the licenses/ folder.
+under the MIT licence. From 4.1.0 Preview 3 onward the project is
+GPL-3.0-or-later. Code contributed under MIT keeps its MIT notice, reproduced
+in licenses/MIT-BEFORE-4.1.0-preview.3.txt; MIT code may be combined into a
+GPL work. Third-party notices are in the licenses/ folder and THIRD_PARTY.md.
 
-Not affiliated with EasySMX
----------------------------
-X20CTL is an independent, unofficial interoperability project. It is not
-affiliated with, endorsed by, sponsored by or supported by EasySMX, ShenZhen
-ZhiXu Technology Co., Ltd., or any other manufacturer. EasySMX and all product
-names are trademarks of their respective owners and are used only to say which
-controllers X20CTL works with.
+Independent, Unofficial Interoperability Project
+------------------------------------------------
+X20CTL is an independent, unofficial open-source project. It is not affiliated
+with, endorsed by, sponsored by, or supported by EasySMX, ShenZhen ZhiXu
+Technology Co., Ltd., GameSir, Guangzhou Chicken Run Network Technology Co.,
+Ltd., Microsoft Corporation, Valve Corporation, or any other controller or
+platform manufacturer.
 
-No manufacturer firmware, application binaries or decompiled source are
-distributed with this project.
+EasySMX, GameSir, Xbox, PlayStation, Nintendo Switch, and all product names and
+trademarks are the property of their respective owners and are used solely for
+identification and compatibility documentation.
 
-Microsoft WebView2 SDK
-----------------------
-The Windows app includes the Microsoft WebView2 SDK (Microsoft.Web.WebView2),
-used for trigger rumble. Its licence, also in licenses/MICROSOFT-WEBVIEW2.txt:
+No manufacturer firmware, official application binaries, or decompiled
+proprietary source code are distributed with this project.
 
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * The name of Microsoft Corporation, or the names of its contributors 
-may not be used to endorse or promote products derived from this
-software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Microsoft WebView2 Runtime / SDK
+--------------------------------
+The Windows desktop app runs its interface via Tauri v2 on the Microsoft Edge
+WebView2 Runtime. The WebView2 SDK licence is reproduced in
+licenses/MICROSOFT-WEBVIEW2.txt.

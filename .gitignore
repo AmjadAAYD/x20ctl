@@ -1,67 +1,10 @@
-# Manufacturer binaries: kept locally for interoperability analysis, never redistributed.
-vendor/
-
-# Packet captures may contain device serials and pairing keys.
-captures/
-
-# Unpublished research and incoming contributions stay outside public source.
-/docs/research/
-/private-research/
-/research-inbox/
-*.pcap
-*.pcapng
-*.7z
-
-# APK and decompiler output
-*.apk
-*.dex
-jadx-out/
-
-# Default output of tools/report.py. Testers run it inside a clone, and it
-# names their controller, so it should never be committed by accident.
-controller-report.txt
-
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-*-debug.spec
-app.spec
-build/
-dist/
-*.egg-info/
-*.egg-link
-.eggs/
-
-.vscode/
-.idea/
 node_modules/
-.pytest_cache/
-.ruff_cache/
-*.log
+dist/
+target/
+src-tauri/target/
 artifacts/
-
-# Separate private X20ADMIN receiver; never include it in this repository.
-receiver/
-docs/SUBMISSIONS_SETUP.md
-
-# Local configuration and diagnostic archives.
-.env*
-!.env.example
-*.zip
-
-# Local .NET build/test output; keep native source and review evidence separate.
-publish/
-/desktop-dotnet/**/bin/
-/desktop-dotnet/**/obj/
-/desktop-dotnet/**/TestResults/
-# Volunteer scanner output and raw protocol traces stay private.
-results/
-scan-*/
-*.pcap
-*.pcapng
-*.btsnoop
-bugreport*
-
-# PC mode driver installers are fetched by the release workflow
-vendor/drivers/*.exe
+.DS_Store
+Thumbs.db
+*.log
+packaging/msix/stage/
+packaging/msix/out/

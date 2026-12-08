@@ -1,26 +1,28 @@
 # Privacy Notice
 
-X20CTL is **local first**: it requires no account, collects no background telemetry, and keeps your controller profiles and setups on your own computer.
+X20CTL is **local first**: it requires no account, collects zero background telemetry, and stores your controller setups, drafts, and diagnostic logs on your own device.
 
 ## What stays on your computer
 
-- **Setups, drafts & PC Mode profiles:** Button mappings, stick/trigger curves, macros, RGB lighting presets, keyboard/mouse bindings, vibration levels, and preferences are stored locally in your user configuration folder (`%LocalAppData%\X20CTL` on Windows; `~/.config/x20ctl` on Linux).
-- **Game library shelf:** X20CTL reads local launcher manifests (Steam, Epic, GOG, Riot on Windows; Steam, Heroic, Lutris on Linux) locally to display your installed games for per-game PC Mode profile switching. Game lists are never uploaded.
-- **100% offline Handheld Agent XCTL:** Phrase matching, typo correction, help search (`README.md`, `IF-YOUR-CONTROLLER-ISNT-WORKING.md`, `PRIVACY.md`), lighting suggestions, and telemetry Check-up run entirely on your machine. No external chat service or downloaded AI model is contacted.
-- **Controller Check-up & local diagnostics:** Drift checks, trigger sweeps, and button tests happen locally. Diagnostic reports saved to `~/X20CTLInputReports/` (or your chosen folder) stay on disk unless you choose to share them.
+- **Setups, drafts & PC Mode profiles:** Button assignments, stick and trigger curves, macros, RGB lighting presets, keyboard/mouse bindings, vibration calibration, and preferences stay locally in `%LocalAppData%\X20Ctl` on Windows or `~/.config/x20ctl` / `~/.local/share/x20ctl` on Linux.
+- **Local game library & official artwork cache:** X20CTL scans local launcher manifests (Steam, Epic, Riot, HoYoPlay, Xbox on Windows; Steam, Lutris, Heroic on Linux) on your machine so you can launch games and attach per-game controller profiles. Your installed game list is never uploaded. Official store key art is cached locally under `%LocalAppData%\X20Ctl\wallpaper-cache` (or `~/.cache/x20ctl`) with a 500 MB automatic LRU cap.
+- **100% offline Agent XCTL:** Phrase matching, typo correction, lighting guidance, and local diagnostics run completely offline in Rust with zero external AI API calls.
+- **Smart Diagnostics & Disconnect Watchdog:** Hardware probes, stick/trigger telemetry, USB power checks, and disconnect flight-recorder reports stay local on disk unless you explicitly export or submit them.
 
 ## Optional network requests (user-controlled)
 
-X20CTL makes network requests only in these three cases:
+X20CTL makes outbound network requests only in these opt-in or toggleable cases:
 
-1. **Update check (toggleable):** When **Keep X20CTL up to date** is enabled in **Tools**, startup queries GitHub's public releases API (`AmjadAAYD/x20ctl`) to check for a newer non-prerelease tag and verifies downloaded installers/bundles against `SHA256SUMS.txt`. Turn this toggle off to disable all automatic update checks.
-2. **Opt-in Controller Check & Feedback uploads:** Choosing **Scan and send** in Controller Check or **Send to X20CTL** in Feedback shows you the sanitized summary/fields on screen first and uploads only after your confirmation.
-3. **External links you click:** Links to GitHub, troubleshooting docs, or third-party pages open only when clicked in your default browser.
+1. **GitHub update check (toggleable):** When **Check for Updates at Startup** is enabled in Settings, X20CTL queries the public GitHub Releases API for `AmjadAAYD/x20ctl` and verifies downloaded updates against `SHA256SUMS.txt`. You can disable automatic checks anytime in **Settings -> Updates**.
+2. **Community Workshop & Public Chat (opt-in):** Browsing community setups, claiming a handle, voting, or posting in public channels connects to the X20CTL Community Worker (`x20ctl-workshop.aaydamjad.workers.dev`). You can use X20CTL completely offline without ever claiming a handle.
+3. **Optional PC Mode driver download (user-confirmed):** On Windows, if you explicitly opt in to install the ViGEmBus driver during setup or inside Studio, X20CTL downloads the Microsoft WHQL-signed `ViGEmBus 1.22.0` release from GitHub and verifies its exact SHA-256 digest before running it.
+4. **Opt-in Feedback & Controller Scan reports:** Submitting a Feedback ticket or Controller Scan report previews the sanitized summary first and sends only after your confirmation.
+5. **External links you click:** Links to GitHub, troubleshooting guides, or store pages open in your default browser only when you click them.
 
-## What is stripped from exports & reports
+## What is stripped from diagnostic exports
 
-Diagnostic and Controller Check exports omit full device instance paths, Windows/Linux user paths (`C:\Users\...` / `/home/...`), controller serial numbers, and Bluetooth MAC addresses by default. Review any optional raw trace (`BEFORE_YOU_SEND.txt`) before sharing files from troubleshooting or the standalone `tools/controller-scan-kit` tool.
+Diagnostic and Controller Scan exports strip local OS usernames, full Windows/Linux home directory paths, controller serial numbers, and Bluetooth MAC addresses by default.
 
-## Contact & removal
+## Data removal
 
-All local X20CTL data can be deleted anytime from your local config folder (`%LocalAppData%\X20CTL` or `~/.config/x20ctl`) or via **Tools -> Reset** inside the app.
+All local X20CTL data can be deleted anytime by removing `%LocalAppData%\X20Ctl` (Windows) or `~/.config/x20ctl` and `~/.cache/x20ctl` (Linux), or by using **Settings -> Reset** inside the app.

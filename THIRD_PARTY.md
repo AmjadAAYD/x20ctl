@@ -1,21 +1,29 @@
-# Third-party components
+# Third-Party Components & Acknowledgments
 
-x20ctl source is GPL-3.0-or-later (see LICENSE and NOTICE; releases up to 4.1.0 Preview 2 were MIT). That does not relicense its dependencies.
+X20CTL source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). The sections below summarize the open-source libraries, system runtimes, optional drivers, and community protocol research that power X20CTL.
 
-The Windows app is a .NET 10 WPF application published self-contained, so it carries Microsoft's .NET runtime (MIT). Its native input engine is built from `native-core` in this repository. It also uses:
+## Core Runtime & Framework
 
-- [Nefarius.ViGEm.Client](https://github.com/nefarius/ViGEm.NET) (MIT) for PC mode's virtual pad.
-- System.IO.Ports (MIT) for the X20 Pro screen upload.
-- [Microsoft WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (BSD-3-Clause, text in `licenses/MICROSOFT-WEBVIEW2.txt` and NOTICE) for trigger rumble.
+| Component | License | Role in X20CTL |
+|---|---|---|
+| [Tauri v2](https://tauri.app/) | Apache-2.0 / MIT | Cross-platform desktop shell (WebView2 on Windows, WebKitGTK on Linux) |
+| [Rust Standard & Ecosystem Crates](https://crates.io/) (`serde`, `serde_json`, `windows`, etc.) | MIT / Apache-2.0 | Native protocols, HID/BLE/USB transport, PC Mode engine, audio haptics, offline Agent |
+| [React 19](https://react.dev/) & [Vite](https://vite.dev/) | MIT | Desktop Studio UI and production asset bundling |
+| [Framer Motion](https://www.framer.com/motion/) | MIT | Hardware-accelerated UI transitions (automatically trimmed in iGPU Fast Mode) |
+| [Three.js](https://threejs.org/) | MIT | Optional desktop ambient effects and console boot sequence (disabled in iGPU Fast Mode) |
+| [Lucide Icons](https://lucide.dev/) | ISC | Vector interface iconography |
+| Microsoft WebView2 Runtime | See [`licenses/MICROSOFT-WEBVIEW2.txt`](licenses/MICROSOFT-WEBVIEW2.txt) | System webview renderer on Windows 10/11 |
+| WebKitGTK 4.1 & Linux `evdev` / `uinput` | LGPL / GPL-2.0 | System webview and kernel virtual controller support on Linux |
 
-PC mode's installers for ViGEmBus and HidHide are fetched at release time, pinned by SHA-256 (see `.github/workflows/release.yml`); they keep their own licences.
+## Optional External Drivers (Downloaded Only With User Consent)
 
-The Linux Studio uses [Avalonia](https://github.com/AvaloniaUI/Avalonia) (MIT).
+- **ViGEmBus (`1.22.0`, WHQL-signed)** by Nefarius Software Solutions (BSD-3-Clause): Optional virtual Xbox 360 gamepad driver on Windows for PC Mode remapping, custom curves, and macros. X20CTL pins the exact SHA-256 checksum before launching the installer and **never installs HidHide**.
 
-The X10's configuration protocol (`desktop-dotnet/X20Ctl.Zone/X10/Krly.cs`) is ported from Edgard's [EasyGamepad](https://github.com/edgardmessias/easygamepad) (GPL-3.0-or-later), who decoded it.
+## Community Hardware Protocol Research & Open-Source Credits
 
-The EasySMX D10 Direct USB and 6-axis motion protocol (`desktop-dotnet/X20Ctl.Zone/D10/` and `desktop-dotnet/X20Ctl.Product/D10*.cs`, including wired `EP81`/`EP83`/`EP02` reports and wireless `C0/5A` + `C0/5C` vendor requests) is based on [Murphy605/PadLab](https://github.com/Murphy605/PadLab) (GPL-3.0). Wireless 2.4 GHz motion (`C0/5A` and `C0/5C`) requires PadLab's modified receiver firmware; X20CTL itself does not flash firmware.
+- **[Edgard (edgardmessias) / EasyGamepad](https://github.com/edgardmessias/easygamepad)** (GPL-3.0-or-later): EasySMX X10 KRLY / QMacro BLE GATT protocol (`0xFF00` service, live battery `0x31`, firmware `0x84`, paged settings `0x77`, face remaps `0x50`, M1/M2 macros `0x79`, upload plan, motor test `0x45`, factory reset `0x05`).
+- **[Murphy605 / PadLab](https://github.com/Murphy605/PadLab)** and **diniskss** (GPL-3.0): EasySMX D10 Direct USB (`045E:028E` `EP0x83` 500 Hz IMU / `EP0x02` rumble) and 2.4 GHz receiver (`2345:E062` `C0/5A` motion + `C0/5C` byte-13 special buttons) WinUSB protocol, IMU freshness/vibration guard insights, and Code 28 driver recovery research.
+- **[Gopher360](https://github.com/Tylemagne/Gopher360)** (Tylemagne, GPL-3.0): Desktop mouse-control ergonomics inspiration.
+- **[iitzrohan / ucon](https://github.com/iitzrohan/ucon)**, **[broroeror / gamesir-linux-tools](https://github.com/broroeror/gamesir-linux-tools)**, **[pedrosegato / gamesir-reverse-engineering](https://github.com/pedrosegato/gamesir-reverse-engineering)**, and **[KerbalSpace / gamesir-connect-codec](https://github.com/KerbalSpace/gamesir-connect-codec)** (MIT): Hardware-verified GameSir VID `0x3537` Usage Page `0xFFF0` HID protocol (`0x0F`/`0x10`/`0x12`), per-model register maps (Cyclone 2, G7 Pro 8K, G7 Pro, Tarantula Pro 8K, G7 SE), and `GAMESIR:...` share-code format.
 
-The command-line tool and protocol library in `x20ctl/` depend only on [Bleak](https://github.com/hbldh/bleak) (MIT).
-
-No controller vendor firmware, proprietary application or decompiled vendor source is included.
+Exact pinned dependency versions are tracked in [`Cargo.lock`](Cargo.lock) and [`package-lock.json`](package-lock.json).

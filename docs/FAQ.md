@@ -1,38 +1,45 @@
-<p align="center">
-  <img src="../assets/readme/header-faq.svg" alt="X20CTL Frequently Asked Questions" width="100%">
-</p>
+# Frequently Asked Questions (FAQ)
 
-Quick answers to the most common questions about X20CTL.
+## Is X20CTL a virus? Why did Windows SmartScreen warn me?
 
----
+**No. X20CTL is 100% open-source, local-first software licensed under GPL-3.0.**
 
-### Why use X20CTL instead of the KeyLinker phone app?
-- **No phone required:** Configure your controller directly on Windows or Linux without pairing it to Android/iOS every time.
-- **Unlocks PC-only features:** Run **Ambient Screen Sync** (LEDs match your monitor), upload custom images and animated GIFs to the X20 Pro `160x80` screen over USB, use **100% offline Agent XCTL**, and run per-game **PC Mode** profiles (Xbox 360 / PS4 emulation, 64-key macros, Controller as Mouse, and 200% rumble boost).
-- **Zero bloat:** Available as a single portable `.exe` or standard installer with no background telemetry or cloud account.
+Windows Defender SmartScreen shows an *"Unknown publisher"* warning on almost every independent open-source Windows executable that does not pay annually for an Extended Validation (EV) code-signing certificate. That prompt means *"this binary is new or unsigned"*, not that malware was detected.
 
-### Is X20CTL safe? Does it flash controller firmware?
-Yes, it is safe for normal use, and **X20CTL never flashes firmware** and leaves OTA update services untouched. Every hardware write (buttons, curves, macros, lighting) reads the current record first, backs up a checkpoint locally, writes once, and verifies by reading the record back.
+You can verify X20CTL yourself:
 
-### Why does Windows SmartScreen warn when opening the `.exe`?
-X20CTL has applied for free open-source code signing through the [SignPath Foundation](https://signpath.org/). Until signing is active, releases are unsigned, so Windows SmartScreen may show a warning on first launch. You can verify any download against `SHA256SUMS.txt` on the [Releases page](https://github.com/AmjadAAYD/x20ctl/releases) instead of disabling your antivirus.
+1. **Full source code is public** right here in [`AmjadAAYD/x20ctl`](https://github.com/AmjadAAYD/x20ctl) (Rust backend + React/TypeScript UI).
+2. **Reproducible CI builds & checksums:** Every official release is built from source by GitHub Actions (`.github/workflows/release.yml`) and published with `SHA256SUMS.txt`.
+3. **Standard-user app:** X20CTL does not require permanent administrator privileges, never injects into game processes, never flashes firmware, and never installs HidHide.
+4. **Build it yourself:** Anyone can clone the repo and run `cargo test --workspace` and `npm run tauri build` locally.
 
-### Can I configure lighting and settings while playing over the 2.4 GHz dongle?
-Yes on the **EasySMX X20 Pro**. Keep your PC's Bluetooth turned on (no need to pair the pad in Windows Bluetooth settings): X20CTL automatically uses simultaneous **2.4 GHz dongle (`413D:2131`) + unpaired BLE sync** to push RGB updates, Ambient Screen Sync, and settings while you play.
+## Which controllers are supported?
 
-### How does PC Mode work, and is it safe for online games?
-PC Mode creates a virtual Xbox 360 or PlayStation 4 controller via signed Nefarius drivers ([ViGEmBus](https://github.com/nefarius/ViGEmBus) + [HidHide](https://github.com/nefarius/HidHide)) on Windows or `/dev/uinput` on Linux. Your physical controller is hidden from games so there is no double input, and closing X20CTL (or holding **View + Menu**) restores your pad immediately.
-- **Anti-cheat notice:** Simple button remaps and curves behave like a standard controller, but **turbo and macros can violate anti-cheat rules in competitive online games**. Always check each game's policy first.
+- **EasySMX (Native Protocols + PC Mode):** X20, X20 Pro (including 160x80 LCD screen studio), X10 (native KRLY BLE), D10 (native WinUSB / 2.4 GHz IMU), X15, X05 Pro, and Dune 8K.
+- **GameSir (Native VID `0x3537` HID + PC Mode):** G7 Pro 8K, G7 Pro, Cyclone 2, Tarantula Pro 8K, and G7 SE (onboard memory banks, Precision Response curves, RGB/Home Ring, Eco Mode, `GAMESIR:...` share codes, and fast battery reader).
+- **Xbox & Generic Controllers:** Standard Xbox Series/One/360 and XInput/evdev gamepads work with live battery/input telemetry, Smart Diagnostics, and PC Mode remapping/curves/macros.
 
-### My controller shows up as `STK-7024X` (`0079:181C`) or isn't detected
-Switch the controller back from DirectInput (`STK-7024X`) to **XInput** mode, then check [IF-YOUR-CONTROLLER-ISNT-WORKING.md](../IF-YOUR-CONTROLLER-ISNT-WORKING.md).
+## Is X20CTL official EasySMX or GameSir software?
 
-### Which EasySMX controllers are supported, and where can I buy one?
-- **Full BLE GATT configuration:** EasySMX X20, EasySMX X20 Pro (+ RGB Studio & `160x80` USB screen).
-- **PC Mode + Read-only / Experimental:** EasySMX X15, X10, X05 Pro, D10, and Dune 8K.
-- **Thinking of buying an EasySMX controller?** Use the [EasySMX referral link (`?ref=X20CTL`)](https://www.easysmx.com/?ref=X20CTL) (10% affiliate commission supports X20CTL development at no extra cost to you).
+No. X20CTL is an independent, community-built open-source alternative and is **not affiliated with EasySMX, GameSir, or Microsoft**. No manufacturer firmware or proprietary binaries are bundled.
 
-### How can I support X20CTL?
-- Star the [GitHub repository](https://github.com/AmjadAAYD/x20ctl) so more EasySMX owners can find it.
-- Follow [@AmjadCTL on X](https://x.com/AmjadCTL) for update previews and release announcements.
-- Support development directly on [Ko-fi](https://ko-fi.com/x20ctl) or shop via the [EasySMX referral link](https://www.easysmx.com/?ref=X20CTL).
+## Does X20CTL run on Linux?
+
+Yes. X20CTL provides first-class Linux support with native `/dev/hidraw*` and sysfs controller detection, `evdev` telemetry, `/dev/uinput` virtual PC Mode, PulseAudio/PipeWire audio haptics, MPRIS media controls, XDG Discord Rich Presence, Steam/Lutris/Heroic game discovery, and a one-command setup script (`packaging/linux/install-linux.sh`) for udev rules and PC Mode.
+
+## What does Eco Battery Saver actually do?
+
+- **On EasySMX:** Turns controller RGB LEDs off via BLE, zeroes grip/trigger motors, pauses audio haptics and FFT capture, and slows background battery polling.
+- **On GameSir:** Steps wireless polling down to a power-saving 250 Hz profile, shortens idle sleep timeout to 5 minutes, dims/disables LED zones, and zeroes motors, then cleanly restores your previous settings when toggled off.
+
+## Why is there an iGPU Fast Mode?
+
+Many laptops and budget desktops run on Intel UHD/HD/Iris or AMD Radeon/Vega integrated graphics, where heavy glass blur (`backdrop-filter`) and WebGL background shaders cause lag. X20CTL automatically detects integrated GPUs on launch and switches to **Fast (iGPU)** mode so clicking games, switching tabs, and editing curves stays instant. You can override this anytime in **Settings -> Appearance & Motion**.
+
+## What is PC Mode and why is ViGEmBus optional?
+
+Native hardware configuration writes directly to onboard controller memory on supported EasySMX and GameSir pads and needs **no extra driver**. **PC Mode** creates a virtual Xbox 360 gamepad (`ViGEmBus` on Windows, `/dev/uinput` on Linux) for advanced software curves, per-game auto-switching, keyboard/mouse bindings, and macros on any controller. You can opt in during setup or skip it entirely.
+
+## Where did the older `.NET` (`V0.027`) version go?
+
+The legacy C#/.NET codebase is preserved permanently on the [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet) branch and in the historical GitHub Releases (`v0.017` through `v0.027`).
