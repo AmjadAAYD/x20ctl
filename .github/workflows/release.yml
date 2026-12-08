@@ -172,7 +172,7 @@ jobs:
           path: release-dist/*
 
   publish:
-    name: Generate SHA256SUMS and Publish Draft Release
+    name: Generate SHA256SUMS and Publish Release
     needs: [windows, linux]
     runs-on: ubuntu-22.04
     steps:
@@ -191,6 +191,7 @@ jobs:
       - name: Create or update GitHub Release (Pre-release for preview/beta/rc, Draft for stable)
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           TAG_CLEAN="${TAG#v}"
           TAG_CLEAN="${TAG_CLEAN#V}"
@@ -215,15 +216,17 @@ jobs:
           All binaries and installers in this release were compiled from source in GitHub Actions and match the checksums in `SHA256SUMS.txt`.
           NOTES_EOF
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/* --clobber
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --repo "$GH_REPO" --clobber
           elif [ "$IS_PRE" = "true" ]; then
             gh release create "$TAG" dist/* \
+              --repo "$GH_REPO" \
               --title "$TITLE" \
               --notes-file /tmp/release-notes.md \
               --prerelease
           else
             gh release create "$TAG" dist/* \
+              --repo "$GH_REPO" \
               --title "$TITLE" \
               --generate-notes \
               --draft
