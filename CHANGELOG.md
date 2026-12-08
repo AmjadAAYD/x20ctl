@@ -1,24 +1,76 @@
 # Changelog
 
-## [Unreleased] - V0.028
+## [V0.028-preview.1] - 2026-12-08
 
-Full Rust + Tauri v2 + React 19 cross-platform rewrite of X20CTL unifying Windows and Linux under a single lean codebase while expanding native hardware support from EasySMX to GameSir and Xbox / Generic controllers. The archived `.NET` codebase from `V0.027` remains permanently browsable on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
+Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on one lean codebase, adding native GameSir and Xbox/Generic support, introducing the Horizon Console-OS shell, global Guide-button daemon, Quick Tray Blade, Discord Rich Presence, Smart Diagnosis, Disconnect Watchdog, and Integrated-GPU Fast Mode. The legacy `.NET` codebase from `V0.027` remains archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
 
 ### Added
 
-- **Native Rust + Tauri v2 Architecture (Windows & Linux Parity).** Rebuilt the entire core across 6 Rust crates (`x20-protocol`, `x20-transport`, `x20-pcmode`, `x20-haptics`, `x20-community`, `x20-agent`) and a Tauri v2 desktop host. Added full Linux parity (`/dev/hidraw*`, sysfs PnP detection, `evdev` live telemetry, `/dev/uinput` virtual PC Mode, PulseAudio/PipeWire audio haptics, MPRIS media controls, XDG Discord RPC, Steam/Lutris/Heroic game discovery, and `packaging/linux/install-linux.sh` with udev rules).
-- **Native GameSir Support (VID `0x3537`, Usage Page `0xFFF0`).** Full native protocol support for **G7 Pro 8K**, **G7 Pro**, **Cyclone 2**, **Tarantula Pro 8K**, and **G7 SE**, including hardware memory banks, per-model RGB / Home Ring / dock controls, `GAMESIR:...` share-code import/export, rear paddle inspection renders, fast battery polling (~450 ms initial / 12 s live refresh), and real GameSir Eco Battery Saver (`250 Hz` wireless step-down, 5-minute sleep, LED/motor zeroing & clean restore).
-- **Xbox & Generic Controller Support.** Added a dedicated **Xbox / Generic** brand category with honest XInput/evdev detection (preventing phantom EasySMX X20 auto-connect), live telemetry, diagnostics, and PC Mode remapping/curves/macros.
-- **Precision Response Engine & Per-Game Profiles.** Added custom stick response curves, anti-deadzone, outer threshold, axial/radial calibration, onboard memory bank switching, and right-click game tile actions (`Play`, `Play with a Profile`, `Change Wallpaper`, `Remove Game from Dashboard` with permanent-hide confirmation).
-- **Smart Diagnosis, Disconnect Watchdog & Feedback Support.** Added a guided **Smart Diagnosis** wizard (with explicit safety consent before internal USB/HID/power probes), live **Disconnect Watchdog** ("Black Box" flight recorder + USB Selective Suspend audit), and a dedicated **Settings -> Feedback & Support** tab with interactive **Controller Scan** and model-specific firmware guidance.
-- **Universal Integrated-GPU Fast Mode.** Auto-detects Intel UHD/HD/Iris, AMD Radeon/Vega iGPUs, software renderers, and low-core systems at startup to disable WebGL2 shaders, `backdrop-filter` blur passes, and multi-layer hero bloat, with a manual **Graphics & Performance Mode** selector (`Auto / Fast (iGPU) / Balanced / Full Visuals`) in Settings.
-- **In-App FAQ, Handle Claim Prompt & Full 6-Language UI.** Added an in-app **FAQ** (leading with open-source security verification), a first-launch **Claim Your Handle** popup (with `"Do not remind me again"` and 2-day snooze), separated EasySMX/GameSir Eco details modal, lean LZMA NSIS setup with optional SHA-256-verified ViGEmBus PC Mode prompt, Windows 11 Task Manager `Apps` visibility (`WS_CAPTION` + `WM_NCCALCSIZE` subclass), and complete `EN`, `FR`, `DE`, `ES`, `JA`, and `AR` localization.
+- **Native GameSir Support (VID `0x3537`, Usage Page `0xFFF0`).**
+  - Dedicated model-accurate Studio and rear-paddle hardware renders for **GameSir G7 Pro 8K**, **GameSir G7 Pro**, **GameSir Cyclone 2**, **GameSir Tarantula Pro 8K**, and **GameSir G7 SE**.
+  - Onboard memory bank read/write sync (Banks 1-4, plus Bank 5 Shift Layer where supported) and `GAMESIR:` profile share-code import/export.
+  - Per-model GameSir Lighting: **Cyclone 2** 4-zone keyframe animation studio (Bank `0x20`, up to 8 frames, speed/brightness, Home/Profile LED swap option) and **G7 Pro 8K** 4-quadrant circular Home Ring (HSB 0-359) + charging dock LED and dock power/brightness controls.
+  - Hardware tuning controls per model: polling rate selection up to **8000 Hz**, 12-bit stick resolution and Raw Mode toggle, 0.1% 16-bit stick/trigger deadzones, Shift Layer & 3-key button chords, **Tarantula Pro 8K** 9-extra-button layout + physical ABXY swap & NFC controls, **G7 Pro** trigger force/sync flags, dual-block Aim & Tilt 6-axis gyro + 3.5 mm headset audio controls, and per-game auto-switching profiles with playtime tracking.
+  - **GameSir Precision Lab:** Live 36-sector circularity analyzer, hardware stick/trigger calibration flow, and built-in Aim Drill.
+  - Fast non-intrusive GameSir `0xFFF0` battery and firmware polling (~450 ms initial read, 12 s live refresh) plus real **GameSir Eco Battery Saver** (250 Hz wireless step-down, 5-minute auto-sleep, LED/motor zeroing, and automatic restore on disable).
+- **3-Brand Hardware Selector & Xbox / Generic Support.**
+  - New brand selector (**EasySMX**, **GameSir**, **Xbox / Generic**) with honest XInput / Linux `evdev` detection so standard Xbox and third-party controllers are recognized cleanly without being misidentified as an EasySMX X20.
+- **Horizon Console-OS Interface, Living WebGL2 Worlds & Control Center.**
+  - New default **Horizon** PlayStation-inspired console shell with animated console wake sequence, bottom controller dock, contextual **Mini-Guide** tips inside each workbench, and `Tab` / `Guide` **Control Center** overlay with 4 instant **Edge Memory Banks** (`Alt+1` through `Alt+4`).
+  - **Living WebGL2 Atmosphere Engine:** 5 procedural GPU shader worlds (`Obsidian Vapor`, `Twilight Bokeh`, `Prism Caustics`, `Deep Nebula`, `Kinetic Aurora`) with evolving cross-morph, fixed, or still modes and 100 ambient variants across 10 families.
+- **Global Guide Button Daemon, Always-On-Top Quick Blade & Taskbar Battery Overlay.**
+  - Background **Xbox / Home Button Daemon** (`XInputGetStateEx` ordinal 100): hold `Home` (~750 ms) anywhere on the desktop to toggle Fullscreen Horizon Console Mode, or press `Home + RB` (configurable to `Home + Start` or double-tap `Home`) to open the **System-Tray Quick Blade** popover with full gamepad and keyboard navigation for memory banks, RGB, vibration, Eco, PC Mode, Mouse Mode, Haptics, and Discord RPC.
+  - Live **Windows Taskbar Battery Progress Overlay** showing real-time controller battery level and charging/low-battery color state directly on the taskbar icon.
+- **Floating Live Media Widget (Windows SMTC & Linux MPRIS).**
+  - Detached floating Now Playing pod above the controller dock powered by Windows Global System Media Transport Controls (Spotify, YouTube/browsers, Apple Music, VLC, TIDAL) and Linux `playerctl` / MPRIS, with smooth timeline extrapolation and play/pause/skip controls.
+- **Discord Rich Presence Integration.**
+  - Native Windows Named Pipe and Linux XDG Unix Socket IPC (`discord-ipc-0..9`) displaying your active controller, transport, polling rate, battery level, and live detected game across an embedded **800-game catalog**, with a privacy toggle (hide game title) and custom Application ID override.
+- **Dashboard Context Menu, 4K Wallpaper Picker, Daily Game Pick & Newsroom Video Player.**
+  - Right-click **Console Context Menu** on game tiles (`Play`, `Play with a Profile`, `Change Wallpaper`, `Remove Game from Dashboard` with permanent-hide confirmation) plus a deterministic **Daily Game Pick**.
+  - **Game Wallpaper Modal** supporting official store, seasonal update, bundled 4K, community 4K, and local image uploads, with pinning, shuffling, and bounded disk artwork caching.
+  - **Newsroom & In-App Video Player** modal with native HTML5 playback, timeline scrubbing, `0.5x`-`2x` speed control, theater mode, and keyboard shortcuts.
+- **Universal Integrated-GPU Fast Mode.**
+  - Automatically detects Intel UHD/HD/Iris, AMD Radeon/Vega iGPUs, software renderers, and low-core systems at startup to disable WebGL2 shaders, `backdrop-filter` blurs, and heavy multi-layer transitions for instant clicks and tab switches, with a manual **Graphics & Performance Mode** override (`Auto`, `Fast (iGPU)`, `Balanced`, `Full Visuals`) under `Settings -> Appearance & Motion`.
+- **Smart Diagnosis Wizard, Disconnect Watchdog & Feedback/Controller Scan Tab.**
+  - Guided **Smart Diagnosis** wizard with explicit user safety consent before running internal USB, HID, driver, and power probes to report root-cause verdicts.
+  - Live **Disconnect Watchdog ("Black Box" Flight Recorder)** tracking USB resets, wireless dropouts, Windows USB Selective Suspend / registry power flags (`powercfg` / `wevtutil`), and Linux `usbcore` autosuspend / `journalctl` kernel USB events, with one-click report export.
+  - Dedicated **Settings -> Feedback & Support** tab combining an in-app bug/feedback form with a guided interactive **Controller Scan** (A-hold, trigger travel, stick bounds, rumble check, system audit) and model-specific firmware upgrade/downgrade guidance.
+- **Bluetooth-Safe ViGEmBus Setup & 1-Click HidHide / Bluetooth Repair.**
+  - Optional in-app SHA-256-verified WHQL **ViGEmBus** installer (never installs HidHide) paired with a **1-click Bluetooth & HidHide Repair** tool that disables active HidHide cloaking, removes orphan `HidHide` entries from Windows HIDClass/XboxComposite `UpperFilters`, and restarts Windows `bthserv` or Linux BlueZ/udev.
+- **Focus Mode, In-App FAQ, Handle Claim Prompt & Arabic (RTL) Localization.**
+  - Automatic and manual **Focus Mode** that locks controller menu navigation while editing remaps, curves, macros, keyboard/mouse binds, or diagnostics so pressing `B` never exits accidentally.
+  - Built-in **Settings -> FAQ** tab (open-source build transparency and SmartScreen verification), first-launch **Claim Your Handle** prompt (`Do not remind me again` and 2-day snooze), separated EasySMX/GameSir Eco details modal, and **Arabic (`العربية`, full RTL layout)** UI support.
 
 ### Changed
 
-- **Automatic Boot & Disconnect Safety.** Removed phantom USB connect sound and premature PC Mode activation on launch; removing a controller from your active list automatically tears down PC Mode and any virtual gamepad.
-- **Streamlined Community & Theme Guidance.** Removed redundant game filter chips in Community, added a `"Compatible with My Pad"` filter, updated non-affiliation notices for EasySMX and GameSir, and marked the legacy Apex theme as deprecated (`Not Recommended`).
-- **Auto-Updater Placement & Continuity.** Anchored the GitHub update banner dead-center at the top of the Dashboard and preserved the 3-digit `V0.017+` version comparator (`V0.028`) for seamless upgrades from `V0.027`.
+- **Full Rust + Tauri v2 + React 19 Rewrite & 76% to 91% Smaller Builds.**
+  - Replaced the separate Windows `.NET 10` WPF, Linux Avalonia, and C++ `native-core` codebases with a unified 6-crate Rust workspace (`x20-protocol`, `x20-transport`, `x20-pcmode`, `x20-haptics`, `x20-community`, `x20-agent`) and Tauri v2 desktop host.
+  - Reduced artifact sizes sharply compared to `V0.027`: Windows portable `.exe` dropped from **214.53 MB -> 18.45 MB (-91.4%)**, Linux `.AppImage` from **65.93 MB -> 15.76 MB (-76.1%)**, and Linux setup tarball from **68.98 MB -> 12.79 MB (-81.5%)**, alongside new standalone Windows LZMA NSIS (`12.14 MB`), `.msi` (`13.28 MB`), and Linux `.deb` (`13.05 MB`) packages.
+- **No Administrator Prompt on Startup & Windows 11 Task Manager `Apps` Visibility.**
+  - X20CTL now launches as a standard unprivileged desktop app without triggering a UAC elevation prompt every boot; elevation is requested only when running optional ViGEmBus setup or Bluetooth/HidHide repair.
+  - Added native `WS_CAPTION` + `WM_NCCALCSIZE` subclassing so the frameless window appears cleanly under **Apps** in Windows 11 Task Manager rather than Background Processes.
+- **Native Rust Linux Hardware Parity.**
+  - Replaced the legacy Avalonia UI and external Python scan scripts with direct Rust Linux backends: `/dev/hidraw*` (GameSir), `/sys/bus/usb` & `/sys/bus/hid` PnP discovery, `/dev/input/js*` live polling, `/dev/uinput` virtual PC Mode, PipeWire/PulseAudio `parec` audio haptics, MPRIS media controls, XDG Discord IPC, native Steam/Lutris/Heroic game discovery, and `packaging/linux/install-linux.sh` with `99-x20ctl-controllers.rules`.
+- **PC Mode Virtual Controller Targets.** The virtual output choice is now `Xbox 360`, `DualSense` (Standard HID), or `XInput Standard`, replacing the old `Xbox 360` / `PlayStation 4` pair.
+- **Safer Boot, Hot-Swap & Controller Removal Lifecycle.**
+  - Eliminated phantom USB connect sounds and premature PC Mode activation on launch; removing an active controller automatically shuts down PC Mode and any virtual gamepad, and hot-swapping physical pads updates slots cleanly without overwriting manual selections.
+- **Streamlined Community Filtering, Deprecation Notice & Update Banner.**
+  - Replaced per-game Community filter chips with a **"Compatible with My Pad"** filter and updated non-affiliation disclaimers for both EasySMX and GameSir.
+  - Marked the legacy `V0.027` Classic (**Apex**) interface as `Not Recommended` / deprecated in favor of **Horizon**.
+  - Centered the GitHub update banner at the top of the Dashboard while keeping the 3-digit `V0.017+` version comparator (`V0.028`) and pre-release filtering intact so `V0.027` auto-updaters stay on stable until `v0.028` releases.
+- **PlayStation 5 Console-OS Animated `README.md`.**
+  - Redesigned the repository README with an obsidian-cobalt PlayStation 5 Console-OS layout, flowing silk light ribbons, dual levitating controllers, and an animated 6-frame studio monitor showcase.
+
+### Removed
+
+- **Legacy `.NET 10` / WPF / Avalonia / C++ (`native-core`) Runtime & Forced UAC Elevation.** Removed from `main` (preserved permanently on `legacy/v0.027-dotnet`), along with the always-admin Windows manifest.
+- **HidHide Automatic Installation & Cloaking Dependency.** Removed HidHide bundling and filter management because it broke Windows Bluetooth stacks on many systems.
+- **5 Legacy Illustrated Themes.** Removed `Channel`, `Undertow`, `Alert`, `Slate`, and `Multiverse` themes (replaced by Horizon + Living WebGL2 Atmosphere worlds and the deprecated `Apex` view).
+- **5 Legacy UI Languages.** Removed Chinese (`中文`), Polish (`Polski`), Russian (`Русский`), Italian (`Italiano`), and Vietnamese (`Tiếng Việt`) during the i18n rewrite (V0.028 ships complete `EN`, `FR`, `DE`, `ES`, `JA`, and newly added RTL `AR`).
+- **1-on-1 Community Direct Messages (`DMs`) & Per-Game Community Filter Chips.** Removed private 1-on-1 DMs from Community Chat and replaced redundant game filter chips with `"Compatible with My Pad"`.
+- **Legacy PC Mode, Lab & Utility Extras.** Removed DS4Windows (`.xml`) and Steam Input (`.vdf`) profile importers, OBS Input Overlay, 8-slice Radial Shortcut Wheel, Tournament / Clean Mode, A/B Curve Blind Test, Aim Trainer (the Aim Drill now lives in GameSir Precision Lab), and Portable `./data` USB-Stick Mode.
+- **Legacy Linux Packaging Formats & Standalone Python Scan Kit.** Removed Linux Flatpak (`.flatpak`), musl tarball (`linux-musl-x64.tar.gz`), Python Controller Check ZIP (`linux-check.zip`), and `tools/controller-scan-kit` (replaced by `.deb`, `.AppImage`, setup `.tar.gz`, and the built-in Controller Scan wizard).
+- **Legacy Space / Starfield README Theme.** Removed all cosmic/starfield README artwork and SVG slices.
 
 ## [V0.027] - 2026-11-28
 
