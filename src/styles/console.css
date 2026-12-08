@@ -1,0 +1,1616 @@
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/orbitron-1.woff2") format("woff2");
+}
+
+:root {
+  /* X20CTL V0.027 ZoneSurfaces.xaml + Design.xaml exact tokens */
+  --zone-backdrop: #080E22;
+  --zone-chrome-surface: rgba(14, 24, 52, 0.086);
+  --zone-border-default: #26375A;
+  --zone-border-hover: #5978AC;
+  --zone-border-selected: #8AB9FF;
+  --zone-text-primary: #EDF2F8;
+  --zone-text-secondary: #A9B6C8;
+  --zone-text-muted: #92A0B2;
+  --zone-accent-primary: #5B9FE7;
+  --zone-accent-fill: #326EAE;
+  --zone-success: #78C39D;
+  --zone-warn: #D9B675;
+  --zone-error: #D78286;
+  --zone-placeholder-fill: #121E3A;
+
+  --ds-void: #04070F;
+  --ds-deep: #070C1B;
+  --ds-night: #0B1430;
+  --ds-text: #F4F7FD;
+  --ds-text-soft: #B4C0D8;
+  --ds-text-muted: #76839F;
+  --ds-accent: #3D8BFF;
+  --ds-accent-hi: #7DB6FF;
+  --ds-success: #34D399;
+  --ds-warn: #F5B45B;
+  --ds-danger: #FF5C7A;
+
+  /* Compatibility aliases for Device / Pickers */
+  --void: var(--ds-void);
+  --deep: var(--zone-backdrop);
+  --text: var(--ds-text);
+  --soft: var(--ds-text-soft);
+  --muted: var(--ds-text-muted);
+  --accent: var(--ds-accent);
+  --success: var(--ds-success);
+  --warn: var(--ds-warn);
+
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-futuristic: "Orbitron", "Segoe UI Variable Display", system-ui, sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  /* Custom design-engineering easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--zone-backdrop);
+  color: var(--ds-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Exact ZoneBackdrop.cs illuminated royal-navy stage */
+.console-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--zone-backdrop);
+  overflow: hidden;
+}
+
+.console-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(
+      66% 82% at 91% 8%,
+      rgba(36, 83, 194, 0.588) 0%,
+      rgba(36, 83, 194, 0.196) 45%,
+      rgba(36, 83, 194, 0) 100%
+    ),
+    radial-gradient(
+      62% 95% at 2% 63%,
+      rgba(20, 53, 135, 0.392) 0%,
+      rgba(20, 53, 135, 0.129) 45%,
+      rgba(20, 53, 135, 0) 100%
+    );
+}
+
+.console-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Apex surfaces: concentric depth, frosted hairline glow, layered transparent shadows */
+.zone-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(24, 38, 74, 0.78) 0%, rgba(15, 25, 52, 0.84) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(132, 168, 228, 0.18);
+  border-top-color: rgba(188, 216, 255, 0.24);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(210, 232, 255, 0.10),
+    0 10px 28px rgba(3, 7, 20, 0.34);
+  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zone-card:hover {
+    background: linear-gradient(180deg, rgba(31, 49, 92, 0.86) 0%, rgba(20, 33, 66, 0.90) 100%);
+    border-color: rgba(138, 185, 255, 0.44);
+    box-shadow:
+      inset 0 1px 0 rgba(218, 236, 255, 0.18),
+      0 14px 36px rgba(3, 8, 24, 0.46),
+      0 0 0 1px rgba(125, 182, 255, 0.12);
+  }
+}
+
+.zone-card-selected {
+  position: relative;
+  background: linear-gradient(180deg, rgba(32, 52, 94, 0.88) 0%, rgba(20, 34, 68, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(138, 185, 255, 0.82);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 240, 255, 0.22),
+    0 18px 46px rgba(3, 8, 24, 0.54),
+    0 0 28px rgba(61, 139, 255, 0.16);
+}
+
+/* Studio & Hub DS.Glass surface (refined frosted sapphire glass) */
+.ds-glass,
+.panel-navy {
+  background: linear-gradient(180deg, rgba(18, 29, 60, 0.76) 0%, rgba(11, 19, 44, 0.78) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(175, 200, 255, 0.18);
+  border-top-color: rgba(206, 224, 255, 0.28);
+  border-bottom-color: rgba(175, 200, 255, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(215, 232, 255, 0.10),
+    0 16px 40px rgba(0, 0, 0, 0.40);
+}
+
+.ds-glass-hover {
+  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-glass-hover:hover {
+    background: linear-gradient(180deg, rgba(26, 40, 82, 0.86) 0%, rgba(16, 27, 60, 0.84) 100%);
+    border-color: rgba(138, 185, 255, 0.46);
+    box-shadow:
+      inset 0 1px 0 rgba(224, 240, 255, 0.16),
+      0 18px 42px rgba(2, 6, 18, 0.48);
+  }
+}
+
+.ds-glass-hover:active {
+  transform: scale(0.985);
+}
+
+.ds-inner-cell,
+.panel-cell {
+  background: rgba(180, 205, 240, 0.068);
+  border: 1px solid rgba(175, 200, 255, 0.10);
+  border-radius: 12px;
+}
+
+/* Apex frosted capsule buttons with tactile 0.96 press scale */
+.x20-btn,
+.btn-console {
+  background: linear-gradient(180deg, rgba(50, 62, 88, 0.88) 0%, rgba(36, 45, 68, 0.92) 100%);
+  border: 1px solid rgba(132, 158, 204, 0.26);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(217, 234, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.22);
+  color: #F4F7FD;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 120ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .x20-btn:hover:not(:disabled),
+  .btn-console:hover:not(:disabled) {
+    background: linear-gradient(180deg, rgba(64, 79, 114, 0.94) 0%, rgba(46, 58, 86, 0.96) 100%);
+    border-color: rgba(154, 186, 240, 0.52);
+    box-shadow: inset 0 1px 0 rgba(230, 242, 255, 0.26), 0 6px 18px rgba(0, 0, 0, 0.30);
+  }
+}
+
+.x20-btn:active:not(:disabled),
+.btn-console:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.x20-btn:disabled,
+.btn-console:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.x20-btn-primary,
+.btn-primary {
+  background: linear-gradient(135deg, #4598F5 0%, #287CE9 100%);
+  border: 1px solid rgba(145, 200, 255, 0.8);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(40, 124, 233, 0.34);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 140ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 120ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .x20-btn-primary:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+    border-color: #B6D9FF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 24px rgba(40, 124, 233, 0.44);
+  }
+}
+
+.x20-btn-primary:active:not(:disabled),
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.x20-btn-primary:disabled,
+.btn-primary:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+/* Apex frosted tab track and select controls */
+.apex-tab-rail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 18, 40, 0.72);
+  border: 1px solid rgba(154, 186, 240, 0.16);
+  box-shadow: inset 0 1px 0 rgba(215, 232, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.apex-tab-btn {
+  position: relative;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #9EB0CE;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 150ms var(--ease-out), transform 110ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apex-tab-btn:hover {
+    color: #EDF4FF;
+  }
+}
+
+.apex-tab-btn:active {
+  transform: scale(0.96);
+}
+
+.apex-select {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(16, 28, 56, 0.88);
+  border: 1px solid rgba(154, 186, 240, 0.24);
+  color: #EDF2F8;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+}
+
+.apex-select:hover,
+.apex-select:focus {
+  border-color: rgba(138, 185, 255, 0.62);
+  background: rgba(22, 37, 72, 0.94);
+}
+
+.x20-btn-sm {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+/* Iconic Support capsule pill from ZoneSurfaces.xaml */
+.x20-btn-support {
+  width: 164px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(101deg, #F33B67 0%, #F1653D 70%, #FA843D 100%);
+  border: 1px solid #FFB29B;
+  box-shadow: 0 0 0 2px rgba(250, 132, 61, 0.25), 0 4px 16px rgba(243, 59, 103, 0.28);
+  padding: 0 8px 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 120ms ease, opacity 120ms ease, box-shadow 150ms ease;
+}
+
+.x20-btn-support:hover {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(255, 178, 155, 0.45), 0 6px 20px rgba(243, 59, 103, 0.36);
+}
+
+.x20-btn-support:active {
+  opacity: 0.82;
+}
+
+/* DS.Toggle pill switch */
+.x20-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #2A3656;
+  border: 1px solid rgba(175, 200, 255, 0.22);
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.x20-toggle[aria-checked="true"] {
+  background: linear-gradient(90deg, #2F7BFF 0%, #5AA2FF 100%);
+  border-color: #88BEFF;
+}
+
+.x20-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 160ms ease;
+}
+
+.x20-toggle[aria-checked="true"] .x20-toggle-thumb {
+  transform: translateX(20px);
+}
+
+/* Native-style window chrome icon buttons */
+.zone-win-btn {
+  width: 34px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #A9B6C8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.zone-win-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.zone-win-btn-close:hover {
+  background: rgba(207, 62, 82, 0.82);
+  color: #FFFFFF;
+}
+
+/* Razor-crisp hardware PNG rendering (ZERO CSS filter halos on alpha edges) */
+.controller-art-straight {
+  transform: none;
+  object-fit: contain;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.x20-art-shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.x20-art-halo {
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(184, 204, 234, 0.14) 0%,
+    rgba(184, 204, 234, 0.04) 55%,
+    rgba(184, 204, 234, 0) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes x20DotPulse {
+  0%, 100% {
+    opacity: 0.30;
+  }
+  25% {
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.30;
+  }
+}
+
+.x20-pulse-dot {
+  animation: x20DotPulse 1.5s ease-in-out infinite;
+}
+
+/* Clean scrollbars */
+.scroll-clean {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2A3B62 transparent;
+}
+
+.scroll-clean::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-clean::-webkit-scrollbar-thumb {
+  background-color: #2A3B62;
+  border-radius: 999px;
+}
+
+.shelf-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #2A3B62 transparent;
+}
+
+.shelf-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.shelf-scroll::-webkit-scrollbar-thumb {
+  background-color: #2A3B62;
+  border-radius: 999px;
+}
+
+/* ===== Console OS (macOS Glass) Theme ===== */
+.ps5-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #060911;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.ps5-silk-bg {
+  background-color: #060911;
+  background-image:
+    radial-gradient(62% 74% at 78% 18%, rgba(56, 114, 230, 0.34) 0%, rgba(28, 60, 148, 0.14) 48%, transparent 100%),
+    radial-gradient(54% 68% at 14% 84%, rgba(29, 78, 216, 0.22) 0%, transparent 100%),
+    linear-gradient(145deg, #070B15 0%, #0C1324 52%, #05080F 100%);
+}
+
+.ps5-focus-halo {
+  outline: 2.5px solid #FFFFFF;
+  outline-offset: 4px;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.34), 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+.ps5-frosted-pill {
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: rgba(14, 20, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.ps5-frosted-pill:hover {
+  background: rgba(24, 34, 56, 0.88);
+  border-color: rgba(255, 255, 255, 0.62);
+}
+
+.ps5-frosted-pill-primary {
+  height: 48px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #FFFFFF;
+  color: #080C16;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  transition: background 140ms ease, box-shadow 150ms ease;
+}
+
+.ps5-frosted-pill-primary:hover {
+  background: #FFFFFF;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.32), 0 12px 28px rgba(0, 0, 0, 0.46);
+}
+
+.ps5-glass-sheet {
+  background: rgba(12, 18, 32, 0.78);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+.ps5-activity-card {
+  background: rgba(12, 16, 28, 0.72);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ps5-activity-card:hover {
+  background: rgba(20, 26, 44, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.ps5-icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(14, 20, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ps5-icon-circle:hover {
+  background: rgba(24, 34, 56, 0.88);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 18px rgba(147, 197, 253, 0.26);
+}
+
+@keyframes ps5MoteFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.85;
+  }
+}
+
+.ps5-mote {
+  animation: ps5MoteFloat 6s ease-in-out infinite;
+}
+
+.ps5-focus-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid #8AB9FF;
+  box-shadow: 0 0 14px rgba(138, 185, 255, 0.32);
+  pointer-events: none;
+}
+
+/* Bespoke Horizon Settings & Telemetry Primitives */
+.ps5-blade {
+  background: rgba(12, 16, 28, 0.74);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  border-radius: 22px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+.ps5-subcell {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+}
+
+.ps5-chip {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease, box-shadow 130ms ease;
+}
+
+.ps5-chip:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 14px rgba(147, 197, 253, 0.22);
+}
+
+.ps5-chip:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.ps5-chip-active {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  color: #070B15;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
+  transition: box-shadow 130ms ease, background 130ms ease;
+}
+
+.ps5-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.ps5-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ps5-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.72), 0 0 2px rgba(96, 165, 250, 0.9);
+  cursor: pointer;
+  transition: transform 110ms ease;
+}
+
+.ps5-slider::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ps5-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.72), 0 0 2px rgba(96, 165, 250, 0.9);
+  cursor: pointer;
+  transition: transform 110ms ease;
+}
+
+.ps5-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.ps5-switch {
+  position: relative;
+  width: 42px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  flex-shrink: 0;
+}
+
+.ps5-switch[aria-checked="true"] {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+}
+
+.ps5-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #DCEBFF;
+  transition: transform 150ms cubic-bezier(0.2, 0.85, 0.25, 1), background 140ms ease;
+}
+
+.ps5-switch[aria-checked="true"] .ps5-switch-thumb {
+  transform: translateX(20px);
+  background: #070B15;
+}
+
+/* ============================================================================
+ * ACCESSIBILITY: KEYBOARD FOCUS, HIGH CONTRAST & REDUCED MOTION
+ * ============================================================================ */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-contrast: more) {
+  .ps5-blade,
+  .ps5-subcell,
+  .ds-glass,
+  .zone-card {
+    border-color: rgba(255, 255, 255, 0.78) !important;
+  }
+}
+
+html.a11y-high-contrast .ps5-blade,
+html.a11y-high-contrast .ps5-subcell,
+html.a11y-high-contrast .ds-glass,
+html.a11y-high-contrast .zone-card,
+html.a11y-high-contrast .ps5-chip,
+html.a11y-high-contrast .x20-btn {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(6, 10, 22, 0.94) !important;
+  color: #FFFFFF !important;
+}
+
+html.a11y-high-contrast .ps5-focus-halo {
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 18px rgba(255, 255, 255, 0.55) !important;
+}
+
+
+/* ============================================================================
+ * X20CTL V0.027 FX.CS CONSOLE MOTION, SPRING PRESS FEEDBACK, POPOVERS & PILLS
+ * ============================================================================ */
+
+/* Clean GPU-friendly button transitions (never shift hover hitboxes or override Framer Motion transforms) */
+button:not(.no-spring):not(:disabled) {
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease,
+    color 120ms ease,
+    box-shadow 140ms ease,
+    opacity 120ms ease;
+}
+
+button:not(.no-spring):not(:disabled):active {
+  filter: brightness(0.92);
+}
+
+@keyframes fxFwooshIn {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fxSlideTab {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fxPopoverDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fxRainbowBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.fx-fwoosh-in {
+  animation: fxFwooshIn 420ms cubic-bezier(0.37, 0, 0.22, 1) both;
+}
+
+.fx-tab-enter {
+  animation: fxSlideTab 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fx-popover-drop {
+  animation: fxPopoverDrop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Frameless Tauri titlebar drag surface */
+.x20-drag-region {
+  -webkit-app-region: drag;
+}
+
+.x20-drag-region button,
+.x20-drag-region input,
+.x20-drag-region a,
+.x20-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.x20-win-btn {
+  width: 32px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(226, 236, 252, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.x20-win-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.x20-win-btn-close:hover {
+  background-color: rgba(239, 68, 68, 0.85);
+  border-color: rgba(252, 165, 165, 0.5);
+  color: #ffffff;
+}
+
+/* Traditional X20CTL Rainbow-Ring Coral Support Pill (Image 7 parity) */
+.x20-support-wrap {
+  padding: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60A5FA, #C084FC, #FB7185, #FBBF24, #34D399, #60A5FA);
+  background-size: 200% 100%;
+  animation: fxRainbowBorder 6s linear infinite;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Polished Opaque Modern Pill for PS5 bottom controls & active setup (#8) */
+.ps5-opaque-pill {
+  background: linear-gradient(180deg, rgba(22, 29, 48, 0.94) 0%, rgba(14, 19, 34, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* Quick Panel frosted surface */
+.ps5-quick-popover {
+  background: linear-gradient(180deg, rgba(16, 22, 36, 0.94) 0%, rgba(10, 14, 24, 0.96) 100%);
+  backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Top-center clickable GitHub Update alert pill (#11) */
+.update-alert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.32) 0%, rgba(14, 165, 233, 0.24) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.65);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+  color: #F0F9FF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.update-alert-pill:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.48) 0%, rgba(14, 165, 233, 0.38) 100%);
+  border-color: #FFFFFF;
+}
+
+/* ============================================================================
+ * HORIZON SPATIAL ARCHITECTURAL PRIMITIVES (ZERO NATIVE NUMBER SPINNERS)
+ * ============================================================================ */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.hz-surface {
+  background: rgba(12, 18, 34, 0.66);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+}
+
+.hz-hairline-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hz-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.hz-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.hz-rail-item {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(226, 236, 252, 0.80);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.hz-rail-item:hover {
+  background: rgba(255, 255, 255, 0.075);
+  color: #FFFFFF;
+}
+
+.hz-rail-item-active {
+  color: #FFFFFF;
+}
+
+.hz-liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(147, 197, 253, 0.08) 42%,
+    rgba(9, 16, 34, 0.68) 100%
+  );
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px rgba(0, 0, 0, 0.44);
+}
+
+.hz-liquid-glass-tile {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(125, 196, 255, 0.05) 50%,
+    rgba(6, 12, 26, 0.46) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 160ms ease;
+}
+
+.hz-liquid-glass-tile:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(96, 165, 250, 0.14) 52%,
+    rgba(8, 16, 36, 0.52) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(14, 165, 233, 0.2);
+}
+
+/* Stable, stutter-free luminous hover polish (zero vertical hitbox shifting!) */
+.ps5-frosted-pill:hover,
+.ps5-frosted-pill-primary:hover,
+.ps5-chip:hover:not(:disabled),
+.ps5-chip-active:hover:not(:disabled),
+.ps5-icon-circle:hover {
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+}
+
+.hz-card-tile:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(96, 165, 250, 0.16);
+}
+
+.ps5-switch {
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.ps5-switch-thumb {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease !important;
+}
+
+.hz-card-tile {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.hz-card-tile:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.hz-card-tile-active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.24) 0%, rgba(255, 255, 255, 0.11) 100%);
+  border-color: #FFFFFF;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 26px rgba(96, 165, 250, 0.32),
+    0 12px 26px rgba(0, 0, 0, 0.38);
+}
+
+.hz-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(6, 11, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.hz-stepper-btn {
+  width: 26px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hz-stepper-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.hz-select {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(10, 16, 30, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.hz-select:hover,
+.hz-select:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================================
+ * CONSOLE OS WAKE HANDOFF (macOS Smoked-Glass Focus + Staggered UI Settle)
+ * ============================================================================ */
+.wake-backdrop-layer {
+  transition: filter 1100ms var(--ease-calm), transform 1100ms var(--ease-calm);
+}
+
+[data-wake-phase="waking"] .wake-backdrop-layer {
+  filter: blur(22px) brightness(0.42);
+  transform: scale(1.032);
+}
+
+[data-wake-phase="focusing"] .wake-backdrop-layer {
+  filter: blur(10px) brightness(0.76);
+  transform: scale(1.012);
+}
+
+[data-wake-phase="settling"] .wake-backdrop-layer,
+[data-wake-phase="done"] .wake-backdrop-layer {
+  filter: blur(0px) brightness(1);
+  transform: scale(1);
+}
+
+.wake-ui-part {
+  transition: opacity 640ms var(--ease-calm), transform 740ms var(--ease-calm);
+}
+
+[data-wake-phase="waking"] .wake-ui-part,
+[data-wake-phase="focusing"] .wake-ui-part {
+  opacity: 0;
+  transform: translateY(12px) scale(0.988);
+  pointer-events: none;
+}
+
+[data-wake-phase="settling"] .wake-ui-d1 {
+  transition-delay: 0ms;
+}
+
+[data-wake-phase="settling"] .wake-ui-d2 {
+  transition-delay: 75ms;
+}
+
+[data-wake-phase="settling"] .wake-ui-d3 {
+  transition-delay: 145ms;
+}
+
+[data-wake-phase="done"] .wake-ui-part {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wake-backdrop-layer,
+  .wake-ui-part {
+    transition: opacity 280ms ease;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ============================================================================
+ * HORIZON BOTTOM CONTROLLER PILL: GPU-COMPOSITED RACING OUTLINE & RGB GLOW
+ * ============================================================================ */
+@keyframes hzPillConicSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes hzScanDotPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes hzPillConnectSurge {
+  0% {
+    opacity: 0.25;
+  }
+  26% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+.hz-pill-border-mask {
+  position: absolute;
+  inset: -1px;
+  border-radius: 21px;
+  padding: 1.8px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+  mask-composite: exclude;
+}
+
+.hz-pill-conic-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 440px;
+  height: 440px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 120deg,
+    rgba(226, 232, 240, 0.34) 145deg,
+    transparent 168deg,
+    transparent 245deg,
+    rgba(56, 189, 248, 0.35) 280deg,
+    #7DD3FC 322deg,
+    #F8FAFC 344deg,
+    transparent 360deg
+  );
+  will-change: transform;
+  animation: hzPillConicSpin 2.4s linear infinite;
+}
+
+.hz-pill-rainbow-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 440px;
+  height: 440px;
+  background: conic-gradient(
+    from 0deg,
+    #38BDF8,
+    #A855F7,
+    #F43F5E,
+    #F59E0B,
+    #34D399,
+    #38BDF8
+  );
+  will-change: transform;
+  animation: hzPillConicSpin 5.5s linear infinite;
+}
+
+.hz-scan-dot-pulse {
+  will-change: transform, opacity;
+  animation: hzScanDotPulse 1.75s ease-in-out infinite;
+}
+
+.hz-pill-connect-surge {
+  animation: hzPillConnectSurge 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hzMediaEqPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.hz-media-eq-bar {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: hzMediaEqPulse 0.95s ease-in-out infinite;
+}
+
+.hz-media-eq-bar-2 {
+  animation-duration: 0.72s;
+  animation-delay: -0.25s;
+}
+
+.hz-media-eq-bar-3 {
+  animation-duration: 1.12s;
+  animation-delay: -0.52s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-pill-conic-spinner,
+  .hz-pill-rainbow-spinner,
+  .hz-scan-dot-pulse,
+  .hz-pill-connect-surge,
+  .hz-media-eq-bar {
+    animation: none !important;
+  }
+}
+
+html.x20-window-hidden .hz-pill-conic-spinner,
+html.x20-window-hidden .hz-pill-rainbow-spinner,
+html.x20-window-hidden .hz-scan-dot-pulse,
+html.x20-window-hidden .hz-media-eq-bar,
+html.x20-window-hidden .x20-pulse-dot,
+html.x20-window-hidden .ps5-mote,
+html.x20-window-hidden .x20-support-wrap {
+  animation-play-state: paused !important;
+}
+
+/* ============================================================================
+ * AUTHENTIC PLAYSTATION 5 GLOSSY GLASS SURFACES & SCULPTED CONSOLE BUTTONS
+ * (Zero colored neon 1px outline boxes or generic pill spam)
+ * ============================================================================ */
+
+.ps5-gloss-panel {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 22, 36, 0.72) 26%,
+    rgba(8, 12, 22, 0.84) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.ps5-gloss-subpanel {
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(8, 13, 24, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ps5-gloss-tile {
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(12, 17, 29, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  color: rgba(236, 243, 255, 0.90);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 180ms ease, color 140ms ease;
+}
+
+.ps5-gloss-tile:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(20, 27, 42, 0.76) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.ps5-gloss-tile-active {
+  border-radius: 14px;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(218, 232, 252, 0.12) 48%,
+    rgba(24, 32, 48, 0.84) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.44),
+    0 0 22px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.ps5-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 16, 26, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(235, 242, 252, 0.90);
+  white-space: nowrap;
+}
+
+/* Pure GPU-composited Game Dock Tile (ZERO width/height layout reflows!) */
+.ps5-game-tile {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0;
+  background-color: #0C1526;
+  cursor: pointer;
+  transform: translateZ(0) scale(1);
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+  will-change: transform;
+}
+
+.ps5-game-tile:hover {
+  transform: translateZ(0) translateY(-4px) scale(1.05);
+}
+
+.ps5-game-tile-selected {
+  transform: translateZ(0) scale(1.14);
+  border-radius: 22px;
+}
+
+.ps5-game-tile-selected:hover {
+  transform: translateZ(0) translateY(-3px) scale(1.16);
+}
+
+/* ============================================================================
+ * UNIVERSAL INTEGRATED GPU / LOW-SPEC FAST MODE (html.x20-gpu-lite)
+ * Zero backdrop-filter re-blur stalls, zero 440x440 conic mask spinners,
+ * zero full-screen blur filter churn, crisp PS5 dark glossy aesthetic at 60 FPS!
+ * ============================================================================ */
+
+html.x20-gpu-lite *,
+html.x20-gpu-lite *::before,
+html.x20-gpu-lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.x20-gpu-lite .ps5-glass-sheet,
+html.x20-gpu-lite .ps5-activity-card,
+html.x20-gpu-lite .ps5-blade,
+html.x20-gpu-lite .ps5-quick-popover,
+html.x20-gpu-lite .hz-surface,
+html.x20-gpu-lite .hz-liquid-glass,
+html.x20-gpu-lite .ds-glass,
+html.x20-gpu-lite .panel-navy,
+html.x20-gpu-lite .zone-card,
+html.x20-gpu-lite .zone-card-selected {
+  background: linear-gradient(180deg, rgba(16, 22, 38, 0.94) 0%, rgba(9, 13, 24, 0.97) 100%) !important;
+}
+
+html.x20-gpu-lite .ps5-gloss-panel {
+  background: linear-gradient(
+    168deg,
+    rgba(26, 34, 52, 0.94) 0%,
+    rgba(13, 18, 30, 0.96) 45%,
+    rgba(8, 12, 22, 0.98) 100%
+  );
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.x20-gpu-lite .hz-pill-conic-spinner,
+html.x20-gpu-lite .hz-pill-rainbow-spinner,
+html.x20-gpu-lite .x20-support-wrap,
+html.x20-gpu-lite .ps5-mote {
+  animation: none !important;
+}
+
+html.x20-gpu-lite .hz-pill-border-mask {
+  display: none !important;
+}
+
+html.x20-gpu-lite .wake-backdrop-layer {
+  filter: none !important;
+  transition: opacity 260ms ease !important;
+  transform: none !important;
+}
+
+html.x20-gpu-lite .ps5-focus-halo {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 12px 26px rgba(0, 0, 0, 0.55);
+}
