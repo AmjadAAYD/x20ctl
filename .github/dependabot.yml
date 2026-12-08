@@ -4,11 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    groups:
-      codeql-action:
-        patterns:
-          - "github/codeql-action*"
-  - package-ecosystem: pip
-    directory: /tools/controller-scan-kit
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /
     schedule:
       interval: weekly

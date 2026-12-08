@@ -1,28 +1,38 @@
 name: Request Controller Support
-description: Submit hardware scan data to add or verify support for an EasySMX / KeyLinker controller
+description: Request native protocol or layout support for a new EasySMX, GameSir, or third-party controller
 title: "[Controller]: "
 labels: ["controller-support"]
 body:
   - type: markdown
     attributes:
       value: |
-        X20CTL never guesses hardware writes. To add native BLE or USB support for a controller, run **Controller Check** inside X20CTL (or use the standalone [Controller Scan Kit](https://github.com/AmjadAAYD/x20ctl/tree/main/docs/controller-scan-kit)) and attach the generated ZIP report.
+        X20CTL never guesses hardware writes. To add native USB, HID, or BLE support for a controller, run **Settings -> Feedback & Support -> Controller Scan** inside X20CTL and attach the sanitized report below.
   - type: input
     id: model
     attributes:
-      label: Controller Name & Model
-      placeholder: e.g. EasySMX X15 / X10 / X05 Pro
+      label: Controller Brand & Model
+      placeholder: e.g. GameSir Super Nova / EasySMX X15
     validations:
       required: true
   - type: input
     id: ids
     attributes:
       label: USB VID:PID and/or BLE Name (if known)
-      placeholder: e.g. 413D:2131 / EasySMX X20Pro
+      placeholder: e.g. 3537:1071 / 413D:2131
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - Windows 10 / 11
+        - Linux
+        - Both Windows & Linux
+    validations:
+      required: true
   - type: textarea
     id: notes
     attributes:
-      label: Details & Scan Report
-      description: Attach your Controller Check ZIP or paste scan findings here.
+      label: Features & Diagnostic Details
+      description: List paddles, RGB zones, gyro, polling rate, or paste your sanitized Controller Scan report.
     validations:
       required: true

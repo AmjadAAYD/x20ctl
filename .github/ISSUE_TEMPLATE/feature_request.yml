@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new capability or studio improvement for X20CTL
+description: Suggest a new capability or Studio improvement for X20CTL
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -7,11 +7,11 @@ body:
     id: summary
     attributes:
       label: Feature Description
-      description: What would you like X20CTL to do, and how would it help your workflow?
+      description: What would you like X20CTL to do, and how would it improve your workflow?
     validations:
       required: true
   - type: input
     id: controller
     attributes:
       label: Target Controller / Platform
-      placeholder: e.g. EasySMX X20 Pro on Windows 11
+      placeholder: e.g. GameSir Cyclone 2 on Windows 11 / EasySMX X20 Pro on Linux

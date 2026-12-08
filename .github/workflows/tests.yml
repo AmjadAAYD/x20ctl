@@ -1,33 +1,65 @@
 name: Verification
+
 on:
   push:
-    branches: [main, 'codex/**', 'cleanup/**']
+    branches: ["main"]
   pull_request:
+    branches: ["main"]
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  python:
-    name: CLI and protocol (Python)
-    runs-on: windows-2025
+  verify:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux Tauri system libraries
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libudev-dev \
+            libdbus-1-dev \
+            libasound2-dev
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - name: Check public research boundary
-        run: python tools/check_research_boundary.py
-      - name: Install
-        run: python -m pip install "bleak>=0.22" "pytest>=8" "packaging>=23"
-      - name: Test
-        run: python -m pytest -q -p no:cacheprovider
-  dotnet:
-    name: Domain tests (.NET)
-    runs-on: windows-2025
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - name: Test
-        run: dotnet test desktop-dotnet/X20Ctl.Zone.Tests
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck and bundle frontend
+        run: npm run build
+
+      - name: Run Rust workspace tests
+        run: cargo test --workspace
+
+      - name: Check Tauri desktop binary
+        run: cargo check --manifest-path src-tauri/Cargo.toml
