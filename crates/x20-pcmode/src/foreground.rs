@@ -312,11 +312,20 @@ fn catalog800_index() -> &'static Catalog800Index {
     })
 }
 
+fn cross_platform_file_name(path: &str) -> &str {
+    path.trim().rsplit(['/', '\\']).next().unwrap_or(path).trim()
+}
+
+fn cross_platform_file_stem(path: &str) -> &str {
+    let fname = cross_platform_file_name(path);
+    match fname.rsplit_once('.') {
+        Some((stem, _)) if !stem.is_empty() => stem,
+        _ => fname,
+    }
+}
+
 pub fn clean_process_stem(process_name: &str) -> String {
-    let base = Path::new(process_name)
-        .file_stem()
-        .and_then(|s| s.to_str())
-        .unwrap_or(process_name);
+    let base = cross_platform_file_stem(process_name);
     let compact: String = base
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() { c } else { ' ' })
@@ -325,10 +334,7 @@ pub fn clean_process_stem(process_name: &str) -> String {
 }
 
 fn raw_exe_stem_lower(process_name: &str) -> String {
-    Path::new(process_name)
-        .file_stem()
-        .and_then(|s| s.to_str())
-        .unwrap_or(process_name)
+    cross_platform_file_stem(process_name)
         .trim()
         .to_ascii_lowercase()
 }
@@ -408,11 +414,7 @@ fn match_process_against_installed_catalog800(
     for entry in installed_games {
         if let Some(exe_path) = entry.exe_path.as_deref().filter(|s| !s.trim().is_empty()) {
             let entry_exe_norm = exe_path.replace('/', "\\").to_ascii_lowercase();
-            let entry_fname = Path::new(exe_path)
-                .file_name()
-                .and_then(|s| s.to_str())
-                .unwrap_or("")
-                .to_ascii_lowercase();
+            let entry_fname = cross_platform_file_name(exe_path).to_ascii_lowercase();
             if (!full_norm.is_empty() && full_norm == entry_exe_norm)
                 || (!entry_fname.is_empty() && entry_fname == proc_lower)
             {
@@ -938,11 +940,7 @@ fn match_process_against_any_installed_game<'a>(
         }
         if let Some(exe_path) = entry.exe_path.as_deref().filter(|s| !s.trim().is_empty()) {
             let entry_exe_norm = exe_path.replace('/', "\\").to_ascii_lowercase();
-            let entry_fname = Path::new(exe_path)
-                .file_name()
-                .and_then(|s| s.to_str())
-                .unwrap_or("")
-                .to_ascii_lowercase();
+            let entry_fname = cross_platform_file_name(exe_path).to_ascii_lowercase();
             if (!full_norm.is_empty() && full_norm == entry_exe_norm)
                 || (!entry_fname.is_empty() && entry_fname == proc_lower)
             {

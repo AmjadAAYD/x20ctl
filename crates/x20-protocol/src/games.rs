@@ -1006,6 +1006,17 @@ fn match_exe_stem_to_catalog_query(exe_stem: &str) -> Option<&'static str> {
     }
 }
 
+fn cross_platform_file_stem(path: &str) -> Option<&str> {
+    let fname = path.trim().rsplit(['/', '\\']).next()?.trim();
+    if fname.is_empty() {
+        return None;
+    }
+    Some(match fname.rsplit_once('.') {
+        Some((stem, _)) if !stem.is_empty() => stem,
+        _ => fname,
+    })
+}
+
 fn enrich_with_catalog(
     id: String,
     raw_title: String,
@@ -1020,7 +1031,7 @@ fn enrich_with_catalog(
     let exe_match = if direct_match.is_none() {
         exe_path
             .as_deref()
-            .and_then(|p| Path::new(p).file_stem().and_then(|s| s.to_str()))
+            .and_then(cross_platform_file_stem)
             .and_then(|stem| {
                 if let Some(mapped) = match_exe_stem_to_catalog_query(stem) {
                     fuzzy_match_game(mapped)
