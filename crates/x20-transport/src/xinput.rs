@@ -433,9 +433,11 @@ mod win_ffi {
                 }
             }
         }
+        let slots = &mut *guard;
         let mut buf = [0u8; 8];
         let mut disconnected = false;
-        if let Some(ref mut file) = guard.files[idx] {
+        if let Some(ref mut file) = slots.files[idx] {
+            let state = &mut slots.states[idx];
             for _ in 0..64 {
                 match file.read(&mut buf) {
                     Ok(8) => {
@@ -443,13 +445,11 @@ mod win_ffi {
                         let ev_type = buf[6] & !0x80; // strip JS_EVENT_INIT
                         let num = buf[7] as usize;
                         if ev_type == 1 && num < 16 {
-                            guard.states[idx].buttons[num] = val != 0;
-                            guard.states[idx].packet_number =
-                                guard.states[idx].packet_number.wrapping_add(1);
+                            state.buttons[num] = val != 0;
+                            state.packet_number = state.packet_number.wrapping_add(1);
                         } else if ev_type == 2 && num < 8 {
-                            guard.states[idx].axes[num] = val;
-                            guard.states[idx].packet_number =
-                                guard.states[idx].packet_number.wrapping_add(1);
+                            state.axes[num] = val;
+                            state.packet_number = state.packet_number.wrapping_add(1);
                         }
                     }
                     Ok(_) => break,
@@ -462,11 +462,11 @@ mod win_ffi {
             }
         }
         if disconnected {
-            guard.files[idx] = None;
-            guard.states[idx] = LinuxJsState::default();
+            slots.files[idx] = None;
+            slots.states[idx] = LinuxJsState::default();
             return None;
         }
-        Some(guard.states[idx].clone())
+        Some(slots.states[idx].clone())
     }
 
     pub fn poll_buttons_fast(slot_index: u8) -> Option<u16> {

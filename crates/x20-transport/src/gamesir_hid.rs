@@ -711,6 +711,7 @@ mod win_hid {
 
     impl OpenGameSirSession {
         pub fn open_first_live() -> Option<Self> {
+            let mut fallback: Option<Self> = None;
             for iface in enumerate_gamesir_fff0_interfaces() {
                 // O_NONBLOCK = 0o4000
                 let Ok(file) = OpenOptions::new()
@@ -725,13 +726,23 @@ mod win_hid {
                     iface,
                     file: Mutex::new(file),
                 };
-                if sess.transact(&gamesir_heartbeat_packet(), gamesir_cmd::HEARTBEAT_ACK, 150).is_some()
+                let _ = sess.write_report(&gamesir_heartbeat_packet(false));
+                if sess
+                    .transact(
+                        &gamesir_read_current_profile_packet(),
+                        gamesir_cmd::READ_CURRENT_PROFILE_ACK,
+                        180,
+                    )
+                    .is_some()
                     || sess.read_live_state(120).is_some()
                 {
                     return Some(sess);
                 }
+                if fallback.is_none() {
+                    fallback = Some(sess);
+                }
             }
-            None
+            fallback
         }
 
         pub fn write_report(&self, packet: &[u8]) -> Result<(), String> {
