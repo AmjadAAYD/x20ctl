@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { backend, type DiscordRpcStatus, type PlayerSlot } from "../bridge";
+import { backend, type DiscordRpcStatus, type OverlayConfig, type PlayerSlot } from "../bridge";
 import { playCue } from "../audio";
 import { formatSlotTransport } from "./HardwareRender";
 import type { EdgeSlotIndex, StudioConfigState } from "../views/studio/studioConfig";
@@ -67,8 +67,35 @@ export function TrayQuickPopover({
 
   const connected = Boolean(activeSlot?.connected);
   const batteryPct = activeSlot?.battery_pct;
+  const batteryLabel = activeSlot?.battery_label ?? "";
+  const isCharging = batteryLabel.toLowerCase().includes("charg");
+  const isWiredOnly =
+    connected &&
+    (batteryPct === null || batteryPct === undefined) &&
+    (batteryLabel.toLowerCase().includes("wired") || batteryLabel.toLowerCase().includes("usb"));
   const rgbOn = studioConfig.rgb.mode !== "Off" && !activeSlot?.eco_mode;
   const bankNames = studioConfig.edgeSlotNames;
+
+  const [overlayCfg, setOverlayCfg] = useState<OverlayConfig | null>(null);
+  useEffect(() => {
+    let active = true;
+    void backend.getOverlayConfig().then((cfg) => {
+      if (active) setOverlayCfg(cfg);
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleHud = () => {
+    playCue("enter");
+    void backend.toggleOverlayWindow().then((cfg) => setOverlayCfg(cfg)).catch(() => {});
+  };
+
+  const handleToggleHudLock = () => {
+    playCue("nav");
+    void backend.toggleOverlayClickThrough().then((cfg) => setOverlayCfg(cfg)).catch(() => {});
+  };
 
   // Full Gamepad & Keyboard focus navigation for Always-On-Top Quick Blade
   // Rows: 0 = Banks (4 cols), 1 = Toggles top (3 cols), 2 = Toggles bottom (3 cols),
@@ -260,13 +287,17 @@ export function TrayQuickPopover({
       : undefined;
 
   const batteryColor =
-    !connected || batteryPct === null || batteryPct === undefined
+    isWiredOnly
       ? "#94A3B8"
-      : batteryPct <= 20
-        ? "#EF4444"
-        : batteryPct <= 40
-          ? "#FBBF24"
-          : "#34D399";
+      : isCharging
+        ? "#38BDF8"
+        : !connected || batteryPct === null || batteryPct === undefined
+          ? "#94A3B8"
+          : batteryPct <= 20
+            ? "#EF4444"
+            : batteryPct <= 40
+              ? "#FBBF24"
+              : "#34D399";
 
   return (
     <motion.div
@@ -447,11 +478,93 @@ export function TrayQuickPopover({
           }}
         >
           <div style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: "0.08em", color: "rgba(203, 213, 225, 0.65)" }}>
-            BATTERY
+            {isCharging ? "CHARGING" : isWiredOnly ? "POWER" : "BATTERY"}
           </div>
           <div style={{ fontFamily: "var(--font-futuristic)", fontSize: 14, fontWeight: 700, color: batteryColor }}>
-            {connected && batteryPct !== null && batteryPct !== undefined ? `${batteryPct}%` : "--"}
+            {isWiredOnly
+              ? "USB"
+              : connected && batteryPct !== null && batteryPct !== undefined
+                ? `${isCharging ? "+ " : ""}${batteryPct}%`
+                : "--"}
           </div>
+        </div>
+      </section>
+
+      {/* Always-On-Top 3D Controller & Battery HUD Quick Strip */}
+      <section
+        style={{
+          marginTop: 8,
+          padding: "7px 10px",
+          borderRadius: 11,
+          background: overlayCfg?.enabled
+            ? "rgba(56, 189, 248, 0.12)"
+            : "rgba(255, 255, 255, 0.035)",
+          border: overlayCfg?.enabled
+            ? "1px solid rgba(56, 189, 248, 0.36)"
+            : "1px solid rgba(255, 255, 255, 0.09)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+        }}
+      >
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#F8FAFC" }}>
+            3D HUD Overlay
+          </div>
+          <div style={{ fontSize: 10, color: "rgba(203, 213, 225, 0.68)" }}>
+            {overlayCfg?.enabled
+              ? overlayCfg.click_through
+                ? "Active · Click-Through Locked"
+                : "Active · Drag to place per game"
+              : "Floating 3D pad + battery widget"}
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+          {overlayCfg?.enabled && (
+            <button
+              type="button"
+              data-testid="tray-hud-lock-btn"
+              onClick={handleToggleHudLock}
+              style={{
+                padding: "5px 9px",
+                borderRadius: 8,
+                border: overlayCfg.click_through
+                  ? "1px solid rgba(251, 191, 36, 0.55)"
+                  : "1px solid rgba(255, 255, 255, 0.14)",
+                background: overlayCfg.click_through
+                  ? "rgba(245, 158, 11, 0.22)"
+                  : "rgba(255, 255, 255, 0.06)",
+                color: "#F8FAFC",
+                fontSize: 10.5,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {overlayCfg.click_through ? "Unlock" : "Lock"}
+            </button>
+          )}
+          <button
+            type="button"
+            data-testid="tray-hud-toggle-btn"
+            onClick={handleToggleHud}
+            style={{
+              padding: "5px 10px",
+              borderRadius: 8,
+              border: overlayCfg?.enabled
+                ? "1px solid rgba(56, 189, 248, 0.6)"
+                : "1px solid rgba(255, 255, 255, 0.16)",
+              background: overlayCfg?.enabled
+                ? "rgba(56, 189, 248, 0.24)"
+                : "rgba(255, 255, 255, 0.08)",
+              color: "#FFFFFF",
+              fontSize: 10.5,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {overlayCfg?.enabled ? "Hide" : "Show"}
+          </button>
         </div>
       </section>
 

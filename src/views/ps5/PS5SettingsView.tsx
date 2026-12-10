@@ -17,6 +17,8 @@ import { DisconnectDiagnosticsPanel } from "../../components/DisconnectDiagnosti
 import { SmartDiagnosisWizard } from "../../components/SmartDiagnosisWizard";
 import { FaqSectionPanel } from "../../components/FaqSectionPanel";
 import { FeedbackSupportPanel } from "../../components/FeedbackSupportPanel";
+import { GameDatabaseSettingsPanel } from "../../components/GameDatabaseSettingsPanel";
+import { OverlaySettingsPanel } from "../../components/OverlaySettingsPanel";
 import {
   AMBIENT_VARIANTS,
   getAmbientVariantById,
@@ -35,6 +37,8 @@ import {
 
 type SettingsSectionId =
   | "diagnostics"
+  | "overlay"
+  | "gamedb"
   | "appearance"
   | "presence"
   | "language"
@@ -154,6 +158,8 @@ export function PS5SettingsView({
 
   const railItems: { id: SettingsSectionId; label: string; glyph: ReactNode }[] = [
     { id: "diagnostics", label: tr(language, "diagnosticsTitle"), glyph: <DiagGlyph /> },
+    { id: "overlay", label: "3D HUD Overlay", glyph: <OverlayGlyph /> },
+    { id: "gamedb", label: "Game Databases", glyph: <DatabaseGlyph /> },
     { id: "appearance", label: tr(language, "settings_appearance"), glyph: <SparkGlyph /> },
     { id: "presence", label: tr(language, "settings_presence"), glyph: <DiscordGlyph /> },
     { id: "language", label: tr(language, "languageTitle"), glyph: <GlobeGlyph /> },
@@ -1061,6 +1067,26 @@ export function PS5SettingsView({
               </>
             )}
 
+            {section === "overlay" && (
+              <>
+                <SettingsSectionTitle
+                  title="3D Controller & Battery HUD Overlay"
+                  subtitle="Draggable always-on-top desktop and in-game widget with real-time 3D thumbsticks, hinged analog triggers, and per-game saved placements."
+                />
+                <OverlaySettingsPanel activeSlot={activeSlot} />
+              </>
+            )}
+
+            {section === "gamedb" && (
+              <>
+                <SettingsSectionTitle
+                  title="Game Metadata & Artwork Databases"
+                  subtitle="Scan and enrich games across LaunchBox GamesDB (100,000+ titles), SteamGridDB, TheGamesDB, IGDB, and EmuMovies."
+                />
+                <GameDatabaseSettingsPanel />
+              </>
+            )}
+
             {section === "language" && (
               <>
                 <SettingsSectionTitle
@@ -1488,6 +1514,26 @@ function SupportChatGlyph() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12Z" />
       <path d="M8.5 11.5h7M8.5 14.5h4.5" />
+    </svg>
+  );
+}
+
+function OverlayGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="14" rx="3" />
+      <rect x="11" y="10" width="8" height="6" rx="1.5" />
+      <path d="M7 20h10" />
+    </svg>
+  );
+}
+
+function DatabaseGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+      <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" />
+      <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" />
     </svg>
   );
 }

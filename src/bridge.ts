@@ -653,7 +653,49 @@ export type WallpaperSourceKind =
   | "official_live"
   | "official_store"
   | "bundled4k"
-  | "fanmade4k";
+  | "fanmade4k"
+  | "launch_box"
+  | "steam_grid_db"
+  | "the_games_db"
+  | "igdb"
+  | "emu_movies";
+
+export interface GameDbProviderConfig {
+  enable_launchbox: boolean;
+  enable_steam_store: boolean;
+  enable_steamgriddb: boolean;
+  steamgriddb_api_key: string;
+  enable_thegamesdb: boolean;
+  thegamesdb_api_key: string;
+  enable_igdb: boolean;
+  igdb_client_id: string;
+  igdb_client_secret: string;
+  enable_emumovies: boolean;
+  emumovies_api_key: string;
+  emumovies_sync_dir: string;
+}
+
+export interface GameDbStatus {
+  launchbox_indexed_games: number;
+  launchbox_last_synced_epoch: number;
+  builtin_catalog_games: number;
+  total_known_games: number;
+  active_providers: string[];
+  config: GameDbProviderConfig;
+}
+
+export interface GameDbSearchResult {
+  provider: string;
+  external_id: string;
+  title: string;
+  platform: string;
+  genre: string;
+  release_year: string | null;
+  icon_url: string | null;
+  cover_url: string | null;
+  logo_url: string | null;
+  wallpapers: GameWallpaperItem[];
+}
 
 export interface GameWallpaperItem {
   url: string;
@@ -1302,6 +1344,44 @@ export interface CommunityFeedResponse {
   requests: CommunityRequestItem[];
   identity: IdentityVaultProfile | null;
 }
+
+export type OverlayDisplayMode = "full" | "battery_only" | "pad_only";
+
+export interface OverlayPosition {
+  x: number;
+  y: number;
+}
+
+export interface OverlayConfig {
+  enabled: boolean;
+  mode: OverlayDisplayMode;
+  click_through: boolean;
+  opacity: number;
+  scale: number;
+  tilt_3d_chassis: boolean;
+  default_position: OverlayPosition;
+  per_game_positions: Record<string, OverlayPosition>;
+}
+
+export interface OverlayLiveSnapshot {
+  config: OverlayConfig;
+  slot: PlayerSlot | null;
+  input: XInputSnapshot;
+  active_game: string | null;
+}
+
+const DEFAULT_PREVIEW_OVERLAY_CONFIG: OverlayConfig = {
+  enabled: false,
+  mode: "full",
+  click_through: false,
+  opacity: 0.94,
+  scale: 1.0,
+  tilt_3d_chassis: true,
+  default_position: { x: 28, y: 28 },
+  per_game_positions: {},
+};
+
+let previewOverlayConfig: OverlayConfig = { ...DEFAULT_PREVIEW_OVERLAY_CONFIG };
 
 export interface CommunityActionResult {
   ok: boolean;
@@ -2039,14 +2119,14 @@ const PREVIEW_CATALOG: ControllerCatalogEntry[] = [
   },
   {
     id: "generic_xinput",
-    name: "Generic XInput Pad",
-    vendor: "Standard HID",
-    tagline: "Software telemetry, live tester, PC Mode, and Universal Haptics",
-    accent_hex: "#3D8BFF",
-    image_path: "/controllers/x10/front-full.webp",
-    rear_image_path: "/controllers/x10/rear-full.webp",
+    name: "Xbox / Standard Controller",
+    vendor: "Generic / XInput",
+    tagline: "Live battery reader, stick & drift tester, PC Mode curves/remaps/macros, WASAPI audio haptics, and Discord Rich Presence",
+    accent_hex: "#10B981",
+    image_path: "/controllers/xbox_series_x/front-full.webp",
+    rear_image_path: "/controllers/xbox_series_x/rear-full.webp",
     finishes: [
-      finish("native", "Standard", "/controllers/x10/front-full.webp", "/controllers/x10/rear-full.webp", "#64748B"),
+      finish("native", "Carbon Black", "/controllers/xbox_series_x/front-full.webp", "/controllers/xbox_series_x/rear-full.webp", "#10B981"),
     ],
     max_polling_hz: 500,
     has_screen: false,
@@ -4978,6 +5058,61 @@ export const backend = {
     };
   },
 
+  async getGameDbStatus(): Promise<GameDbStatus> {
+    if (isTauriRuntime()) {
+      return callTauri("get_game_db_status");
+    }
+    return {
+      launchbox_indexed_games: 0,
+      launchbox_last_synced_epoch: 0,
+      builtin_catalog_games: 800,
+      total_known_games: 800,
+      active_providers: ["Steam Storefront", "LaunchBox GamesDB (Ready to Sync)"],
+      config: {
+        enable_launchbox: true,
+        enable_steam_store: true,
+        enable_steamgriddb: true,
+        steamgriddb_api_key: "",
+        enable_thegamesdb: true,
+        thegamesdb_api_key: "",
+        enable_igdb: true,
+        igdb_client_id: "",
+        igdb_client_secret: "",
+        enable_emumovies: true,
+        emumovies_api_key: "",
+        emumovies_sync_dir: "",
+      },
+    };
+  },
+
+  async saveGameDbConfig(config: GameDbProviderConfig): Promise<GameDbStatus> {
+    if (isTauriRuntime()) {
+      return callTauri("save_game_db_config", { config });
+    }
+    const status = await this.getGameDbStatus();
+    return { ...status, config };
+  },
+
+  async syncLaunchboxDatabase(): Promise<GameDbStatus> {
+    if (isTauriRuntime()) {
+      return callTauri("sync_launchbox_database");
+    }
+    return this.getGameDbStatus();
+  },
+
+  async searchGameDatabases(
+    query: string,
+    steamAppid?: string | null
+  ): Promise<GameDbSearchResult[]> {
+    if (isTauriRuntime()) {
+      return callTauri("search_game_databases", {
+        query,
+        steamAppid: steamAppid ?? null,
+      });
+    }
+    return [];
+  },
+
   async getLiveMediaSession(): Promise<LiveMediaSession> {
     if (isTauriRuntime()) {
       return callTauri("get_live_media_session");
@@ -5159,6 +5294,117 @@ export const backend = {
     return {
       saved_path: "%LOCALAPPDATA%\\X20Ctl\\disconnect-diagnostics-report.txt",
       content: "X20CTL Controller Disconnect & USB Stability Report (Preview)",
+    };
+  },
+
+  async getOverlayConfig(): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("get_overlay_config");
+    }
+    return { ...previewOverlayConfig, per_game_positions: { ...previewOverlayConfig.per_game_positions } };
+  },
+
+  async setOverlayConfig(config: OverlayConfig): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("set_overlay_config", { config });
+    }
+    previewOverlayConfig = {
+      ...config,
+      opacity: Math.max(0.45, Math.min(1, config.opacity)),
+      scale: Math.max(0.75, Math.min(1.35, config.scale)),
+      per_game_positions: { ...config.per_game_positions },
+    };
+    return { ...previewOverlayConfig };
+  },
+
+  async toggleOverlayWindow(enabled?: boolean): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("toggle_overlay_window", { enabled: enabled ?? null });
+    }
+    previewOverlayConfig = {
+      ...previewOverlayConfig,
+      enabled: enabled ?? !previewOverlayConfig.enabled,
+    };
+    return { ...previewOverlayConfig };
+  },
+
+  async toggleOverlayClickThrough(): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("toggle_overlay_click_through");
+    }
+    previewOverlayConfig = {
+      ...previewOverlayConfig,
+      click_through: !previewOverlayConfig.click_through,
+    };
+    return { ...previewOverlayConfig };
+  },
+
+  async saveOverlayPosition(
+    x: number,
+    y: number,
+    gameKey?: string | null
+  ): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("save_overlay_position", {
+        x: Math.round(x),
+        y: Math.round(y),
+        gameKey: gameKey ?? null,
+      });
+    }
+    const pos = { x: Math.round(x), y: Math.round(y) };
+    if (gameKey && gameKey.trim()) {
+      previewOverlayConfig = {
+        ...previewOverlayConfig,
+        per_game_positions: {
+          ...previewOverlayConfig.per_game_positions,
+          [gameKey.trim()]: pos,
+        },
+      };
+    } else {
+      previewOverlayConfig = {
+        ...previewOverlayConfig,
+        default_position: pos,
+      };
+    }
+    return { ...previewOverlayConfig };
+  },
+
+  async clearOverlayGamePositions(): Promise<OverlayConfig> {
+    if (isTauriRuntime()) {
+      return callTauri("clear_overlay_game_positions");
+    }
+    previewOverlayConfig = {
+      ...previewOverlayConfig,
+      per_game_positions: {},
+    };
+    return { ...previewOverlayConfig };
+  },
+
+  async getOverlayLiveSnapshot(): Promise<OverlayLiveSnapshot> {
+    if (isTauriRuntime()) {
+      return callTauri("get_overlay_live_snapshot");
+    }
+    const app = await this.getAppState();
+    const slot = app.slots.find((s) => s.slot_index === app.active_slot) ?? app.slots[0] ?? null;
+    return {
+      config: { ...previewOverlayConfig },
+      slot,
+      input: {
+        slot_index: slot?.slot_index ?? 1,
+        connected: Boolean(slot?.connected),
+        packet_number: 0,
+        left_stick_x: 0,
+        left_stick_y: 0,
+        right_stick_x: 0,
+        right_stick_y: 0,
+        left_trigger: 0,
+        right_trigger: 0,
+        pressed_buttons: [],
+        battery_pct: slot?.battery_pct ?? null,
+        battery_kind: slot?.battery_label ?? "Unknown",
+        guide_supported: true,
+      },
+      active_game: null,
     };
   },
 

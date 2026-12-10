@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { backend, type PlayerSlot } from "../../bridge";
+import { backend, type OverlayConfig, type PlayerSlot } from "../../bridge";
 import { playCue } from "../../audio";
 import { LANGUAGE_OPTIONS, tr, type AppLang } from "../../i18n";
 import { useEscapeLayer } from "../../lib/escapeStack";
@@ -71,6 +71,12 @@ export function PS5ControlCenter({
 }: PS5ControlCenterProps) {
   const [activeDock, setActiveDock] = useState<DockItemId>("deck");
   const [bankNotice, setBankNotice] = useState<string | null>(null);
+  const [hudConfig, setHudConfig] = useState<OverlayConfig | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    void backend.getOverlayConfig().then(setHudConfig).catch(() => {});
+  }, [open]);
 
   useEffect(() => {
     if (open && requestedDock) {
@@ -306,8 +312,22 @@ export function PS5ControlCenter({
                 </div>
               )}
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
                 {[
+                  {
+                    id: "hud",
+                    label: "3D HUD Overlay",
+                    sub: hudConfig?.enabled
+                      ? hudConfig.click_through
+                        ? "Locked · On Top"
+                        : "Floating · Drag"
+                      : "Pad + Battery",
+                    active: Boolean(hudConfig?.enabled),
+                    onClick: () => {
+                      playCue("enter");
+                      void backend.toggleOverlayWindow().then(setHudConfig).catch(() => {});
+                    },
+                  },
                   {
                     id: "eco",
                     label: tr(language, "ecoSaver"),

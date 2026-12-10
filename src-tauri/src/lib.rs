@@ -3,6 +3,7 @@ mod discord_rpc;
 mod driver_setup;
 mod guide_daemon;
 mod media_session;
+mod overlay;
 mod taskbar;
 mod tray;
 
@@ -20,6 +21,7 @@ use driver_setup::{
 };
 use guide_daemon::{GuideDaemonConfig, GuideDaemonManager};
 use media_session::{control_live_media_session, read_live_media_session, LiveMediaSession};
+use overlay::{build_overlay_live_snapshot, OverlayConfig, OverlayLiveSnapshot, OverlayManager};
 use tauri::{Emitter, Manager};
 use tray::{
     hide_popover_to_tray, init_system_tray, refresh_tray_and_taskbar, reveal_popover_if_pending,
@@ -37,15 +39,18 @@ use x20_protocol::{
     cache_and_read_artwork_data_uri, check_github_updates, cleanup_previous_exe_backup,
     compile_studio_packets, crc8, create_backup_snapshot, decode_x20c1_code,
     download_and_install_update, encode_curves_payload, encode_motor_payload, encode_x20c1_code,
-    famous_800_games, gamesir_device_from_vid_pid, get_artwork_cache_stats as protocol_artwork_cache_stats,
+    gamesir_device_from_vid_pid, gamesir_model_has_battery,
+    get_artwork_cache_stats as protocol_artwork_cache_stats, get_gamedb_status,
     inspect_descriptor_bits, launch_game_entry, list_backups, list_cached_game_icons,
     load_cached_games_fast, pick_daily_game, prefetch_artwork_urls, probe_screen_com_ports,
     process_stick_sample, resolve_game_art_pool as protocol_resolve_game_art_pool,
-    resolve_steam_store_art, restore_backup, save_backup, scan_installed_games,
-    search_and_add_game_match, today_iso_date, validate_safe_write, verify_read_back_unlock,
-    AnalogStudioChannel, AppState, ApplyConfigReport, ArtworkCacheStats, ConnectionMode,
-    ControllerCatalogEntry, ControllerModelId, CurveChannel, D10HardwareInsights, DailyGamePick,
-    DescriptorBitField, DiscoveryReport, GameArtPool, GameEntry, GameSirFullApplyPayload,
+    resolve_steam_store_art, restore_backup, save_backup, save_gamedb_config, scan_installed_games,
+    search_all_game_databases, search_and_add_game_match, sync_launchbox_metadata_db,
+    today_iso_date, validate_safe_write, verify_read_back_unlock, AnalogStudioChannel, AppState,
+    ApplyConfigReport, ArtworkCacheStats, ConnectionMode, ControllerCatalogEntry,
+    ControllerModelId, CurveChannel, D10HardwareInsights, DailyGamePick, DescriptorBitField,
+    DiscoveryReport, GameArtPool, GameDbProviderConfig, GameDbSearchResult, GameDbStatus,
+    GameEntry, GameSirFullApplyPayload,
     GameSirGameProfile, GameSirHomeRingConfig, GameSirLightProfile, MenuKind, MotorSettings, Op,
     Packet, PlayerSlot, ProtocolSelfTestReport, ReadBackVerification, ResolvedGameArt,
     ScreenComProbeResult, ScreenUploadReport, SettingsBackupSnapshot, StickEvalOutput,
@@ -72,12 +77,14 @@ use x20_transport::{
     cached_x10_telemetry, clear_cached_ble_telemetry, clear_cached_gamesir_telemetry,
     clear_cached_x10_telemetry, close_gamesir_rumble_stream_hid, enumerate_pnp_instance_ids,
     find_first_connected_slot, gamesir_calibration_hid, gamesir_rumble_test_hid,
-    gamesir_switch_profile_hid, poll_gamesir_telemetry_fast, poll_xinput_slot, probe_d10_winusb,
+    gamesir_switch_profile_hid, match_os_battery_for_model, poll_gamesir_telemetry_fast,
+    poll_keylinker_battery_fast, poll_x10_battery_fast, poll_xinput_slot, probe_d10_winusb,
     probe_gamesir_hid, probe_screen_com_ports_live, publish_live_audio_rgb_metrics,
     publish_live_screen_rgb, pulse_d10_winusb_rumble, pulse_gamesir_rumble_hid,
     pulse_xinput_rumble, read_controller_lighting_ble, read_controller_macros_ble,
     read_gamesir_bank_hid, read_gamesir_home_ring_hid, read_gamesir_lighting_hid,
-    read_x10_snapshot_ble, scan_live_hardware as transport_scan_live_hardware,
+    read_os_bluetooth_controller_batteries, read_x10_snapshot_ble,
+    scan_live_hardware as transport_scan_live_hardware,
     scan_live_hardware_fast, start_rgb_effect_stream_ble, stop_rgb_effect_stream_ble,
     transmit_ble_keylinker_packets, upload_animation_to_x20_pro_screen,
     upload_still_to_x20_pro_screen, write_gamesir_bank_hid, write_gamesir_home_ring_hid,
@@ -104,6 +111,7 @@ struct AppStore {
     tray_controller: Arc<TrayController>,
     guide_daemon: Arc<GuideDaemonManager>,
     disconnect_watchdog: Arc<DisconnectWatchdogManager>,
+    overlay: Arc<OverlayManager>,
 }
 
 #[cfg(target_os = "windows")]
@@ -490,14 +498,17 @@ fn slot_state_signature(state: &AppState) -> String {
         .iter()
         .map(|s| {
             format!(
-                "{}:{:?}:{}:{}:{:?}:{}:{:?}",
+                "{}:{:?}:{}:{}:{:?}:{}:{}:{:?}:{}:{}",
                 s.slot_index,
                 s.model_id,
                 s.display_name,
                 s.connected,
                 s.connection,
+                s.transport_label,
                 s.polling_hz,
-                s.battery_pct
+                s.battery_pct,
+                s.battery_label,
+                s.firmware
             )
         })
         .collect::<Vec<_>>()
@@ -664,7 +675,7 @@ fn default_app_state() -> AppState {
         active_slot,
         games,
         daily_pick,
-        catalog_game_count: famous_800_games().len(),
+        catalog_game_count: get_gamedb_status().total_known_games,
         demo_scenario: "LIVE INPUT".into(),
         protocol_verified: true,
         milestone: "V0.028".into(),
@@ -1015,6 +1026,9 @@ fn reconcile_live_hardware_slots(
     } else {
         None
     };
+    // < 2 ms native Win32 DEVPKEY_Bluetooth_Battery / Linux sysfs power_supply reader
+    // Covers Bluetooth-connected EasySMX (X20, X15, X05 Pro, D10, X10, Dune), GameSir BT, Xbox Series X, DualSense
+    let os_bt_batteries = read_os_bluetooth_controller_batteries();
 
     for slot in &mut state.slots {
         let xi_snap = hw
@@ -1057,29 +1071,59 @@ fn reconcile_live_hardware_slots(
                     ControllerModelId::X20Pro
                     | ControllerModelId::X20
                     | ControllerModelId::GenericKeylinker => cached_ble_telemetry(),
-                    ControllerModelId::X10 => cached_x10_telemetry(),
+                    ControllerModelId::X10 => cached_x10_telemetry().or_else(cached_ble_telemetry),
+                    ControllerModelId::X15
+                    | ControllerModelId::X05Pro
+                    | ControllerModelId::D10
+                    | ControllerModelId::Dune
+                    | ControllerModelId::GenericXinput => cached_ble_telemetry(),
                     _ => None,
                 }
             }
         } else {
             None
         };
+        let os_bt_match = if connected {
+            match_os_battery_for_model(&os_bt_batteries, slot.model_id)
+        } else {
+            None
+        };
+        let wired_only_gamesir = slot.model_id.is_gamesir() && !gamesir_model_has_battery(slot.model_id);
         if let Some(snap) = xi_snap {
-            // For GameSir & EasySMX 2.4 GHz receivers, XInput often reports Wired (None);
-            // prefer exact HID/BLE telemetry percentage when available, with XInput fallback.
-            let effective_bat = hw_tel
-                .as_ref()
-                .and_then(|(b, _, _)| *b)
-                .or(snap.battery_pct);
-            let is_charging = hw_tel.as_ref().map(|(_, c, _)| *c).unwrap_or(false);
+            // Priority: Native HID/BLE telemetry -> OS Bluetooth Battery (DEVPKEY/sysfs) -> XInput Alkaline/NiMH.
+            // Wired-only GameSir pads (G7 SE, Tarantula Pro 8K) have no internal battery and report "Wired".
+            let (effective_bat, is_charging) = if wired_only_gamesir {
+                (None, false)
+            } else {
+                let proto_bat = hw_tel.as_ref().and_then(|(b, _, _)| *b);
+                let proto_chg = hw_tel.as_ref().map(|(_, c, _)| *c).unwrap_or(false);
+                if let Some(p) = proto_bat {
+                    (Some(p), proto_chg)
+                } else if let Some((bt_p, bt_c)) = os_bt_match {
+                    (Some(bt_p), proto_chg || bt_c)
+                } else {
+                    (snap.battery_pct, proto_chg)
+                }
+            };
             slot.battery_pct = effective_bat;
             slot.battery_label = match effective_bat {
                 Some(p) if is_charging => format!("{p}% · Charging"),
                 Some(p) => format!("{p}%"),
+                None if is_charging => "Charging".into(),
+                None if wired_only_gamesir => "Wired".into(),
+                None if slot.connection == ConnectionMode::Dongle24G
+                    && snap.battery_kind == "Wired" =>
+                {
+                    // 2.4 GHz USB receivers masquerade as "Wired" to XInput; never claim Wired on a wireless dongle.
+                    "Not reported".into()
+                }
                 None => snap.battery_kind.clone(),
             };
             if let Some((_, _, Some(fw))) = &hw_tel {
-                if slot.firmware.is_empty() || slot.firmware == "Not reported" {
+                if slot.firmware.is_empty()
+                    || slot.firmware == "Not reported"
+                    || slot.firmware == "Not readable over XInput"
+                {
                     slot.firmware = fw.clone();
                 }
             }
@@ -1096,20 +1140,29 @@ fn reconcile_live_hardware_slots(
                 };
             }
         } else if connected {
-            if let Some((bat_pct, is_charging, fw_opt)) = &hw_tel {
-                slot.battery_pct = *bat_pct;
-                slot.battery_label = match bat_pct {
-                    Some(p) if *is_charging => format!("{p}% · Charging"),
-                    Some(p) => format!("{p}%"),
-                    None => if slot.model_id.is_gamesir() {
-                        "GameSir HID".into()
-                    } else {
-                        "Bluetooth LE".into()
-                    },
-                };
-                if let Some(fw) = fw_opt {
-                    slot.firmware = fw.clone();
-                }
+            let proto_bat = hw_tel.as_ref().and_then(|(b, _, _)| *b);
+            let proto_chg = hw_tel.as_ref().map(|(_, c, _)| *c).unwrap_or(false);
+            let fw_opt = hw_tel.as_ref().and_then(|(_, _, fw)| fw.clone());
+            let (effective_bat, is_charging) = if wired_only_gamesir {
+                (None, false)
+            } else if let Some(p) = proto_bat {
+                (Some(p), proto_chg)
+            } else if let Some((bt_p, bt_c)) = os_bt_match {
+                (Some(bt_p), proto_chg || bt_c)
+            } else {
+                (None, proto_chg)
+            };
+            slot.battery_pct = effective_bat;
+            slot.battery_label = match effective_bat {
+                Some(p) if is_charging => format!("{p}% · Charging"),
+                Some(p) => format!("{p}%"),
+                None if is_charging => "Charging".into(),
+                None if wired_only_gamesir => "Wired".into(),
+                None if slot.model_id.is_gamesir() => "GameSir HID".into(),
+                None => "Bluetooth LE".into(),
+            };
+            if let Some(fw) = fw_opt {
+                slot.firmware = fw;
             }
         } else {
             if slot.model_id.is_gamesir() {
@@ -3021,6 +3074,48 @@ async fn get_artwork_cache_stats() -> Result<ArtworkCacheStats, String> {
 }
 
 #[tauri::command]
+async fn get_game_db_status() -> Result<GameDbStatus, String> {
+    tauri::async_runtime::spawn_blocking(get_gamedb_status)
+        .await
+        .map_err(|e| format!("Game database status failed: {e}"))
+}
+
+#[tauri::command]
+async fn save_game_db_config(config: GameDbProviderConfig) -> Result<GameDbStatus, String> {
+    tauri::async_runtime::spawn_blocking(move || save_gamedb_config(&config))
+        .await
+        .map_err(|e| format!("Save game database config failed: {e}"))?
+}
+
+#[tauri::command]
+async fn sync_launchbox_database(
+    store: tauri::State<'_, AppStore>,
+) -> Result<GameDbStatus, String> {
+    let state_arc = Arc::clone(&store.state);
+    tauri::async_runtime::spawn_blocking(move || {
+        let status = sync_launchbox_metadata_db()?;
+        if let Ok(mut st) = state_arc.lock() {
+            st.catalog_game_count = status.total_known_games;
+        }
+        Ok(status)
+    })
+    .await
+    .map_err(|e| format!("LaunchBox database sync failed: {e}"))?
+}
+
+#[tauri::command]
+async fn search_game_databases(
+    query: String,
+    steam_appid: Option<String>,
+) -> Result<Vec<GameDbSearchResult>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        search_all_game_databases(&query, steam_appid.as_deref())
+    })
+    .await
+    .map_err(|e| format!("Game database search failed: {e}"))
+}
+
+#[tauri::command]
 async fn get_live_media_session() -> Result<LiveMediaSession, String> {
     tauri::async_runtime::spawn_blocking(read_live_media_session)
         .await
@@ -3097,6 +3192,61 @@ async fn export_disconnect_report(
         .map_err(|e| format!("Disconnect report export failed: {e}"))?
 }
 
+#[tauri::command]
+fn get_overlay_config(store: tauri::State<'_, AppStore>) -> OverlayConfig {
+    store.overlay.get_config()
+}
+
+#[tauri::command]
+fn set_overlay_config(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    config: OverlayConfig,
+) -> OverlayConfig {
+    store.overlay.update_config(&app, config)
+}
+
+#[tauri::command]
+fn toggle_overlay_window(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    enabled: Option<bool>,
+) -> OverlayConfig {
+    store.overlay.toggle_enabled(&app, enabled)
+}
+
+#[tauri::command]
+fn toggle_overlay_click_through(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+) -> OverlayConfig {
+    store.overlay.toggle_click_through(&app)
+}
+
+#[tauri::command]
+fn save_overlay_position(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    x: i32,
+    y: i32,
+    game_key: Option<String>,
+) -> OverlayConfig {
+    store.overlay.save_position(&app, x, y, game_key)
+}
+
+#[tauri::command]
+fn clear_overlay_game_positions(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+) -> OverlayConfig {
+    store.overlay.clear_per_game_positions(&app)
+}
+
+#[tauri::command]
+fn get_overlay_live_snapshot(store: tauri::State<'_, AppStore>) -> OverlayLiveSnapshot {
+    build_overlay_live_snapshot(&store.overlay, &store)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     #[cfg(target_os = "windows")]
@@ -3121,6 +3271,9 @@ pub fn run() {
     ));
     let discord_rpc = Arc::new(DiscordRpcManager::start(Arc::clone(&app_state)));
     let rpc_for_hw_watch = Arc::clone(&discord_rpc);
+    let overlay = Arc::new(OverlayManager::load_or_default());
+    let overlay_for_setup = Arc::clone(&overlay);
+    let state_for_overlay = Arc::clone(&app_state);
 
     tauri::Builder::default()
         .setup(move |app| {
@@ -3179,15 +3332,19 @@ pub fn run() {
                     let _ = app_scan.emit("app-state-games-refreshed", snapshot);
                 }
             });
-            // Fast non-blocking battery & firmware reader for GameSir (Report 0x12 HID) and EasySMX
-            // (KeyLinker BLE / X10 KRLY). Starts 450ms after launch so real battery % appears right
-            // as the dashboard wakes, then refreshes silently every 15s while a pad is connected.
+            // Fast non-blocking battery & firmware reader across ALL controller transports:
+            // - GameSir vendor HID (Report 0x12 + G7 Pro 0x10/A2/E0 across all VID 0x3537 collections)
+            // - EasySMX KeyLinker BLE (0x1D power query + SIG Battery Service 0x180F/0x2A19, works on non-RGB pads too)
+            // - EasySMX X10 KRLY BLE (fast 0x31 battery-only query + 0x180F/0x2A19 fallback)
+            // - Native OS Bluetooth PnP battery (DEVPKEY_Bluetooth_Battery / Linux sysfs) for ALL Bluetooth pads
             let app_bat = app.handle().clone();
             let state_bat = Arc::clone(&state_for_hw_watch);
             let rpc_bat = Arc::clone(&rpc_for_hw_watch);
             std::thread::spawn(move || {
-                std::thread::sleep(std::time::Duration::from_millis(450));
+                std::thread::sleep(std::time::Duration::from_millis(350));
                 let mut last_easysmx_ble_probe =
+                    std::time::Instant::now() - std::time::Duration::from_secs(60);
+                let mut last_x10_ble_probe =
                     std::time::Instant::now() - std::time::Duration::from_secs(60);
                 loop {
                     let targets: Vec<(ControllerModelId, bool, Option<u8>)> = state_bat
@@ -3201,42 +3358,56 @@ pub fn run() {
                         })
                         .unwrap_or_default();
 
-                    let mut polled_any = false;
+                    let mut should_reconcile = !targets.is_empty();
                     if targets.iter().any(|(_, is_gs, _)| *is_gs) {
                         if poll_gamesir_telemetry_fast().is_some() {
-                            polled_any = true;
+                            should_reconcile = true;
                         }
                     }
-                    let easysmx_needs_ble = targets.iter().any(|(m, is_gs, bat)| {
+
+                    // Independent fast X10 KRLY battery poll (never mutually exclusive with KeyLinker)
+                    let x10_needs_ble = targets.iter().any(|(m, _, bat)| {
+                        *m == ControllerModelId::X10
+                            && (bat.is_none()
+                                || last_x10_ble_probe.elapsed() >= std::time::Duration::from_secs(25))
+                    });
+                    if x10_needs_ble
+                        && last_x10_ble_probe.elapsed() >= std::time::Duration::from_secs(10)
+                    {
+                        last_x10_ble_probe = std::time::Instant::now();
+                        if poll_x10_battery_fast().is_some() {
+                            should_reconcile = true;
+                        }
+                    }
+
+                    // Independent fast KeyLinker + SIG GATT 0x180F battery poll across EasySMX & generic pads
+                    let keylinker_needs_ble = targets.iter().any(|(m, is_gs, bat)| {
                         !*is_gs
                             && matches!(
                                 m,
                                 ControllerModelId::X20Pro
                                     | ControllerModelId::X20
-                                    | ControllerModelId::X10
+                                    | ControllerModelId::X15
+                                    | ControllerModelId::X05Pro
+                                    | ControllerModelId::D10
+                                    | ControllerModelId::Dune
                                     | ControllerModelId::GenericKeylinker
+                                    | ControllerModelId::GenericXinput
                             )
                             && (bat.is_none()
                                 || last_easysmx_ble_probe.elapsed()
-                                    >= std::time::Duration::from_secs(30))
+                                    >= std::time::Duration::from_secs(25))
                     });
-                    if easysmx_needs_ble
-                        && last_easysmx_ble_probe.elapsed() >= std::time::Duration::from_secs(12)
+                    if keylinker_needs_ble
+                        && last_easysmx_ble_probe.elapsed() >= std::time::Duration::from_secs(10)
                     {
                         last_easysmx_ble_probe = std::time::Instant::now();
-                        if targets.iter().any(|(m, _, _)| *m == ControllerModelId::X10) {
-                            if read_x10_snapshot_ble().is_ok() {
-                                polled_any = true;
-                            }
-                        } else if read_controller_lighting_ble()
-                            .map(|r| r.connected)
-                            .unwrap_or(false)
-                        {
-                            polled_any = true;
+                        if poll_keylinker_battery_fast().is_some() {
+                            should_reconcile = true;
                         }
                     }
 
-                    if polled_any {
+                    if should_reconcile {
                         let hw = scan_live_hardware_fast();
                         let emitted = state_bat
                             .lock()
@@ -3256,7 +3427,7 @@ pub fn run() {
                             );
                         }
                     }
-                    std::thread::sleep(std::time::Duration::from_secs(12));
+                    std::thread::sleep(std::time::Duration::from_secs(10));
                 }
             });
 
@@ -3326,6 +3497,7 @@ pub fn run() {
                 eprintln!("System tray init warning: {err}");
             }
             guide_for_setup.start_background_loop(app.handle().clone(), Arc::clone(&tray_for_setup));
+            overlay_for_setup.start_game_position_watcher(app.handle().clone(), state_for_overlay);
             Ok(())
         })
         .manage(AppStore {
@@ -3344,6 +3516,7 @@ pub fn run() {
             tray_controller,
             guide_daemon,
             disconnect_watchdog,
+            overlay,
         })
         .invoke_handler(tauri::generate_handler![
             get_app_state,
@@ -3473,6 +3646,10 @@ pub fn run() {
             read_cached_artwork_image,
             prefetch_game_wallpapers,
             get_artwork_cache_stats,
+            get_game_db_status,
+            save_game_db_config,
+            sync_launchbox_database,
+            search_game_databases,
             get_live_media_session,
             control_live_media,
             get_pc_driver_health,
@@ -3483,6 +3660,13 @@ pub fn run() {
             run_disconnect_power_audit,
             clear_disconnect_watchdog_events,
             export_disconnect_report,
+            get_overlay_config,
+            set_overlay_config,
+            toggle_overlay_window,
+            toggle_overlay_click_through,
+            save_overlay_position,
+            clear_overlay_game_positions,
+            get_overlay_live_snapshot,
         ])
         .run(tauri::generate_context!())
         .expect("error while running X20CTL");
