@@ -20,8 +20,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::updater::sha256_hex;
 
-/// Maximum number of curated wallpapers retained per game.
-pub const MAX_WALLPAPERS_PER_GAME: usize = 10;
+/// Maximum number of curated wallpapers retained per game across all databases.
+pub const MAX_WALLPAPERS_PER_GAME: usize = 24;
 /// Default local disk cache budget: 500 MiB.
 pub const DEFAULT_ARTWORK_CACHE_BUDGET_BYTES: u64 = 500 * 1024 * 1024;
 /// Default background refresh TTL: 24 hours (immediately bypassed if local build/exe changes).
@@ -35,6 +35,11 @@ pub enum WallpaperSourceKind {
     OfficialStore,
     Bundled4k,
     Fanmade4k,
+    LaunchBox,
+    SteamGridDb,
+    TheGamesDb,
+    Igdb,
+    EmuMovies,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -761,8 +766,81 @@ pub fn resolve_game_art_pool(
         });
     }
 
-    // Strict Official-Only output (zero fanmade scraping, zero in-game shop/UI screenshots)
-    let wallpapers = merge_and_cap_wallpapers(official_items, Vec::new(), MAX_WALLPAPERS_PER_GAME);
+    // Tier 2: Multi-source game metadata & artwork databases
+    // (LaunchBox GamesDB local index, SteamGridDB v2, TheGamesDB v1, IGDB v4, EmuMovies)
+    let mut extra_db_items: Vec<GameWallpaperItem> = Vec::new();
+    let db_cfg = crate::gamedb::load_gamedb_config();
+    if db_cfg.enable_launchbox && !clean_title.is_empty() {
+        if let Some(lb) = crate::gamedb::lookup_launchbox_local(clean_title) {
+            if icon_url.is_none() {
+                icon_url = lb.cover_url.or(lb.icon_url);
+            }
+            if logo_url.is_none() {
+                logo_url = lb.logo_url;
+            }
+            extra_db_items.extend(lb.wallpapers);
+        }
+    }
+    if db_cfg.enable_steamgriddb && !db_cfg.steamgriddb_api_key.trim().is_empty() {
+        if let Some(sgdb) = crate::gamedb::query_steamgriddb(
+            clean_title,
+            resolved_appid.as_deref(),
+            &db_cfg.steamgriddb_api_key,
+        ) {
+            if icon_url.is_none() {
+                icon_url = sgdb.cover_url.or(sgdb.icon_url);
+            }
+            if logo_url.is_none() {
+                logo_url = sgdb.logo_url;
+            }
+            extra_db_items.extend(sgdb.wallpapers);
+        }
+    }
+    if db_cfg.enable_thegamesdb && !db_cfg.thegamesdb_api_key.trim().is_empty() {
+        if let Some(tgdb) = crate::gamedb::query_thegamesdb(clean_title, &db_cfg.thegamesdb_api_key) {
+            if icon_url.is_none() {
+                icon_url = tgdb.cover_url.or(tgdb.icon_url);
+            }
+            if logo_url.is_none() {
+                logo_url = tgdb.logo_url;
+            }
+            extra_db_items.extend(tgdb.wallpapers);
+        }
+    }
+    if db_cfg.enable_igdb
+        && !db_cfg.igdb_client_id.trim().is_empty()
+        && !db_cfg.igdb_client_secret.trim().is_empty()
+    {
+        if let Some(igdb) = crate::gamedb::query_igdb(
+            clean_title,
+            &db_cfg.igdb_client_id,
+            &db_cfg.igdb_client_secret,
+        ) {
+            if icon_url.is_none() {
+                icon_url = igdb.cover_url.or(igdb.icon_url);
+            }
+            extra_db_items.extend(igdb.wallpapers);
+        }
+    }
+    if db_cfg.enable_emumovies
+        && (!db_cfg.emumovies_api_key.trim().is_empty() || !db_cfg.emumovies_sync_dir.trim().is_empty())
+    {
+        if let Some(emu) = crate::gamedb::query_emumovies(
+            clean_title,
+            &db_cfg.emumovies_api_key,
+            &db_cfg.emumovies_sync_dir,
+        ) {
+            if icon_url.is_none() {
+                icon_url = emu.cover_url.or(emu.icon_url);
+            }
+            if logo_url.is_none() {
+                logo_url = emu.logo_url;
+            }
+            extra_db_items.extend(emu.wallpapers);
+        }
+    }
+
+    let wallpapers = merge_and_cap_wallpapers(official_items, extra_db_items, MAX_WALLPAPERS_PER_GAME);
 
     let update_fingerprint = format!("{}|{}", local_fp, remote_sig_parts.join("|"));
     let has_fresh_update = prev_entry
@@ -880,6 +958,22 @@ pub fn evict_lru_cache_to_budget(dir: &Path, budget_bytes: u64, protect_filename
 /// Reads an artwork URL from the 500 MB local LRU disk cache (downloading & caching with magic-byte
 /// validation on cache miss) and returns a `data:image/...;base64,...` URI for instant WebView rendering.
 pub fn cache_and_read_artwork_data_uri(url: &str) -> Result<String, String> {
+    if let Some(local_raw) = url.strip_prefix("file:///") {
+        let local_path = if cfg!(target_os = "windows") {
+            PathBuf::from(local_raw.replace('/', "\\"))
+        } else {
+            PathBuf::from(format!("/{local_raw}"))
+        };
+        let bytes = fs::read(&local_path)
+            .map_err(|e| format!("Failed reading local artwork file: {e}"))?;
+        if bytes.len() > 14 * 1024 * 1024 {
+            return Err("Artwork image exceeded 14 MiB safety cap".into());
+        }
+        let Some((mime, _)) = detect_image_mime_and_ext(&bytes) else {
+            return Err("Local artwork failed magic-byte validation".into());
+        };
+        return Ok(format!("data:{mime};base64,{}", encode_base64_simple(&bytes)));
+    }
     if !url.starts_with("http://") && !url.starts_with("https://") {
         return Err("Unsupported artwork URL scheme".into());
     }

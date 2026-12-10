@@ -1019,6 +1019,25 @@ fn cross_platform_file_stem(path: &str) -> Option<&str> {
     })
 }
 
+fn genre_to_profile_and_accent(genre: &str) -> (&'static str, &'static str) {
+    let g = genre.to_ascii_lowercase();
+    if g.contains("shoot") || g.contains("fps") {
+        ("FPS Precision", "#EF4444")
+    } else if g.contains("rac") || g.contains("driv") {
+        ("Racing Linear", "#F59E0B")
+    } else if g.contains("fight") {
+        ("Fighting Fast", "#EC4899")
+    } else if g.contains("sport") {
+        ("Sports Responsive", "#22C55E")
+    } else if g.contains("role") || g.contains("rpg") {
+        ("RPG Balanced", "#A855F7")
+    } else if g.contains("plat") || g.contains("metroid") {
+        ("Platformer Tight", "#38BDF8")
+    } else {
+        ("Default Auto-Switch", "#3D8BFF")
+    }
+}
+
 fn enrich_with_catalog(
     id: String,
     raw_title: String,
@@ -1055,6 +1074,25 @@ fn enrich_with_catalog(
             genre: matched.genre,
             accent_hex: matched.accent_hex,
             matched_catalog_id: Some(matched.id),
+            launch_uri,
+            exe_path,
+            cover_data_uri: None,
+            hero_data_uri: None,
+            logo_data_uri: None,
+        }
+    } else if let Some(lb) = crate::gamedb::lookup_launchbox_local(&cleaned_title)
+        .or_else(|| crate::gamedb::lookup_launchbox_local(&raw_title))
+    {
+        let (profile_name, accent_hex) = genre_to_profile_and_accent(&lb.genre);
+        GameEntry {
+            id,
+            title: lb.title,
+            platform: platform.to_string(),
+            install_dir,
+            profile_name: profile_name.into(),
+            genre: lb.genre,
+            accent_hex: accent_hex.into(),
+            matched_catalog_id: Some(format!("lb-{}", lb.external_id)),
             launch_uri,
             exe_path,
             cover_data_uri: None,
@@ -1690,22 +1728,59 @@ pub fn list_cached_game_icons() -> Vec<String> {
 }
 
 pub fn search_and_add_game_match(query: &str) -> Option<GameEntry> {
-    let (matched, _score) = fuzzy_match_game(query)?;
-    Some(GameEntry {
-        id: format!("cat-{}", matched.id),
-        title: matched.title,
-        platform: "Library Match".into(),
-        install_dir: String::new(),
-        profile_name: matched.recommended_profile,
-        genre: matched.genre,
-        accent_hex: matched.accent_hex,
-        matched_catalog_id: Some(matched.id),
-        launch_uri: String::new(),
-        exe_path: None,
-        cover_data_uri: None,
-        hero_data_uri: None,
-        logo_data_uri: None,
-    })
+    if let Some((matched, _score)) = fuzzy_match_game(query) {
+        return Some(GameEntry {
+            id: format!("cat-{}", matched.id),
+            title: matched.title,
+            platform: "Library Match".into(),
+            install_dir: String::new(),
+            profile_name: matched.recommended_profile,
+            genre: matched.genre,
+            accent_hex: matched.accent_hex,
+            matched_catalog_id: Some(matched.id),
+            launch_uri: String::new(),
+            exe_path: None,
+            cover_data_uri: None,
+            hero_data_uri: None,
+            logo_data_uri: None,
+        });
+    }
+    if let Some(lb) = crate::gamedb::lookup_launchbox_local(query) {
+        let (profile_name, accent_hex) = genre_to_profile_and_accent(&lb.genre);
+        return Some(GameEntry {
+            id: format!("lb-{}", lb.external_id),
+            title: lb.title,
+            platform: format!("LaunchBox · {}", lb.platform),
+            install_dir: String::new(),
+            profile_name: profile_name.into(),
+            genre: lb.genre,
+            accent_hex: accent_hex.into(),
+            matched_catalog_id: Some(format!("lb-{}", lb.external_id)),
+            launch_uri: String::new(),
+            exe_path: None,
+            cover_data_uri: None,
+            hero_data_uri: None,
+            logo_data_uri: None,
+        });
+    }
+    if let Some(steam_hit) = crate::gamedb::query_steam_store_search(query, 1).into_iter().next() {
+        return Some(GameEntry {
+            id: format!("steam-{}", steam_hit.external_id),
+            title: steam_hit.title,
+            platform: "Steam".into(),
+            install_dir: String::new(),
+            profile_name: "Default Auto-Switch".into(),
+            genre: steam_hit.genre,
+            accent_hex: "#3D8BFF".into(),
+            matched_catalog_id: None,
+            launch_uri: format!("steam://rungameid/{}", steam_hit.external_id),
+            exe_path: None,
+            cover_data_uri: None,
+            hero_data_uri: None,
+            logo_data_uri: None,
+        });
+    }
+    None
 }
 
 #[cfg(test)]

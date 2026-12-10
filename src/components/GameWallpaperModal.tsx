@@ -62,6 +62,41 @@ function formatSourceBadge(kind: WallpaperSourceKind): {
         border: "rgba(196, 181, 253, 0.65)",
         color: "#DDD6FE",
       };
+    case "launch_box":
+      return {
+        label: "LaunchBox DB",
+        bg: "rgba(154, 52, 18, 0.90)",
+        border: "rgba(251, 146, 60, 0.72)",
+        color: "#FED7AA",
+      };
+    case "steam_grid_db":
+      return {
+        label: "SteamGridDB",
+        bg: "rgba(30, 64, 175, 0.90)",
+        border: "rgba(96, 165, 250, 0.75)",
+        color: "#DBEAFE",
+      };
+    case "the_games_db":
+      return {
+        label: "TheGamesDB",
+        bg: "rgba(6, 95, 70, 0.90)",
+        border: "rgba(52, 211, 153, 0.72)",
+        color: "#D1FAE5",
+      };
+    case "igdb":
+      return {
+        label: "IGDB",
+        bg: "rgba(88, 28, 135, 0.90)",
+        border: "rgba(192, 132, 252, 0.75)",
+        color: "#F3E8FF",
+      };
+    case "emu_movies":
+      return {
+        label: "EmuMovies",
+        bg: "rgba(131, 24, 67, 0.90)",
+        border: "rgba(244, 114, 182, 0.72)",
+        color: "#FCE7F3",
+      };
     case "official_store":
     default:
       return {
@@ -95,10 +130,15 @@ export function GameWallpaperModal({
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [cacheStats, setCacheStats] = useState<ArtworkCacheStats | null>(null);
   const [failedThumbUrls, setFailedThumbUrls] = useState<Record<string, boolean>>({});
+  const [dbQuery, setDbQuery] = useState("");
+  const [dbSearching, setDbSearching] = useState(false);
+  const [dbExtraItems, setDbExtraItems] = useState<GameWallpaperItem[]>([]);
 
   useEffect(() => {
     if (!open || !game) return;
     setUrlInput(getCustomWallpaper(game.id) ?? "");
+    setDbQuery(game.title);
+    setDbExtraItems([]);
     setFailedThumbUrls({});
     setLoadingPool(true);
     void requestGameArtPool(game, false).finally(() => setLoadingPool(false));
@@ -108,7 +148,62 @@ export function GameWallpaperModal({
       .catch(() => {});
   }, [open, game?.id]);
 
-  const pool = game ? getGameWallpaperPool(game) : [];
+  async function handleSearchDatabases() {
+    const q = dbQuery.trim();
+    if (!q || dbSearching) return;
+    playCue("button");
+    setDbSearching(true);
+    try {
+      const hits = await backend.searchGameDatabases(q);
+      const found: GameWallpaperItem[] = [];
+      const seen = new Set<string>();
+      for (const h of hits) {
+        for (const w of h.wallpapers) {
+          if (!seen.has(w.url)) {
+            seen.add(w.url);
+            found.push(w);
+          }
+        }
+        if (h.cover_url && !seen.has(h.cover_url)) {
+          seen.add(h.cover_url);
+          found.push({
+            url: h.cover_url,
+            thumb_url: h.cover_url,
+            source_kind:
+              h.provider === "launchbox"
+                ? "launch_box"
+                : h.provider === "steamgriddb"
+                  ? "steam_grid_db"
+                  : h.provider === "thegamesdb"
+                    ? "the_games_db"
+                    : h.provider === "igdb"
+                      ? "igdb"
+                      : h.provider === "emumovies"
+                        ? "emu_movies"
+                        : "official_store",
+            width: 1200,
+            height: 1800,
+            label: `${h.title} (${h.provider})`,
+            added_epoch: 0,
+          });
+        }
+      }
+      setDbExtraItems(found);
+      onToast(
+        found.length > 0
+          ? `Found ${found.length} artwork match${found.length === 1 ? "" : "es"} across game databases.`
+          : `No extra artwork hits for "${q}". Sync LaunchBox DB or add API keys in Settings -> Game Databases.`
+      );
+    } finally {
+      setDbSearching(false);
+    }
+  }
+
+  const basePool = game ? getGameWallpaperPool(game) : [];
+  const pool = [
+    ...basePool,
+    ...dbExtraItems.filter((item) => !basePool.some((b) => b.url === item.url)),
+  ];
   const status = game ? getGameWallpaperStatus(game) : null;
 
   async function handleForceCheckUpdate() {
@@ -514,6 +609,39 @@ export function GameWallpaperModal({
               }}
             >
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <input
+                  type="text"
+                  value={dbQuery}
+                  onChange={(e) => setDbQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") void handleSearchDatabases();
+                  }}
+                  placeholder="Search LaunchBox, Steam, SteamGridDB, TheGamesDB, IGDB, EmuMovies..."
+                  style={{
+                    flex: 1,
+                    minWidth: 240,
+                    height: 36,
+                    padding: "0 12px",
+                    borderRadius: 10,
+                    border: "1px solid rgba(96, 165, 250, 0.34)",
+                    background: "rgba(8, 14, 28, 0.82)",
+                    color: "#FFFFFF",
+                    fontSize: 12.5,
+                  }}
+                />
+                <button
+                  type="button"
+                  data-testid="wallpaper-search-dbs-btn"
+                  disabled={dbSearching}
+                  onClick={() => void handleSearchDatabases()}
+                  className="ps5-frosted-pill-primary"
+                  style={{ height: 36, padding: "0 14px", fontSize: 12 }}
+                >
+                  {dbSearching ? "Searching Databases..." : "Search Databases"}
+                </button>
+              </div>
+
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <label
                   className="ps5-frosted-pill"
                   style={{
@@ -591,9 +719,9 @@ export function GameWallpaperModal({
                 </div>
 
                 <div style={{ fontSize: 11, color: "rgba(255, 255, 255, 0.54)" }}>
-                  Uses clean official key art only. Wallpapers and game icons refresh automatically
-                  whenever a game receives a real update. You can also upload any local image or
-                  paste a custom URL at any time.
+                  Scans Steam Storefront, LaunchBox GamesDB, SteamGridDB, TheGamesDB, IGDB, and
+                  EmuMovies (configure sync & optional API keys under Settings &gt; Game Databases).
+                  You can also upload any local image or paste a custom URL at any time.
                 </div>
             </div>
           </motion.div>

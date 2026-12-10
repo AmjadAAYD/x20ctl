@@ -12,15 +12,16 @@ const CUSTOM_WALLPAPER_EVENT = "x20ctl-custom-wallpapers-changed";
 const LIVE_ART_STORAGE_KEY = "x20ctl_live_game_art_v2";
 const LIVE_ART_EVENT = "x20ctl-live-game-art-updated";
 const RESOLVED_ART_STORAGE_KEY = "x20ctl_resolved_store_art_v2";
-const ART_POOL_STORAGE_KEY = "x20ctl_art_pools_official_v5";
+const ART_POOL_STORAGE_KEY = "x20ctl_art_pools_official_v6";
 const WALLPAPER_ROTATION_STORAGE_KEY = "x20ctl_wallpaper_rotation_v3";
-const MAX_POOL_WALLPAPERS = 6;
+const MAX_POOL_WALLPAPERS = 24;
 
-// Purge legacy v1/v3/v4 caches that could hold old shop/news banners or dark storepagebackground images
+// Purge legacy v1/v3/v4/v5 caches so pools refresh with multi-database artwork providers
 if (typeof window !== "undefined") {
   try {
     window.localStorage.removeItem("x20ctl_art_pools_v3");
     window.localStorage.removeItem("x20ctl_art_pools_official_v4");
+    window.localStorage.removeItem("x20ctl_art_pools_official_v5");
     window.localStorage.removeItem("x20ctl_live_game_art_v1");
     window.localStorage.removeItem("x20ctl_resolved_store_art_v1");
     window.localStorage.removeItem("x20ctl_wallpaper_rotation_v2");
@@ -297,7 +298,12 @@ export function getGameArtPool(game: GameEntry): GameArtPool | null {
  * wallpaper URL and returns a cached data URI if already loaded in memory.
  */
 export function getCachedArtworkDataUri(url: string | null | undefined): string | null {
-  if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) return null;
+  if (
+    !url ||
+    (!url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("file:///"))
+  ) {
+    return null;
+  }
   return cachedDataUriMemory.get(url) ?? null;
 }
 
