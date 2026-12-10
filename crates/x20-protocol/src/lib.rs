@@ -5,6 +5,7 @@ pub mod catalog800;
 pub mod codec;
 pub mod d10;
 pub mod discovery;
+pub mod gamedb;
 pub mod games;
 pub mod gamesir;
 pub mod keylinker;
@@ -62,6 +63,14 @@ pub use discovery::{
     decode_macro_limits, parse_capabilities, Capabilities, CapabilitySummary, DiscoveryPreset,
     DiscoveryReport, SLOT_ORDER,
 };
+pub use gamedb::{
+    get_gamedb_status, load_gamedb_config, lookup_launchbox_local, parse_launchbox_metadata_xml,
+    query_emumovies, query_igdb, query_steam_store_search, query_steamgriddb, query_thegamesdb,
+    save_gamedb_config, search_all_game_databases, search_launchbox_local_many,
+    sync_launchbox_metadata_db, GameDbProviderConfig, GameDbSearchResult, GameDbStatus,
+    LaunchBoxCompactEntry, EMUMOVIES_API_BASE, IGDB_API_BASE, LAUNCHBOX_IMAGES_BASE,
+    LAUNCHBOX_METADATA_ZIP_URL, STEAMGRIDDB_API_BASE, THEGAMESDB_API_BASE,
+};
 pub use games::{
     add_custom_game_exe, add_custom_game_folder, icon_cache_dir, launch_game_entry,
     list_cached_game_icons, load_cached_games_fast, resolve_steam_store_art, save_cached_games,
@@ -71,13 +80,14 @@ pub use gamesir::{
     build_gamesir_packet, compile_gamesir_register_writes, decode_gamesir_game_profile,
     decode_gamesir_home_ring_quad, decode_gamesir_light_profile, decode_gamesir_profile_for_model,
     encode_gamesir_game_profile, encode_gamesir_home_ring_quad, encode_gamesir_light_profile,
-    gamesir_bank, gamesir_calibration_packet, gamesir_cmd, gamesir_device_from_vid_pid,
-    gamesir_diff_range, gamesir_heartbeat_packet, gamesir_keycode_from_label, gamesir_light_preset,
-    gamesir_light_status_packet, gamesir_macro_record_packet, gamesir_model_profile_size,
+    gamesir_bank, gamesir_calibration_packet, gamesir_cmd, gamesir_decode_battery_and_charging,
+    gamesir_device_from_vid_pid, gamesir_diff_range, gamesir_heartbeat_packet,
+    gamesir_keycode_from_label, gamesir_light_preset, gamesir_light_status_packet,
+    gamesir_macro_record_packet, gamesir_model_has_battery, gamesir_model_profile_size,
     gamesir_read_current_profile_packet, gamesir_read_fw_packet, gamesir_read_profile_packets,
     gamesir_report_rate_code, gamesir_report_rate_hz, gamesir_switch_profile_packet,
-    gamesir_vibrate_packet, gamesir_write_profile_packets, parse_gamesir_fw_version,
-    parse_gamesir_state_report, GameSirAudio, GameSirAxisMapping, GameSirBackButton, GameSirCurve,
+    gamesir_vibrate_packet, gamesir_write_profile_packets, is_populated_gamesir_state_report,
+    parse_gamesir_fw_version, parse_gamesir_g7pro_battery_report, parse_gamesir_state_report, GameSirAudio, GameSirAxisMapping, GameSirBackButton, GameSirCurve,
     GameSirDeadzone, GameSirDeviceDescriptor, GameSirFullApplyPayload, GameSirFunData,
     GameSirFwVersion, GameSirGameProfile, GameSirHairTrigger, GameSirHomeRingConfig,
     GameSirHomeRingQuad, GameSirKeyMapping, GameSirLightAnimation, GameSirLightFrame,

@@ -642,7 +642,11 @@ function GridSlotCard({
                 }}
               >
                 {formatSlotTransport(slot)}
-                {slot.battery_pct !== null ? ` · ${slot.battery_pct}%` : ""}
+                {slot.battery_label && slot.battery_label !== "Not reported"
+                  ? ` · ${slot.battery_label}`
+                  : slot.battery_pct !== null
+                    ? ` · ${slot.battery_pct}%`
+                    : ""}
               </span>
             )}
           </div>

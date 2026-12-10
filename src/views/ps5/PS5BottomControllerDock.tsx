@@ -114,25 +114,42 @@ function BatteryLevelCircle({
 }) {
   const { level, fillRatio, displayNum, color } = computeBatteryRing(pct, connected);
   const charging = Boolean(connected && batteryLabel && /charging/i.test(batteryLabel));
+  const isWired = Boolean(connected && (pct === null || pct === undefined) && batteryLabel && /^wired$/i.test(batteryLabel.trim()));
+  const isGameSir = Boolean(modelId?.startsWith("gamesir_"));
   const r = 13.5;
   const circ = 2 * Math.PI * r;
   const dashOffset = circ * (1 - fillRatio);
+
+  const tooltip =
+    connected && pct !== null && pct !== undefined
+      ? `${
+          isGameSir
+            ? "GameSir HID Battery"
+            : modelId === "x10"
+              ? "EasySMX X10 KRLY BLE Battery"
+              : modelId === "x20" || modelId === "x20_pro" || modelId === "generic_keylinker"
+                ? "EasySMX KeyLinker BLE Battery"
+                : "Controller Battery"
+        } (${displayNum}%)${charging ? " · Charging" : ""}`
+      : isWired
+        ? "USB Wired Power (no internal battery)"
+        : charging
+          ? "Charging via USB"
+          : connected
+            ? isGameSir
+              ? "Reading GameSir HID battery telemetry..."
+              : nativeSupported === false
+                ? "Connected (use Bluetooth or native HID/BLE for live battery %)"
+                : modelId === "x10"
+                  ? "Reading X10 battery via KRLY BLE (keep PC Bluetooth ON)"
+                  : "Reading controller battery over BLE (keep PC Bluetooth ON)"
+            : "Battery level not reported";
 
   return (
     <div
       data-testid="bottom-pill-battery-ring"
       data-battery-level={level}
-      title={
-        connected && pct !== null && pct !== undefined
-          ? `${modelId === "x10" ? "X10 KRLY BLE Battery" : `Battery Level ${level}/4`} (${displayNum}%)${charging ? " · Charging" : ""}`
-          : connected
-            ? nativeSupported === false
-              ? "PC Mode active (XInput does not report controller battery)"
-              : modelId === "x10"
-                ? "Reading X10 battery via KRLY BLE (keep PC Bluetooth ON)"
-                : "Reading controller battery over BLE (keep PC Bluetooth ON)"
-            : "Battery level not reported"
-      }
+      title={tooltip}
       style={{
         position: "relative",
         width: 38,
@@ -149,7 +166,7 @@ function BatteryLevelCircle({
           cy="17"
           r={r}
           fill="rgba(10, 12, 16, 0.72)"
-          stroke="rgba(255, 255, 255, 0.14)"
+          stroke={isWired ? "rgba(56, 189, 248, 0.45)" : "rgba(255, 255, 255, 0.14)"}
           strokeWidth="2.3"
         />
         {level > 0 && (
@@ -173,14 +190,14 @@ function BatteryLevelCircle({
         style={{
           position: "absolute",
           fontFamily: "var(--font-futuristic)",
-          fontSize: displayNum.length >= 3 ? 8.5 : 9.5,
+          fontSize: isWired ? 8 : displayNum.length >= 3 ? 8.5 : 9.5,
           fontWeight: 700,
-          color: level > 0 ? "#F8FAFC" : "rgba(218, 224, 234, 0.56)",
+          color: isWired ? "#7DD3FC" : level > 0 ? "#F8FAFC" : "rgba(218, 224, 234, 0.56)",
           lineHeight: 1,
           letterSpacing: "0.01em",
         }}
       >
-        {displayNum}
+        {isWired ? "USB" : displayNum}
       </span>
       {charging && (
         <span

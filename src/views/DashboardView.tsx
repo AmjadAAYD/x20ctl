@@ -216,7 +216,13 @@ export function DashboardView({
             >
               <div style={{ fontSize: 11.5, color: "#8E9DB8" }}>Battery</div>
               <div style={{ marginTop: 3, fontSize: 14.5, fontWeight: 500, color: "#F4F7FD", fontVariantNumeric: "tabular-nums" }}>
-                {isConnected && slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported"}
+                {isConnected
+                  ? slot.battery_label && slot.battery_label !== "Not reported"
+                    ? slot.battery_label
+                    : slot.battery_pct !== null
+                      ? `${slot.battery_pct}%`
+                      : "Not reported"
+                  : "Not reported"}
               </div>
             </button>
 

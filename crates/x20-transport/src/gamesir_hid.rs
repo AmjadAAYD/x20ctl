@@ -12,11 +12,12 @@ use x20_protocol::{
     compile_gamesir_register_writes, decode_gamesir_home_ring_quad, decode_gamesir_light_profile,
     decode_gamesir_profile_for_model, encode_gamesir_game_profile, encode_gamesir_home_ring_quad,
     encode_gamesir_light_profile, gamesir_bank, gamesir_calibration_packet, gamesir_cmd,
-    gamesir_device_from_vid_pid, gamesir_diff_range, gamesir_heartbeat_packet,
-    gamesir_keycode_from_label, gamesir_light_preset, gamesir_light_status_packet,
-    gamesir_model_profile_size, gamesir_read_current_profile_packet, gamesir_read_fw_packet,
-    gamesir_read_profile_packets, gamesir_report_rate_code, gamesir_switch_profile_packet,
-    gamesir_vibrate_packet, gamesir_write_profile_packets, parse_gamesir_fw_version,
+    gamesir_decode_battery_and_charging, gamesir_device_from_vid_pid, gamesir_diff_range,
+    gamesir_heartbeat_packet, gamesir_keycode_from_label, gamesir_light_preset,
+    gamesir_light_status_packet, gamesir_model_has_battery, gamesir_model_profile_size,
+    gamesir_read_current_profile_packet, gamesir_read_fw_packet, gamesir_read_profile_packets,
+    gamesir_report_rate_code, gamesir_switch_profile_packet, gamesir_vibrate_packet,
+    gamesir_write_profile_packets, parse_gamesir_fw_version, parse_gamesir_g7pro_battery_report,
     parse_gamesir_state_report, ControllerModelId, GameSirFullApplyPayload, GameSirFwVersion,
     GameSirGameProfile, GameSirHomeRingConfig, GameSirLightProfile, GameSirLiveState,
     GameSirMacroStep, GameSirPaddleMacroWrite, StudioApplyPayload, GAMESIR_CONFIG_USAGE_PAGE,
@@ -46,6 +47,7 @@ pub struct GameSirHidApplyReport {
 #[derive(Debug, Clone)]
 struct CachedGameSirTelemetry {
     captured_at: Instant,
+    pid: Option<u16>,
     battery_pct: Option<u8>,
     charging: bool,
     firmware: Option<String>,
@@ -59,15 +61,33 @@ fn gamesir_telemetry_cache() -> &'static Mutex<Option<CachedGameSirTelemetry>> {
     LAST_GAMESIR_TELEMETRY.get_or_init(|| Mutex::new(None))
 }
 
-fn store_gamesir_telemetry(battery_pct: Option<u8>, charging: bool, firmware: Option<String>) {
-    if battery_pct.is_none() && firmware.is_none() {
+fn store_gamesir_telemetry(
+    pid: Option<u16>,
+    battery_pct: Option<u8>,
+    charging: bool,
+    firmware: Option<String>,
+) {
+    if battery_pct.is_none() && !charging && firmware.is_none() {
         return;
     }
     if let Ok(mut guard) = gamesir_telemetry_cache().lock() {
-        let prev_fw = guard.as_ref().and_then(|g| g.firmware.clone());
-        let prev_bat = guard.as_ref().and_then(|g| g.battery_pct);
+        let same_pad = guard
+            .as_ref()
+            .map(|g| g.pid.is_none() || pid.is_none() || g.pid == pid)
+            .unwrap_or(false);
+        let prev_fw = if same_pad {
+            guard.as_ref().and_then(|g| g.firmware.clone())
+        } else {
+            None
+        };
+        let prev_bat = if same_pad {
+            guard.as_ref().and_then(|g| g.battery_pct)
+        } else {
+            None
+        };
         *guard = Some(CachedGameSirTelemetry {
             captured_at: Instant::now(),
+            pid: pid.or_else(|| guard.as_ref().and_then(|g| g.pid)),
             battery_pct: battery_pct.or(prev_bat),
             charging,
             firmware: firmware.filter(|f| !f.is_empty()).or(prev_fw),
@@ -91,42 +111,75 @@ pub fn clear_cached_gamesir_telemetry() {
     }
 }
 
-fn gamesir_live_battery_pct(st: &GameSirLiveState) -> (Option<u8>, bool) {
-    let charging = st.charge_state == 1;
-    let pct = if st.charge_state == 2 {
-        Some(100)
-    } else if st.battery_level == 0 {
-        None
-    } else if st.battery_level <= 5 {
-        Some(st.battery_level * 20)
-    } else if st.battery_level <= 100 {
-        Some(st.battery_level)
-    } else {
-        Some(100)
-    };
-    (pct, charging)
+fn gamesir_live_battery_pct(
+    model: Option<ControllerModelId>,
+    st: &GameSirLiveState,
+) -> (Option<u8>, bool) {
+    gamesir_decode_battery_and_charging(model, st.charge_state, st.battery_level)
 }
 
-/// Fast non-intrusive GameSir `0xFFF0` HID battery + firmware reader (~40-120ms).
-/// Reads live Report `0x12` battery percentage and charging flag over USB or 2.4 GHz dongle.
+/// Fast non-intrusive GameSir vendor HID battery + firmware reader (~80-360ms).
+/// Probes every GameSir `VID 0x3537` vendor HID interface (wired Cyclone 2 / G7 Pro 8K expose two
+/// `0xFFF0` collections where one streams empty zeros and the other streams live populated `0x12`
+/// battery/charge telemetry after a `0xF2` heartbeat; G7 Pro also reports on `0x10/A2/E0`).
 pub fn poll_gamesir_telemetry_fast() -> Option<(Option<u8>, bool, Option<String>)> {
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     {
-        let sess = win_hid::OpenGameSirSession::open_first_live()?;
-        let live = sess.read_live_state(120);
+        let sessions = win_hid::OpenGameSirSession::open_all_candidates();
+        if sessions.is_empty() {
+            return None;
+        }
         let existing_fw = cached_gamesir_telemetry().and_then(|(_, _, fw)| fw);
-        let fw = if existing_fw.is_some() {
-            existing_fw
-        } else {
-            sess.transact(&gamesir_read_fw_packet(), gamesir_cmd::READ_FW_VERSION_ACK, 140)
-                .map(|raw| parse_gamesir_fw_version(&raw).controller)
-                .filter(|v| !v.is_empty())
-        };
-        let (bat, chg) = match live {
-            Some(ref st) => gamesir_live_battery_pct(st),
-            None => (None, false),
-        };
-        store_gamesir_telemetry(bat, chg, fw.clone());
+        let mut found_bat: Option<u8> = None;
+        let mut found_chg = false;
+        let mut found_fw: Option<String> = existing_fw;
+        let mut found_pid: Option<u16> = None;
+
+        for sess in &sessions {
+            let model = sess.iface.model_id;
+            let pid = Some(sess.iface.pid);
+            let expects_battery = model.map(gamesir_model_has_battery).unwrap_or(true);
+
+            // Send fresh heartbeat BEFORE reading so the controller begins streaming populated 0x12 frames.
+            if expects_battery && found_bat.is_none() {
+                if let Some((bat, chg)) = sess.read_battery_telemetry(340) {
+                    found_bat = bat;
+                    found_chg = chg;
+                    found_pid = pid;
+                }
+            }
+
+            if found_fw.is_none() {
+                if let Some(raw) = sess.transact(
+                    &gamesir_read_fw_packet(),
+                    gamesir_cmd::READ_FW_VERSION_ACK,
+                    160,
+                ) {
+                    let parsed = parse_gamesir_fw_version(&raw).controller;
+                    if !parsed.is_empty() {
+                        found_fw = Some(parsed);
+                        found_pid = found_pid.or(pid);
+                    }
+                }
+            }
+
+            // Re-check cache in case transact() intercepted a live 0x12 / G7 Pro telemetry packet!
+            if expects_battery && found_bat.is_none() {
+                if let Some((cb, cc, _)) = cached_gamesir_telemetry() {
+                    if cb.is_some() || cc {
+                        found_bat = cb;
+                        found_chg = cc;
+                        found_pid = found_pid.or(pid);
+                    }
+                }
+            }
+
+            if (!expects_battery || found_bat.is_some()) && found_fw.is_some() {
+                break;
+            }
+        }
+
+        store_gamesir_telemetry(found_pid, found_bat, found_chg, found_fw);
         cached_gamesir_telemetry()
     }
     #[cfg(not(any(target_os = "windows", target_os = "linux")))]
@@ -392,10 +445,11 @@ mod win_hid {
 
                 if got_attrs
                     && attrs.vendor_id == GAMESIR_VID
-                    && caps.usage_page == GAMESIR_CONFIG_USAGE_PAGE
+                    && caps.usage_page >= 0xFF00
                 {
                     let desc = gamesir_device_from_vid_pid(attrs.vendor_id, attrs.product_id);
-                    out.push(HidConfigInterface {
+                    let is_primary_fff0 = caps.usage_page == GAMESIR_CONFIG_USAGE_PAGE;
+                    let entry = HidConfigInterface {
                         path_utf16,
                         pid: attrs.product_id,
                         model_id: desc.as_ref().map(|d| d.model_id),
@@ -404,7 +458,12 @@ mod win_hid {
                             .unwrap_or_else(|| format!("GameSir VID 0x3537 (PID 0x{:04X})", attrs.product_id)),
                         input_len: usize::from(caps.input_report_byte_length).max(64),
                         output_len: usize::from(caps.output_report_byte_length).max(64),
-                    });
+                    };
+                    if is_primary_fff0 {
+                        out.insert(0, entry);
+                    } else {
+                        out.push(entry);
+                    }
                 }
             }
             SetupDiDestroyDeviceInfoList(dev_info);
@@ -431,12 +490,9 @@ mod win_hid {
     }
 
     impl OpenGameSirSession {
-        pub fn open_first_live() -> Option<Self> {
-            let candidates = enumerate_gamesir_fff0_interfaces();
-            // Cyclone 2 exposes two 0xFFF0 interfaces when wired: one responds to commands, one is silent.
-            // Probe each with a heartbeat + read_current_profile and prefer the first responding interface.
-            let mut fallback: Option<Self> = None;
-            for iface in candidates {
+        pub fn open_all_candidates() -> Vec<Self> {
+            let mut out = Vec::new();
+            for iface in enumerate_gamesir_fff0_interfaces() {
                 let handle = unsafe {
                     CreateFileW(
                         iface.path_utf16.as_ptr(),
@@ -451,11 +507,22 @@ mod win_hid {
                 if handle == INVALID_HANDLE_VALUE || handle.is_null() {
                     continue;
                 }
-                let sess = Self { iface, handle };
+                out.push(Self { iface, handle });
+            }
+            out
+        }
+
+        pub fn open_first_live() -> Option<Self> {
+            // Cyclone 2 & G7 Pro 8K expose two vendor 0xFFF0 interfaces when wired: one streams empty
+            // 0x12 frames while the live interface responds to commands and streams populated telemetry.
+            // Prefer the first interface that answers READ_CURRENT_PROFILE or emits a populated 0x12.
+            let mut fallback: Option<Self> = None;
+            for sess in Self::open_all_candidates() {
                 let _ = sess.write_report(&gamesir_heartbeat_packet(false));
                 if sess
                     .transact(&gamesir_read_current_profile_packet(), gamesir_cmd::READ_CURRENT_PROFILE_ACK, 180)
                     .is_some()
+                    || sess.read_live_state(120).is_some()
                 {
                     return Some(sess);
                 }
@@ -562,6 +629,18 @@ mod win_hid {
             let deadline = Instant::now() + Duration::from_millis(timeout_ms);
             while Instant::now() < deadline {
                 if let Some(raw) = self.read_report_timeout(45) {
+                    // Never discard live battery telemetry that arrives while waiting for a command ACK.
+                    if let Some(st) = parse_gamesir_state_report(&raw) {
+                        let (bat, chg) = gamesir_live_battery_pct(self.iface.model_id, &st);
+                        if bat.is_some() || chg {
+                            store_gamesir_telemetry(Some(self.iface.pid), bat, chg, None);
+                        }
+                        continue;
+                    }
+                    if let Some((bat, chg)) = parse_gamesir_g7pro_battery_report(&raw) {
+                        store_gamesir_telemetry(Some(self.iface.pid), Some(bat), chg, None);
+                        continue;
+                    }
                     if raw.len() >= 2 && raw[0] != GAMESIR_STATE_REPORT_ID && raw[1] == expect_cmd {
                         return Some(raw);
                     }
@@ -571,8 +650,15 @@ mod win_hid {
         }
 
         pub fn read_live_state(&self, timeout_ms: u64) -> Option<GameSirLiveState> {
+            let _ = self.write_report(&gamesir_heartbeat_packet(false));
             let deadline = Instant::now() + Duration::from_millis(timeout_ms);
+            let retry_at = Instant::now() + Duration::from_millis((timeout_ms / 2).max(60));
+            let mut retried = false;
             while Instant::now() < deadline {
+                if !retried && Instant::now() >= retry_at {
+                    retried = true;
+                    let _ = self.write_report(&gamesir_heartbeat_packet(false));
+                }
                 if let Some(raw) = self.read_report_timeout(35) {
                     if let Some(st) = parse_gamesir_state_report(&raw) {
                         return Some(st);
@@ -580,6 +666,34 @@ mod win_hid {
                 }
             }
             None
+        }
+
+        pub fn read_battery_telemetry(&self, timeout_ms: u64) -> Option<(Option<u8>, bool)> {
+            let _ = self.write_report(&gamesir_heartbeat_packet(false));
+            let deadline = Instant::now() + Duration::from_millis(timeout_ms);
+            let retry_at = Instant::now() + Duration::from_millis((timeout_ms / 2).max(90));
+            let mut retried = false;
+            let mut best_charging = false;
+            while Instant::now() < deadline {
+                if !retried && Instant::now() >= retry_at {
+                    retried = true;
+                    let _ = self.write_report(&gamesir_heartbeat_packet(false));
+                }
+                if let Some(raw) = self.read_report_timeout(40) {
+                    if let Some(st) = parse_gamesir_state_report(&raw) {
+                        let (bat, chg) = gamesir_live_battery_pct(self.iface.model_id, &st);
+                        if bat.is_some() {
+                            return Some((bat, chg));
+                        }
+                        if chg {
+                            best_charging = true;
+                        }
+                    } else if let Some((bat, chg)) = parse_gamesir_g7pro_battery_report(&raw) {
+                        return Some((Some(bat), chg));
+                    }
+                }
+            }
+            best_charging.then_some((None, true))
         }
 
         pub fn read_bank_raw(&self, bank: u8, expected_size: usize) -> Result<Vec<u8>, String> {
@@ -649,15 +763,22 @@ mod win_hid {
         pub output_len: usize,
     }
 
-    fn report_descriptor_has_fff0(desc: &[u8]) -> bool {
-        // HID Usage Page (Vendor Defined 0xFFF0): bytes [0x06, 0xF0, 0xFF]
-        desc.windows(3).any(|w| w == [0x06, 0xF0, 0xFF])
+    fn report_descriptor_vendor_rank(desc: &[u8]) -> Option<u8> {
+        // HID Usage Page (Vendor Defined 0xFFF0): [0x06, 0xF0, 0xFF] -> rank 0 (preferred)
+        if desc.windows(3).any(|w| w == [0x06, 0xF0, 0xFF]) {
+            return Some(0);
+        }
+        // Any other Vendor Defined usage page 0xFF00..=0xFFFF: [0x06, lo, 0xFF] -> rank 1
+        if desc.windows(3).any(|w| w[0] == 0x06 && w[2] == 0xFF) {
+            return Some(1);
+        }
+        None
     }
 
     pub fn enumerate_gamesir_fff0_interfaces() -> Vec<HidConfigInterface> {
-        let mut out = Vec::new();
+        let mut out: Vec<(u8, HidConfigInterface)> = Vec::new();
         let Ok(entries) = std::fs::read_dir("/sys/class/hidraw") else {
-            return out;
+            return Vec::new();
         };
         for entry in entries.flatten() {
             let fname = entry.file_name().to_string_lossy().to_string();
@@ -684,24 +805,32 @@ mod win_hid {
                 continue;
             }
             let desc = std::fs::read(dev_dir.join("report_descriptor")).unwrap_or_default();
-            if !desc.is_empty() && !report_descriptor_has_fff0(&desc) {
+            let rank = if desc.is_empty() {
+                1
+            } else if let Some(r) = report_descriptor_vendor_rank(&desc) {
+                r
+            } else {
                 continue;
-            }
+            };
             let dev_desc = gamesir_device_from_vid_pid(vid, pid);
             let name = dev_desc
                 .as_ref()
                 .map(|d| d.name.clone())
                 .unwrap_or_else(|| format!("GameSir HID (PID 0x{pid:04X})"));
-            out.push(HidConfigInterface {
-                path: format!("/dev/{fname}"),
-                pid,
-                model_id: dev_desc.map(|d| d.model_id),
-                name,
-                input_len: 64,
-                output_len: 64,
-            });
+            out.push((
+                rank,
+                HidConfigInterface {
+                    path: format!("/dev/{fname}"),
+                    pid,
+                    model_id: dev_desc.map(|d| d.model_id),
+                    name,
+                    input_len: 64,
+                    output_len: 64,
+                },
+            ));
         }
-        out
+        out.sort_by_key(|(r, _)| *r);
+        out.into_iter().map(|(_, iface)| iface).collect()
     }
 
     pub struct OpenGameSirSession {
@@ -710,8 +839,8 @@ mod win_hid {
     }
 
     impl OpenGameSirSession {
-        pub fn open_first_live() -> Option<Self> {
-            let mut fallback: Option<Self> = None;
+        pub fn open_all_candidates() -> Vec<Self> {
+            let mut out = Vec::new();
             for iface in enumerate_gamesir_fff0_interfaces() {
                 // O_NONBLOCK = 0o4000
                 let Ok(file) = OpenOptions::new()
@@ -722,10 +851,17 @@ mod win_hid {
                 else {
                     continue;
                 };
-                let sess = Self {
+                out.push(Self {
                     iface,
                     file: Mutex::new(file),
-                };
+                });
+            }
+            out
+        }
+
+        pub fn open_first_live() -> Option<Self> {
+            let mut fallback: Option<Self> = None;
+            for sess in Self::open_all_candidates() {
                 let _ = sess.write_report(&gamesir_heartbeat_packet(false));
                 if sess
                     .transact(
@@ -780,6 +916,18 @@ mod win_hid {
             let deadline = Instant::now() + Duration::from_millis(timeout_ms);
             while Instant::now() < deadline {
                 if let Some(raw) = self.read_report_timeout(45) {
+                    // Never discard live battery telemetry that arrives while waiting for a command ACK.
+                    if let Some(st) = parse_gamesir_state_report(&raw) {
+                        let (bat, chg) = gamesir_live_battery_pct(self.iface.model_id, &st);
+                        if bat.is_some() || chg {
+                            store_gamesir_telemetry(Some(self.iface.pid), bat, chg, None);
+                        }
+                        continue;
+                    }
+                    if let Some((bat, chg)) = parse_gamesir_g7pro_battery_report(&raw) {
+                        store_gamesir_telemetry(Some(self.iface.pid), Some(bat), chg, None);
+                        continue;
+                    }
                     if raw.len() >= 2 && raw[0] != GAMESIR_STATE_REPORT_ID && raw[1] == expect_cmd {
                         return Some(raw);
                     }
@@ -789,8 +937,15 @@ mod win_hid {
         }
 
         pub fn read_live_state(&self, timeout_ms: u64) -> Option<GameSirLiveState> {
+            let _ = self.write_report(&gamesir_heartbeat_packet(false));
             let deadline = Instant::now() + Duration::from_millis(timeout_ms);
+            let retry_at = Instant::now() + Duration::from_millis((timeout_ms / 2).max(60));
+            let mut retried = false;
             while Instant::now() < deadline {
+                if !retried && Instant::now() >= retry_at {
+                    retried = true;
+                    let _ = self.write_report(&gamesir_heartbeat_packet(false));
+                }
                 if let Some(raw) = self.read_report_timeout(35) {
                     if let Some(st) = parse_gamesir_state_report(&raw) {
                         return Some(st);
@@ -798,6 +953,34 @@ mod win_hid {
                 }
             }
             None
+        }
+
+        pub fn read_battery_telemetry(&self, timeout_ms: u64) -> Option<(Option<u8>, bool)> {
+            let _ = self.write_report(&gamesir_heartbeat_packet(false));
+            let deadline = Instant::now() + Duration::from_millis(timeout_ms);
+            let retry_at = Instant::now() + Duration::from_millis((timeout_ms / 2).max(90));
+            let mut retried = false;
+            let mut best_charging = false;
+            while Instant::now() < deadline {
+                if !retried && Instant::now() >= retry_at {
+                    retried = true;
+                    let _ = self.write_report(&gamesir_heartbeat_packet(false));
+                }
+                if let Some(raw) = self.read_report_timeout(40) {
+                    if let Some(st) = parse_gamesir_state_report(&raw) {
+                        let (bat, chg) = gamesir_live_battery_pct(self.iface.model_id, &st);
+                        if bat.is_some() {
+                            return Some((bat, chg));
+                        }
+                        if chg {
+                            best_charging = true;
+                        }
+                    } else if let Some((bat, chg)) = parse_gamesir_g7pro_battery_report(&raw) {
+                        return Some((Some(bat), chg));
+                    }
+                }
+            }
+            best_charging.then_some((None, true))
         }
 
         pub fn read_bank_raw(&self, bank: u8, expected_size: usize) -> Result<Vec<u8>, String> {
@@ -880,12 +1063,13 @@ pub fn probe_gamesir_hid() -> GameSirHidProbeReport {
                 )
                 .and_then(|raw| raw.get(2).copied())
                 .filter(|&p| (1..=4).contains(&p));
-            let live_state = sess.read_live_state(140);
+            let live_state = sess.read_live_state(240);
             let (bat_pct, is_chg) = live_state
                 .as_ref()
-                .map(gamesir_live_battery_pct)
-                .unwrap_or((None, false));
+                .map(|st| gamesir_live_battery_pct(sess.iface.model_id, st))
+                .unwrap_or_else(|| sess.read_battery_telemetry(180).unwrap_or((None, false)));
             store_gamesir_telemetry(
+                Some(sess.iface.pid),
                 bat_pct,
                 is_chg,
                 fw.as_ref().map(|v| v.controller.clone()).filter(|v| !v.is_empty()),

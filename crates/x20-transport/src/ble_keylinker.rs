@@ -22,6 +22,8 @@ pub const CONFIG_SERVICE: &str = "d7f010e0-660d-46e9-96c3-19c4148bdab5";
 pub const CONFIG_WRITE: &str = "d7f010e1-660d-46e9-96c3-19c4148bdab5";
 pub const CONFIG_NOTIFY: &str = "d7f010e2-660d-46e9-96c3-19c4148bdab5";
 pub const OTA_SERVICE: &str = "2de516f0-50f5-45d5-a1b2-c3565de543ae";
+pub const BATTERY_SERVICE_UUID: &str = "0000180f-0000-1000-8000-00805f9b34fb";
+pub const BATTERY_LEVEL_CHAR_UUID: &str = "00002a19-0000-1000-8000-00805f9b34fb";
 
 pub const ADVERTISED_NAME: &str = "Xpert2";
 pub const VENDOR_MAC_PREFIXES: [&str; 4] = ["98:B6:E9", "98:B6:EA", "98:B6:EC", "98:B6:ED"];
@@ -164,12 +166,29 @@ pub fn store_cached_ble_telemetry(
     firmware: Option<String>,
 ) {
     let battery_pct = battery_level.map(|lvl| lvl.clamp(1, 4) * 25);
+    store_cached_ble_telemetry_exact(battery_level, battery_pct, charging, firmware);
+}
+
+pub fn store_cached_ble_telemetry_exact(
+    battery_level: Option<u8>,
+    battery_pct: Option<u8>,
+    charging: bool,
+    firmware: Option<String>,
+) {
+    if battery_pct.is_none() && firmware.is_none() && !charging {
+        return;
+    }
     if let Ok(mut slot) = ble_telemetry_cache().lock() {
+        let prev_fw = slot.as_ref().and_then(|e| e.firmware.clone());
+        let prev_pct = slot.as_ref().and_then(|e| e.battery_pct);
+        let prev_lvl = slot.as_ref().and_then(|e| e.battery_level);
         *slot = Some(CachedBleTelemetry {
-            battery_level,
-            battery_pct,
+            battery_level: battery_level.or(prev_lvl),
+            battery_pct: battery_pct.map(|p| p.min(100)).or(prev_pct),
             charging,
-            firmware: firmware.filter(|f| !f.is_empty() && f != "Unknown"),
+            firmware: firmware
+                .filter(|f| !f.is_empty() && f != "Unknown")
+                .or(prev_fw),
             measured_at: Instant::now(),
         });
     }
@@ -202,12 +221,14 @@ pub fn parse_keylinker_power_payload(payload: &[u8]) -> Option<(u8, bool, u8)> {
     }
     let status = payload[4];
     let charging = (status & 0x10) != 0;
-    let level = if (status & 0x20) != 0 {
-        2
+    // Check highest level bit first so both one-hot (0x80/0x40/0x20/0x00) and cumulative
+    // multi-bar masks (0xE0/0x60/0x20) decode to the true charge tier.
+    let level = if (status & 0x80) != 0 {
+        4
     } else if (status & 0x40) != 0 {
         3
-    } else if (status & 0x80) != 0 {
-        4
+    } else if (status & 0x20) != 0 {
+        2
     } else {
         1
     };
@@ -502,13 +523,14 @@ mod win_ble {
                     let vid = format!("{:02x}{:02x}", identity[1], identity[2]);
                     let pid = format!("{:02x}{:02x}", identity[3], identity[4]);
                     let fw = format!("{:x}.{:02x}", identity[5], identity[6]);
-                    let verified = (vid == "1020" && pid == "2006") || (vid == "1013" && pid == "2009");
+                    // Any controller that answered 0x91 on the verified KeyLinker config channel
+                    // supports the read-only power query [0x02, 0xDF, 0xAB] -> NormalMode (0x1E).
                     let name = match (vid.as_str(), pid.as_str()) {
                         ("1020", "2006") => "EasySMX X20 Pro".to_string(),
                         ("1013", "2009") => "EasySMX X20".to_string(),
                         _ => format!("EasySMX ({vid}:{pid})"),
                     };
-                    (name, fw, vid == "1020" && pid == "2006", verified)
+                    (name, fw, vid == "1020" && pid == "2006", true)
                 } else {
                     ("EasySMX Controller".to_string(), "Unknown".to_string(), false, false)
                 };
@@ -890,9 +912,26 @@ mod win_ble {
         .await
     }
 
-    /// Reads the verified 4-level battery & charging status on confirmed EasySMX X20 Pro (1020:2006)
-    /// or X20 (1013:2009) pads using the hardcoded 3-byte power query [0x02, 0xDF, 0xAB] and
-    /// unconditionally exits streaming mode with Op::NormalMode (0x1E) before returning.
+    /// Reads the standard Bluetooth SIG Battery Service (`0x180F` / `0x2A19`) if exposed on the
+    /// connected peripheral, returning an exact 0..=100% reading without writing anything.
+    async fn read_standard_gatt_battery_in_session(sess: &PersistentBleSession) -> Option<u8> {
+        let bat_svc = Uuid::parse_str(BATTERY_SERVICE_UUID).ok()?;
+        let bat_char_uuid = Uuid::parse_str(BATTERY_LEVEL_CHAR_UUID).ok()?;
+        let chars = sess.peripheral.characteristics();
+        let bat_char = chars
+            .iter()
+            .find(|c| c.uuid == bat_char_uuid && (c.service_uuid == bat_svc || c.properties.contains(CharPropFlags::READ)))?;
+        let val = tokio::time::timeout(Duration::from_secs(2), sess.peripheral.read(bat_char))
+            .await
+            .ok()?
+            .ok()?;
+        let pct = *val.first()?;
+        (pct <= 100).then_some(pct)
+    }
+
+    /// Reads the verified 4-level battery & charging status on confirmed KeyLinker pads using
+    /// the hardcoded read-only 3-byte power query [0x02, 0xDF, 0xAB] and unconditionally exits
+    /// streaming mode with Op::NormalMode (0x1E) before returning.
     async fn read_verified_power_in_session(
         sess: &mut PersistentBleSession,
     ) -> Option<(u8, bool, u8)> {
@@ -912,7 +951,7 @@ mod win_ble {
         )
         .ok()?;
 
-        let write_ok = tokio::time::timeout(
+        let mut write_ok = tokio::time::timeout(
             Duration::from_secs(3),
             sess.peripheral
                 .write(&sess.write_char, &query_pkt, sess.write_type),
@@ -921,6 +960,18 @@ mod win_ble {
         .ok()
         .and_then(|r| r.ok())
         .is_some();
+
+        if !write_ok && sess.write_type == WriteType::WithResponse {
+            write_ok = tokio::time::timeout(
+                Duration::from_secs(3),
+                sess.peripheral
+                    .write(&sess.write_char, &query_pkt, WriteType::WithoutResponse),
+            )
+            .await
+            .ok()
+            .and_then(|r| r.ok())
+            .is_some();
+        }
 
         let mut parsed_power = None;
         if write_ok {
@@ -959,13 +1010,45 @@ mod win_ble {
                 let _ = tokio::time::timeout(
                     Duration::from_secs(2),
                     sess.peripheral
-                        .write(&sess.write_char, &normal_pkt, WriteType::WithResponse),
+                        .write(&sess.write_char, &normal_pkt, sess.write_type),
                 )
                 .await;
             }
         }
 
         parsed_power
+    }
+
+    /// Fast battery-only BLE reader for EasySMX KeyLinker controllers (including non-RGB models
+    /// like EasySMX X20 where reading lighting registers would fail and tear down the BLE link).
+    pub fn poll_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+        run_async(async move {
+            EFFECT_STREAM_PAUSED.store(true, Ordering::SeqCst);
+            let out = async {
+                let mut guard = persistent_ble_slot().lock().await;
+                let Ok(sess) = ensure_persistent_session(&mut guard, 4).await else {
+                    return None;
+                };
+                let fw_opt = (!sess.firmware.is_empty() && sess.firmware != "Unknown")
+                    .then(|| sess.firmware.clone());
+                let gatt_pct = read_standard_gatt_battery_in_session(sess).await;
+                let power = read_verified_power_in_session(sess).await;
+                let battery_level = power.map(|(lvl, _, _)| lvl);
+                let battery_pct = gatt_pct.or_else(|| battery_level.map(|lvl| lvl.clamp(1, 4) * 25));
+                let charging = power.map(|(_, chg, _)| chg).unwrap_or(false);
+                if battery_pct.is_some() || fw_opt.is_some() || charging {
+                    store_cached_ble_telemetry_exact(battery_level, battery_pct, charging, fw_opt.clone());
+                    Some((battery_pct, charging, fw_opt))
+                } else {
+                    None
+                }
+            }
+            .await;
+            EFFECT_STREAM_PAUSED.store(false, Ordering::SeqCst);
+            out
+        })
+        .ok()
+        .flatten()
     }
 
     pub fn read_controller_lighting() -> Result<ControllerLightingReadout, String> {
@@ -998,12 +1081,13 @@ mod win_ble {
                 };
                 let fw_opt = (!sess.firmware.is_empty() && sess.firmware != "Unknown")
                     .then(|| sess.firmware.clone());
+                let gatt_pct = read_standard_gatt_battery_in_session(sess).await;
                 let power = read_verified_power_in_session(sess).await;
                 let battery_level = power.map(|(lvl, _, _)| lvl);
-                let battery_pct = battery_level.map(|lvl| lvl.clamp(1, 4) * 25);
+                let battery_pct = gatt_pct.or_else(|| battery_level.map(|lvl| lvl.clamp(1, 4) * 25));
                 let charging = power.map(|(_, chg, _)| chg).unwrap_or(false);
-                if battery_level.is_some() || fw_opt.is_some() {
-                    store_cached_ble_telemetry(battery_level, charging, fw_opt.clone());
+                if battery_pct.is_some() || fw_opt.is_some() || charging {
+                    store_cached_ble_telemetry_exact(battery_level, battery_pct, charging, fw_opt.clone());
                 }
 
                 match read_lighting_24_in_session(sess).await {
@@ -2464,6 +2548,10 @@ mod win_ble {
         Vec::new()
     }
 
+    pub fn poll_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+        None
+    }
+
     pub fn apply_studio_transaction(
         _payload: &StudioApplyPayload,
         _eco_mode: bool,
@@ -2584,6 +2672,10 @@ pub fn read_controller_lighting_ble() -> Result<ControllerLightingReadout, Strin
     win_ble::read_controller_lighting()
 }
 
+pub fn poll_keylinker_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+    win_ble::poll_battery_fast()
+}
+
 pub fn read_controller_macros_ble(
     slot_filter: Option<String>,
 ) -> Result<ControllerMacrosReadout, String> {
@@ -2661,6 +2753,10 @@ pub fn is_keylinker_peripheral(name: &str, address: &str) -> bool {
         || name_l.contains("easysmx")
         || name_l.contains("keylinker")
         || name_l.contains("x20")
+        || name_l.contains("x15")
+        || name_l.contains("x05")
+        || name_l.contains("d10")
+        || name_l.contains("dune")
         || VENDOR_MAC_PREFIXES
             .iter()
             .any(|prefix| addr_u.starts_with(prefix))
@@ -2807,6 +2903,15 @@ mod tests {
         assert_eq!(
             parse_keylinker_power_payload(&[0x04, 0xDF, 0xAA, 0x00, 0x00]),
             Some((1, false, 0x00))
+        );
+        // Cumulative multi-bar masks must still resolve to highest set tier
+        assert_eq!(
+            parse_keylinker_power_payload(&[0x04, 0xDF, 0xAA, 0x00, 0xE0]),
+            Some((4, false, 0xE0))
+        );
+        assert_eq!(
+            parse_keylinker_power_payload(&[0x04, 0xDF, 0xAA, 0x00, 0x70]),
+            Some((3, true, 0x70))
         );
         assert_eq!(parse_keylinker_power_payload(&[0x03, 0xDF, 0xAA, 0x00]), None);
     }

@@ -15,17 +15,19 @@ pub use ble_keylinker::{
     build_discovery_probe_sequence, cached_ble_keylinker_devices, cached_ble_telemetry,
     clear_cached_ble_telemetry, decode_lighting_mode_label, discover_unpaired_ble_keylinker,
     is_keylinker_peripheral, parse_ble_mac_u64, parse_keylinker_power_payload,
-    read_controller_lighting_ble, read_controller_macros_ble, scan_ble_keylinker_devices,
-    start_rgb_effect_stream_ble, stop_rgb_effect_stream_ble, transmit_ble_keylinker_packets,
+    poll_keylinker_battery_fast, read_controller_lighting_ble, read_controller_macros_ble,
+    scan_ble_keylinker_devices, start_rgb_effect_stream_ble, stop_rgb_effect_stream_ble,
+    store_cached_ble_telemetry, store_cached_ble_telemetry_exact, transmit_ble_keylinker_packets,
     validate_gatt_service_uuid, verify_outbound_ble_packets, BleApplyTransactionReport,
     BleGattTransferReport, BleKeyLinkerDevice, ControllerLightingReadout, ControllerMacrosReadout,
     EcoModeApplyReport, FastLightingApplyReport, ProbePacket, ReadMacroSlot, ReadMacroStep,
-    CONFIG_NOTIFY, CONFIG_SERVICE, CONFIG_WRITE, OTA_SERVICE,
+    BATTERY_LEVEL_CHAR_UUID, BATTERY_SERVICE_UUID, CONFIG_NOTIFY, CONFIG_SERVICE, CONFIG_WRITE,
+    OTA_SERVICE,
 };
 pub use ble_x10_krly::{
     apply_x10_studio_ble, cached_x10_telemetry, clear_cached_x10_telemetry, discover_ble_x10_krly,
-    is_x10_krly_candidate_name, read_x10_snapshot_ble, x10_factory_reset_ble, x10_motor_test_ble,
-    X10KrlyApplyReport, X10KrlySnapshot,
+    is_x10_krly_candidate_name, poll_x10_battery_fast, read_x10_snapshot_ble,
+    x10_factory_reset_ble, x10_motor_test_ble, X10KrlyApplyReport, X10KrlySnapshot,
 };
 pub use d10_winusb::{probe_d10_winusb, pulse_d10_winusb_rumble, D10WinUsbProbeReport};
 pub use gamesir_hid::{
@@ -51,8 +53,9 @@ pub use diagnostics::{
     CalibrationStatus, PollingHistogramBucket, TesterDiagnosticsEngine, TesterMetricsReport,
 };
 pub use usb_pnp::{
-    classify_pnp_instances, enumerate_pnp_instance_ids, enumerate_windows_links, DetectedUsbLink,
-    UsbLinkKind,
+    classify_pnp_instances, enumerate_pnp_instance_ids, enumerate_windows_links,
+    match_os_battery_for_model, read_os_bluetooth_controller_batteries, DetectedUsbLink,
+    OsBluetoothBatteryReading, UsbLinkKind,
 };
 pub use xinput::{
     find_first_connected_slot, poll_all_xinput_slots, poll_xinput_buttons_fast, poll_xinput_slot,

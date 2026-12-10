@@ -488,13 +488,13 @@ export function App() {
           const prevSig = prev.slots
             .map(
               (s) =>
-                `${s.slot_index}:${s.model_id}:${s.display_name}:${s.finish_id}:${s.connected}:${s.connection}:${s.polling_hz}:${s.battery_pct}`
+                `${s.slot_index}:${s.model_id}:${s.display_name}:${s.finish_id}:${s.connected}:${s.connection}:${s.transport_label}:${s.polling_hz}:${s.battery_pct}:${s.battery_label}:${s.firmware}`
             )
             .join("|");
           const nextSig = next.slots
             .map(
               (s) =>
-                `${s.slot_index}:${s.model_id}:${s.display_name}:${s.finish_id}:${s.connected}:${s.connection}:${s.polling_hz}:${s.battery_pct}`
+                `${s.slot_index}:${s.model_id}:${s.display_name}:${s.finish_id}:${s.connected}:${s.connection}:${s.transport_label}:${s.polling_hz}:${s.battery_pct}:${s.battery_label}:${s.firmware}`
             )
             .join("|");
           const prevArtCount = prev.games.filter((g) => Boolean(g.cover_data_uri || g.logo_data_uri)).length;
@@ -927,6 +927,7 @@ export function App() {
     const controllerName = activeSlot?.display_name ?? "";
     const transport = formatTrayTransport(activeSlot);
     const batteryPct = connected ? (activeSlot?.battery_pct ?? null) : null;
+    const charging = connected && Boolean(activeSlot?.battery_label?.toLowerCase().includes("charg"));
     const rgbEnabled = studioConfig.rgb.mode !== "Off" && !activeSlot?.eco_mode;
 
     const extraControllers = (appState?.slots ?? [])
@@ -939,7 +940,7 @@ export function App() {
         connected,
         transport,
         battery_pct: batteryPct,
-        charging: false,
+        charging,
         profile_slot: profileSlot,
         profile_name: profileName,
         rgb_enabled: rgbEnabled,
@@ -976,6 +977,7 @@ export function App() {
     activeSlot?.connected,
     activeSlot?.connection,
     activeSlot?.battery_pct,
+    activeSlot?.battery_label,
     activeSlot?.polling_hz,
     activeSlot?.eco_mode,
     theme,

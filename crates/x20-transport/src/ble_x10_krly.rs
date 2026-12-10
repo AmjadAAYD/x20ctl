@@ -204,6 +204,12 @@ mod win_krly {
             })
             .await?;
 
+            // Cache battery & version immediately so even if mappings/macros time out, battery updates!
+            let early_bat_pct = self.last_battery.map(|b| b.percent);
+            let early_chg = self.last_battery.map(|b| b.charging).unwrap_or(false);
+            let early_fw = version.as_ref().map(|v| v.firmware.clone());
+            store_x10_telemetry(early_bat_pct, early_chg, early_fw);
+
             let mut settings_pages = KrlySettingsPages::default();
             let mut settings: Option<KrlySettings> = None;
             self.ask(KRLY_CMD_QUERY_SETTINGS, &[0x02, 0x01], |frame, _| {
@@ -272,6 +278,65 @@ mod win_krly {
             })
         }
 
+        async fn read_battery_only(&mut self) -> Option<(Option<u8>, bool, Option<String>)> {
+            let existing_fw = cached_x10_telemetry().and_then(|(_, _, fw)| fw);
+            let mut fw = existing_fw;
+            if fw.is_none() {
+                let mut ver: Option<KrlyVersion> = None;
+                let _ = self
+                    .ask(KRLY_CMD_QUERY_VERSION, &[0x01, 0x00], |frame, _| {
+                        if let Some(v) = parse_krly_version(frame) {
+                            ver = Some(v);
+                            Ok(true)
+                        } else {
+                            Ok(false)
+                        }
+                    })
+                    .await;
+                fw = ver.map(|v| v.firmware);
+            }
+            let _ = self
+                .ask(KRLY_CMD_QUERY_BATTERY, &[], |frame, last_bat| {
+                    if frame.len() >= 2 && frame[1] == KRLY_CMD_QUERY_BATTERY && last_bat.is_some()
+                    {
+                        Ok(true)
+                    } else {
+                        Ok(false)
+                    }
+                })
+                .await;
+            let mut bat_pct = self.last_battery.map(|b| b.percent);
+            let charging = self.last_battery.map(|b| b.charging).unwrap_or(false);
+
+            // Standard BLE GATT Battery Service (0x180F / 0x2A19) fallback
+            if bat_pct.is_none() {
+                if let Ok(bat_char_uuid) = Uuid::parse_str("00002a19-0000-1000-8000-00805f9b34fb") {
+                    if let Some(c) = self
+                        .peripheral
+                        .characteristics()
+                        .iter()
+                        .find(|c| c.uuid == bat_char_uuid)
+                    {
+                        if let Ok(Ok(bytes)) =
+                            tokio::time::timeout(Duration::from_secs(2), self.peripheral.read(c))
+                                .await
+                        {
+                            if let Some(&p) = bytes.first().filter(|&&v| v <= 100) {
+                                bat_pct = Some(p);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if bat_pct.is_some() || fw.is_some() {
+                store_x10_telemetry(bat_pct, charging, fw.clone());
+                Some((bat_pct, charging, fw))
+            } else {
+                None
+            }
+        }
+
         async fn disconnect(self) {
             let _ = self.peripheral.disconnect().await;
         }
@@ -294,43 +359,73 @@ mod win_krly {
             .next()
             .ok_or_else(|| "No Bluetooth LE adapter found on this PC".to_string())?;
 
-        let _ = adapter.start_scan(ScanFilter::default()).await;
-        let rounds = (scan_ms.max(600) / 200) as usize;
+        // 0ms fast path: check already-known adapter peripherals before scanning
         let mut chosen: Option<(Peripheral, String, String)> = None;
-
-        for _ in 0..rounds {
-            tokio::time::sleep(Duration::from_millis(200)).await;
-            if let Ok(peripherals) = adapter.peripherals().await {
-                for p in peripherals {
-                    let props = p.properties().await.ok().flatten();
-                    let name = props
-                        .as_ref()
-                        .and_then(|pr| pr.local_name.clone())
-                        .unwrap_or_default();
-                    let addr = props
-                        .as_ref()
-                        .map(|pr| pr.address.to_string().to_ascii_uppercase())
-                        .unwrap_or_else(|| p.address().to_string().to_ascii_uppercase());
-                    let has_krly_svc = props
-                        .as_ref()
-                        .map(|pr| pr.services.contains(&svc_uuid))
-                        .unwrap_or(false);
-                    if has_krly_svc || is_x10_krly_candidate_name(&name) {
-                        let label = if name.trim().is_empty() {
-                            "EasySMX X10".to_string()
-                        } else {
-                            name
-                        };
-                        chosen = Some((p, label, addr));
-                        break;
-                    }
+        if let Ok(peripherals) = adapter.peripherals().await {
+            for p in peripherals {
+                let props = p.properties().await.ok().flatten();
+                let name = props
+                    .as_ref()
+                    .and_then(|pr| pr.local_name.clone())
+                    .unwrap_or_default();
+                let addr = props
+                    .as_ref()
+                    .map(|pr| pr.address.to_string().to_ascii_uppercase())
+                    .unwrap_or_else(|| p.address().to_string().to_ascii_uppercase());
+                let has_krly_svc = props
+                    .as_ref()
+                    .map(|pr| pr.services.contains(&svc_uuid))
+                    .unwrap_or(false);
+                if has_krly_svc || is_x10_krly_candidate_name(&name) {
+                    let label = if name.trim().is_empty() {
+                        "EasySMX X10".to_string()
+                    } else {
+                        name
+                    };
+                    chosen = Some((p, label, addr));
+                    break;
                 }
             }
-            if chosen.is_some() {
-                break;
-            }
         }
-        let _ = adapter.stop_scan().await;
+
+        if chosen.is_none() {
+            let _ = adapter.start_scan(ScanFilter::default()).await;
+            let rounds = (scan_ms.max(600) / 200) as usize;
+
+            for _ in 0..rounds {
+                tokio::time::sleep(Duration::from_millis(200)).await;
+                if let Ok(peripherals) = adapter.peripherals().await {
+                    for p in peripherals {
+                        let props = p.properties().await.ok().flatten();
+                        let name = props
+                            .as_ref()
+                            .and_then(|pr| pr.local_name.clone())
+                            .unwrap_or_default();
+                        let addr = props
+                            .as_ref()
+                            .map(|pr| pr.address.to_string().to_ascii_uppercase())
+                            .unwrap_or_else(|| p.address().to_string().to_ascii_uppercase());
+                        let has_krly_svc = props
+                            .as_ref()
+                            .map(|pr| pr.services.contains(&svc_uuid))
+                            .unwrap_or(false);
+                        if has_krly_svc || is_x10_krly_candidate_name(&name) {
+                            let label = if name.trim().is_empty() {
+                                "EasySMX X10".to_string()
+                            } else {
+                                name
+                            };
+                            chosen = Some((p, label, addr));
+                            break;
+                        }
+                    }
+                }
+                if chosen.is_some() {
+                    break;
+                }
+            }
+            let _ = adapter.stop_scan().await;
+        }
 
         let (peripheral, device_name, address) = chosen.ok_or_else(|| {
             "No EasySMX X10 found over Bluetooth LE. Pair or switch X10 to Bluetooth mode and retry.".to_string()
@@ -456,6 +551,19 @@ mod win_krly {
         rt.block_on(async {
             let mut conn = connect_x10_ble(2600).await?;
             let res = conn.read_snapshot().await;
+            conn.disconnect().await;
+            res
+        })
+    }
+
+    pub fn poll_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .ok()?;
+        rt.block_on(async {
+            let mut conn = connect_x10_ble(1600).await.ok()?;
+            let res = conn.read_battery_only().await;
             conn.disconnect().await;
             res
         })
@@ -587,6 +695,10 @@ mod win_krly {
         Err("X10 KRLY BLE GATT requires Windows host".into())
     }
 
+    pub fn poll_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+        None
+    }
+
     pub fn apply_studio_profile(
         _payload: &StudioApplyPayload,
         _eco_mode: bool,
@@ -609,6 +721,10 @@ pub fn discover_ble_x10_krly(scan_ms: u64) -> Vec<BleKeyLinkerDevice> {
 
 pub fn read_x10_snapshot_ble() -> Result<X10KrlySnapshot, String> {
     win_krly::read_snapshot()
+}
+
+pub fn poll_x10_battery_fast() -> Option<(Option<u8>, bool, Option<String>)> {
+    win_krly::poll_battery_fast()
 }
 
 pub fn apply_x10_studio_ble(

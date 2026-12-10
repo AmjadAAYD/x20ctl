@@ -212,22 +212,40 @@ mod win_ffi {
             let mut bat = XInputBatteryInfo::default();
             let brc = unsafe { get_bat(user_idx, 0, &mut bat) };
             if brc == 0 {
-                battery_kind = match bat.battery_type {
-                    1 => "Wired".into(),
-                    2 => "Alkaline".into(),
-                    3 => "NiMH".into(),
-                    _ => "Wireless".into(),
-                };
-                battery_pct = if bat.battery_type == 1 {
-                    None
-                } else {
-                    Some(match bat.battery_level {
-                        0 => 15,
-                        1 => 40,
-                        2 => 72,
-                        _ => 98,
-                    })
-                };
+                match bat.battery_type {
+                    0 => {
+                        battery_kind = "Disconnected".into();
+                        battery_pct = None;
+                    }
+                    1 => {
+                        battery_kind = "Wired".into();
+                        battery_pct = None;
+                    }
+                    2 => {
+                        battery_kind = "Alkaline".into();
+                        battery_pct = Some(match bat.battery_level {
+                            0 => 15,
+                            1 => 40,
+                            2 => 72,
+                            _ => 98,
+                        });
+                    }
+                    3 => {
+                        battery_kind = "NiMH".into();
+                        battery_pct = Some(match bat.battery_level {
+                            0 => 15,
+                            1 => 40,
+                            2 => 72,
+                            _ => 98,
+                        });
+                    }
+                    _ => {
+                        // BATTERY_TYPE_UNKNOWN (0xFF): XInput cannot read battery over this bridge/dongle.
+                        // Never fabricate a fake percentage here; HID / BLE / PnP telemetry fills the real value.
+                        battery_kind = "Not reported".into();
+                        battery_pct = None;
+                    }
+                }
             }
         }
 
@@ -360,6 +378,14 @@ mod win_ffi {
         };
         for entry in entries.flatten() {
             let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
+            let dir = entry.path();
+            let scope = std::fs::read_to_string(dir.join("scope"))
+                .unwrap_or_default()
+                .trim()
+                .to_ascii_lowercase();
+            let model_name = std::fs::read_to_string(dir.join("model_name"))
+                .unwrap_or_default()
+                .to_ascii_lowercase();
             let is_controller = name.contains("hid-")
                 || name.contains("xbox")
                 || name.contains("xpad")
@@ -368,11 +394,19 @@ mod win_ffi {
                 || name.contains("sony_controller")
                 || name.contains("ps-controller")
                 || name.contains("nintendo_switch")
-                || name.contains("gamepad");
+                || name.contains("gamepad")
+                || (scope == "device"
+                    && (model_name.contains("controller")
+                        || model_name.contains("gamepad")
+                        || model_name.contains("xbox")
+                        || model_name.contains("gamesir")
+                        || model_name.contains("easysmx")
+                        || model_name.contains("xpert")
+                        || model_name.contains("dualsense")
+                        || model_name.contains("dualshock")));
             if !is_controller {
                 continue;
             }
-            let dir = entry.path();
             if let Ok(cap_raw) = std::fs::read_to_string(dir.join("capacity")) {
                 if let Ok(pct) = cap_raw.trim().parse::<u8>() {
                     let status = std::fs::read_to_string(dir.join("status"))

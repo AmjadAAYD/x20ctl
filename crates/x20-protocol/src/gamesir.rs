@@ -1328,8 +1328,70 @@ fn norm_u8_axis(v: u8) -> f32 {
     (d as f32 / denom).clamp(-1.0, 1.0)
 }
 
-pub fn parse_gamesir_state_report(d: &[u8]) -> Option<GameSirLiveState> {
+pub fn gamesir_model_has_battery(model: ControllerModelId) -> bool {
+    !matches!(
+        model,
+        ControllerModelId::GamesirG7Se | ControllerModelId::GamesirTarantulaPro8k
+    )
+}
+
+/// Returns true only when a 0x12 GameSir state report carries real controller telemetry
+/// rather than an all-zero placeholder frame from an idle dongle or silent secondary HID endpoint.
+pub fn is_populated_gamesir_state_report(d: &[u8]) -> bool {
     if d.len() < 63 || d[0] != GAMESIR_STATE_REPORT_ID {
+        return false;
+    }
+    // At rest, analog sticks sit near 128 (~0x80). An unpopulated 0x12 frame has all-zero sticks
+    // and zero battery/charge/buttons.
+    let sticks_live = d[1..=4].iter().any(|&b| b != 0);
+    let power_live = d[35] != 0 || d[36] != 0;
+    let buttons_live = d[5] != 0 || d[6] != 0 || d[58] != 0 || d[59] != 0 || d[60] != 0;
+    sticks_live || power_live || buttons_live
+}
+
+/// Parses a GameSir G7 Pro vendor telemetry frame (`0x10`, marker `0xA2`, input `0xE0`)
+/// extracting `(battery_percent, charging)` from bytes 33 and 32.
+pub fn parse_gamesir_g7pro_battery_report(d: &[u8]) -> Option<(u8, bool)> {
+    if d.len() <= 60 || d[0] != GAMESIR_RESPONSE_REPORT_ID || d[3] != 0xA2 || d[4] != 0xE0 {
+        return None;
+    }
+    let charging = (d[32] & 0x01) != 0;
+    let raw_bat = d[33];
+    if raw_bat == 0 && !charging && d[5..9].iter().all(|&b| b == 0) {
+        return None;
+    }
+    Some((raw_bat.min(100), charging))
+}
+
+/// Decodes verified GameSir Report `0x12` battery percentage (direct 0..=100 byte at offset 36)
+/// and charge state flags (offset 35: bit 0 = actively charging, value 2 = fully charged).
+pub fn gamesir_decode_battery_and_charging(
+    model: Option<ControllerModelId>,
+    charge_state: u8,
+    battery_level: u8,
+) -> (Option<u8>, bool) {
+    if model.map(|m| !gamesir_model_has_battery(m)).unwrap_or(false) {
+        return (None, false);
+    }
+    // Some GameSir models (Nova 2 Lite / Super Nova) encode 0xFF when actively charging on cable.
+    if battery_level == 0xFF {
+        return (None, true);
+    }
+    let charging = (charge_state & 0x01) != 0;
+    let full = charge_state == 2;
+    let pct = if full && (battery_level == 0 || battery_level >= 95) {
+        Some(100)
+    } else if battery_level == 0 {
+        // 0 on an actively charging pad or unpopulated report should not show a bogus 0% bar.
+        None
+    } else {
+        Some(battery_level.min(100))
+    };
+    (pct, charging)
+}
+
+pub fn parse_gamesir_state_report(d: &[u8]) -> Option<GameSirLiveState> {
+    if !is_populated_gamesir_state_report(d) {
         return None;
     }
     let back = d[60];
@@ -2605,5 +2667,56 @@ mod tests {
         let v = parse_gamesir_fw_version(&raw);
         assert_eq!(v.controller, "3.5.6");
         assert_eq!(v.dongle, "1.2.1");
+    }
+
+    #[test]
+    fn decodes_gamesir_0x12_and_g7pro_battery_accurately_and_rejects_empty_frames() {
+        let mut empty = [0u8; 64];
+        empty[0] = GAMESIR_STATE_REPORT_ID;
+        assert!(!is_populated_gamesir_state_report(&empty));
+        assert!(parse_gamesir_state_report(&empty).is_none());
+
+        let mut live = [0u8; 64];
+        live[0] = GAMESIR_STATE_REPORT_ID;
+        live[1] = 128;
+        live[2] = 128;
+        live[3] = 128;
+        live[4] = 128;
+        live[35] = 0x01; // charging bit 0
+        live[36] = 4; // true 4% battery, must NOT be multiplied by 20 into 80%
+        let st = parse_gamesir_state_report(&live).expect("populated 0x12 report");
+        assert_eq!(
+            gamesir_decode_battery_and_charging(
+                Some(ControllerModelId::GamesirCyclone2),
+                st.charge_state,
+                st.battery_level
+            ),
+            (Some(4), true)
+        );
+        assert_eq!(
+            gamesir_decode_battery_and_charging(
+                Some(ControllerModelId::GamesirCyclone2),
+                0x00,
+                83
+            ),
+            (Some(83), false)
+        );
+        assert_eq!(
+            gamesir_decode_battery_and_charging(
+                Some(ControllerModelId::GamesirG7Se),
+                0x00,
+                100
+            ),
+            (None, false)
+        );
+
+        let mut g7p = [0u8; 64];
+        g7p[0] = GAMESIR_RESPONSE_REPORT_ID;
+        g7p[3] = 0xA2;
+        g7p[4] = 0xE0;
+        g7p[5] = 128;
+        g7p[32] = 1;
+        g7p[33] = 67;
+        assert_eq!(parse_gamesir_g7pro_battery_report(&g7p), Some((67, true)));
     }
 }

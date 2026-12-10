@@ -279,7 +279,16 @@ export function DeviceView({ slot, presets, variant = "v027" }: DeviceViewProps)
           {/* 2x2 Hardware Metrics Grid */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {[
-              { k: "Battery", v: slot.connected && slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported" },
+              {
+                k: "Battery",
+                v: slot.connected
+                  ? slot.battery_label && slot.battery_label !== "Not reported"
+                    ? slot.battery_label
+                    : slot.battery_pct !== null
+                      ? `${slot.battery_pct}%`
+                      : "Not reported"
+                  : "Not reported",
+              },
               { k: "Firmware", v: slot.connected && slot.firmware ? slot.firmware : "Not reported" },
               { k: "Hardware ID", v: hwReport?.usb_links[0]?.instance_id ?? "Not reported" },
               { k: "Transport", v: slot.connected ? formatSlotTransport(slot) : "Not reported" },
@@ -458,7 +467,7 @@ export function DeviceView({ slot, presets, variant = "v027" }: DeviceViewProps)
                     Correlates battery % with Eco mode{slot.has_rgb ? ", RGB brightness," : ""} and Haptics
                   </div>
                   <div style={{ fontSize: 12, color: "#8EA5C7" }}>
-                    Eco Saver: <strong>{slot.eco_mode ? "ON (Low-power mode)" : "OFF (Full performance)"}</strong> · Battery: <strong>{slot.connected && slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported"}</strong>
+                    Eco Saver: <strong>{slot.eco_mode ? "ON (Low-power mode)" : "OFF (Full performance)"}</strong> · Battery: <strong>{slot.connected ? (slot.battery_label && slot.battery_label !== "Not reported" ? slot.battery_label : slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported") : "Not reported"}</strong>
                   </div>
                 </section>
               </>
@@ -758,7 +767,7 @@ export function DeviceView({ slot, presets, variant = "v027" }: DeviceViewProps)
                 {slot.connected ? slot.transport_label : "Offline (Not detected)"}
               </div>
               <div style={{ fontSize: 11, color: "#9BB0CC", marginTop: 2 }}>
-                Battery: {slot.connected && slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported"} · FW: {slot.connected && slot.firmware ? slot.firmware : "Not reported"}
+                Battery: {slot.connected ? (slot.battery_label && slot.battery_label !== "Not reported" ? slot.battery_label : slot.battery_pct !== null ? `${slot.battery_pct}%` : "Not reported") : "Not reported"} · FW: {slot.connected && slot.firmware ? slot.firmware : "Not reported"}
               </div>
             </div>
           </div>

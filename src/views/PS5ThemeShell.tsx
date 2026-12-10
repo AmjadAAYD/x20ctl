@@ -2698,7 +2698,7 @@ function PS5ControllersView({
             >
               {activeSlot
                 ? activeSlot.connected
-                  ? `${transportText} · ${activeSlot.polling_hz} Hz${activeSlot.firmware ? ` · Firmware ${activeSlot.firmware}` : ""}${activeSlot.battery_pct !== null ? ` · ${activeSlot.battery_pct}% Battery` : ""}`
+                  ? `${transportText} · ${activeSlot.polling_hz} Hz${activeSlot.firmware ? ` · Firmware ${activeSlot.firmware}` : ""}${activeSlot.battery_label && activeSlot.battery_label !== "Not reported" ? ` · ${activeSlot.battery_label}` : activeSlot.battery_pct !== null ? ` · ${activeSlot.battery_pct}% Battery` : ""}`
                   : `Offline (assigned locally) · ${activeSlot.macro_slots.length} macro paddles · ${activeSlot.motor_count} motors`
                 : "Assign an EasySMX or GameSir controller or run a live hardware scan."}
             </p>
