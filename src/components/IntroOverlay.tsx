@@ -3,7 +3,11 @@ import { motion } from "framer-motion";
 import { playConsoleWakeChord } from "../audio";
 import { useEscapeLayer } from "../lib/escapeStack";
 import { getGpuProfile } from "../lib/gpuTier";
-import type { ConsoleWakeHandle, WakeStage } from "./ConsoleWakeScene";
+import {
+  mountConsoleWakeScene,
+  type ConsoleWakeHandle,
+  type WakeStage,
+} from "./ConsoleWakeScene";
 
 export type { WakeStage };
 
@@ -14,11 +18,23 @@ interface IntroOverlayProps {
   onFinish: () => void;
 }
 
+const CSS_WAKE_ORBS = [
+  { x: 18, y: 74, size: 12, delay: 0.05, warm: true },
+  { x: 31, y: 82, size: 8, delay: 0.14, warm: false },
+  { x: 46, y: 68, size: 16, delay: 0.08, warm: false },
+  { x: 63, y: 78, size: 11, delay: 0.18, warm: true },
+  { x: 77, y: 66, size: 14, delay: 0.11, warm: false },
+  { x: 86, y: 76, size: 9, delay: 0.22, warm: true },
+  { x: 24, y: 54, size: 7, delay: 0.16, warm: false },
+  { x: 54, y: 48, size: 10, delay: 0.12, warm: true },
+  { x: 71, y: 42, size: 13, delay: 0.20, warm: false },
+];
+
 /**
- * Logo-free, text-free Console OS Wake Overlay (Hybrid A + B + C):
- * Lazy-loads the Three.js WebGL2 twilight/XMB/bokeh engine, plays a calm low-pass wake chord,
- * synchronizes focus-lift and UI cascade phases with App.tsx, and completely disposes the
- * WebGL context on finish so idle GPU/VRAM stays at zero.
+ * Logo-free, text-free Console OS Wake Overlay.
+ * Starts seamlessly from pure #000000 black with ZERO dark-navy flash on frame 0:
+ * - Dedicated GPUs: synchronous Three.js WebGL2 twilight silk/bokeh wake, disposed on finish.
+ * - Integrated GPUs: pure GPU-composited CSS silk ribbon & bokeh wake fading cleanly from #000000.
  */
 export function IntroOverlay({
   onToggleMuted,
@@ -28,10 +44,9 @@ export function IntroOverlay({
   const hostRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<ConsoleWakeHandle | null>(null);
   const finishedRef = useRef(false);
-  const [fallbackMode, setFallbackMode] = useState(false);
+  const [cssWakeMode, setCssWakeMode] = useState(false);
+  const [cssWakePhase, setCssWakePhase] = useState<"black" | "bloom" | "lift">("black");
   const [canvasReady, setCanvasReady] = useState(false);
-  // Flip pointer-events to none the instant the dashboard tiles reveal (settling/done/skip)
-  // so clicks register immediately on frame 0 with zero dead-click window!
   const [passThrough, setPassThrough] = useState(false);
 
   const finishCleanly = () => {
@@ -48,7 +63,8 @@ export function IntroOverlay({
     if (handleRef.current) {
       handleRef.current.skip();
     } else {
-      finishCleanly();
+      setCssWakePhase("lift");
+      window.setTimeout(finishCleanly, 180);
     }
   };
 
@@ -74,27 +90,39 @@ export function IntroOverlay({
     window.addEventListener("keydown", onKey);
 
     if (reducedMotion || isFastGpu) {
-      // Zero-WebGL fast wake: instant crisp twilight reveal without compiling Three.js shaders on integrated GPUs
-      setFallbackMode(true);
+      // Smooth zero-stall pure-black -> luminous twilight silk wake -> dissolve into Home UI
+      setCssWakeMode(true);
       setCanvasReady(true);
-      onStageChange?.("focusing");
+      onStageChange?.("waking");
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          if (!cancelled) {
+            setCssWakePhase("bloom");
+            onStageChange?.("focusing");
+          }
+        });
+      });
       const t1 = window.setTimeout(() => {
-        setPassThrough(true);
-        onStageChange?.("settling");
-      }, reducedMotion ? 160 : 380);
-      const t2 = window.setTimeout(finishCleanly, reducedMotion ? 460 : 880);
+        if (!cancelled) {
+          setCssWakePhase("lift");
+          setPassThrough(true);
+          onStageChange?.("settling");
+        }
+      }, reducedMotion ? 220 : 1050);
+      const t2 = window.setTimeout(finishCleanly, reducedMotion ? 480 : 1650);
       return () => {
         cancelled = true;
+        window.cancelAnimationFrame(raf1);
+        if (raf2) window.cancelAnimationFrame(raf2);
         window.removeEventListener("keydown", onKey);
         window.clearTimeout(t1);
         window.clearTimeout(t2);
       };
     }
 
-    // Hard safety timeout so the app can never stall on the wake screen
-    const failsafe = window.setTimeout(finishCleanly, 6200);
+    const failsafe = window.setTimeout(finishCleanly, 6000);
 
-    // Optional gamepad skip (A/B/Start after 450ms so holding Guide does not insta-skip)
     const mountedAt = performance.now();
     const gpPoll = window.setInterval(() => {
       if (cancelled || finishedRef.current || performance.now() - mountedAt < 450) return;
@@ -109,52 +137,44 @@ export function IntroOverlay({
       }
     }, 80);
 
-    void import("./ConsoleWakeScene")
-      .then(({ mountConsoleWakeScene }) => {
-        if (cancelled || !hostRef.current) return;
-        const handle = mountConsoleWakeScene({
-          container: hostRef.current,
-          durationSec: 4.3,
-          onFirstFrame: () => {
-            if (!cancelled) setCanvasReady(true);
-          },
-          onStageChange: (stage) => {
-            if (!cancelled) {
-              if (stage === "settling" || stage === "done") {
-                setPassThrough(true);
-              }
-              onStageChange?.(stage);
+    if (hostRef.current) {
+      const handle = mountConsoleWakeScene({
+        container: hostRef.current,
+        durationSec: 4.1,
+        onFirstFrame: () => {
+          if (!cancelled) setCanvasReady(true);
+        },
+        onStageChange: (stage) => {
+          if (!cancelled) {
+            if (stage === "settling" || stage === "done") {
+              setPassThrough(true);
             }
-          },
-          onComplete: () => {
-            if (!cancelled) finishCleanly();
-          },
-        });
-        if (!handle) {
-          // Graceful CSS twilight fallback if WebGL is unavailable
-          setFallbackMode(true);
-          setCanvasReady(true);
-          onStageChange?.("focusing");
-          window.setTimeout(() => {
-            if (!cancelled) onStageChange?.("settling");
-          }, 950);
-          window.setTimeout(() => {
-            if (!cancelled) finishCleanly();
-          }, 1900);
-          return;
-        }
-        handleRef.current = handle;
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setFallbackMode(true);
-          setCanvasReady(true);
-          onStageChange?.("settling");
-          window.setTimeout(() => {
-            if (!cancelled) finishCleanly();
-          }, 900);
-        }
+            onStageChange?.(stage);
+          }
+        },
+        onComplete: () => {
+          if (!cancelled) finishCleanly();
+        },
       });
+      if (handle) {
+        handleRef.current = handle;
+      } else {
+        setCssWakeMode(true);
+        setCanvasReady(true);
+        setCssWakePhase("bloom");
+        onStageChange?.("focusing");
+        window.setTimeout(() => {
+          if (!cancelled) {
+            setCssWakePhase("lift");
+            setPassThrough(true);
+            onStageChange?.("settling");
+          }
+        }, 950);
+        window.setTimeout(() => {
+          if (!cancelled) finishCleanly();
+        }, 1600);
+      }
+    }
 
     return () => {
       cancelled = true;
@@ -170,9 +190,9 @@ export function IntroOverlay({
     <motion.div
       data-testid="intro-overlay"
       initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
+      animate={{ opacity: cssWakeMode && cssWakePhase === "lift" ? 0 : 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: cssWakeMode ? 0.56 : 0.28, ease: [0.22, 1, 0.36, 1] }}
       onClick={passThrough ? undefined : triggerSkip}
       style={{
         position: "fixed",
@@ -180,26 +200,49 @@ export function IntroOverlay({
         zIndex: 200,
         overflow: "hidden",
         pointerEvents: passThrough ? "none" : "auto",
-        background: fallbackMode
-          ? "radial-gradient(64% 62% at 36% 42%, rgba(16, 36, 82, 0.94) 0%, rgba(3, 7, 18, 0.99) 72%)"
-          : "transparent",
+        backgroundColor: cssWakeMode ? "#000000" : "transparent",
         cursor: "default",
       }}
     >
-      {/* Opaque OLED midnight shield covers frame 0 until WebGL paints its first opaque frame, preventing any dashboard flash */}
-      {!fallbackMode && (
+      {/* Pure OLED #000000 shield prevents any dark-navy flash before WebGL frame 0 */}
+      {!cssWakeMode && (
         <div
           data-testid="wake-boot-shield"
           aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
-            backgroundColor: "#030712",
+            backgroundColor: "#000000",
             opacity: canvasReady ? 0 : 1,
-            transition: "opacity 160ms ease-out",
+            transition: "opacity 180ms ease-out",
             pointerEvents: "none",
           }}
         />
+      )}
+
+      {/* Smooth pure-black -> twilight silk & bokeh animation for integrated GPUs */}
+      {cssWakeMode && (
+        <div
+          aria-hidden="true"
+          className={`css-wake-stage phase-${cssWakePhase}`}
+        >
+          <div className="css-wake-ribbon ribbon-a" />
+          <div className="css-wake-ribbon ribbon-b" />
+          <div className="css-wake-sheen" />
+          {CSS_WAKE_ORBS.map((orb, i) => (
+            <span
+              key={i}
+              className={`css-wake-orb ${orb.warm ? "warm" : "cool"}`}
+              style={{
+                left: `${orb.x}%`,
+                top: `${orb.y}%`,
+                width: orb.size,
+                height: orb.size,
+                transitionDelay: `${orb.delay}s`,
+              }}
+            />
+          ))}
+        </div>
       )}
 
       {/* Fullscreen Three.js WebGL2 Calm Console Wake Canvas */}

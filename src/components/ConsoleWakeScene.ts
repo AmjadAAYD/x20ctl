@@ -143,10 +143,10 @@ export function mountConsoleWakeScene(options: ConsoleWakeOptions): ConsoleWakeH
         float navyWash = exp(-length((c - vec2(-0.14 + driftX, 0.08 + driftY)) * vec2(1.08, 1.42)) * 2.15);
         float warmWash = exp(-length((c - vec2(0.22 - driftX, -0.08 + driftY)) * vec2(1.22, 1.62)) * 2.45);
 
-        vec3 base = vec3(0.0016, 0.0032, 0.0102);
-        float introBreath = smoothstep(0.0, 0.16, uProgress);
-        vec3 sapphire = vec3(0.011, 0.036, 0.122) * navyWash * mix(0.28, 1.0, introBreath);
-        vec3 warmDusk = vec3(0.072, 0.042, 0.015) * warmWash * smoothstep(0.08, 0.44, uProgress);
+        vec3 base = vec3(0.0016, 0.0032, 0.0102) * smoothstep(0.0, 0.20, uProgress);
+        float introBreath = smoothstep(0.0, 0.24, uProgress);
+        vec3 sapphire = vec3(0.014, 0.044, 0.145) * navyWash * introBreath;
+        vec3 warmDusk = vec3(0.078, 0.046, 0.016) * warmWash * smoothstep(0.06, 0.42, uProgress);
 
         // Organic 3D domain-warped twilight vapor (fast 2-octave warp + 3-octave silk ridge for instant shader compile)
         vec2 p = c * vec2(2.3, 1.5);

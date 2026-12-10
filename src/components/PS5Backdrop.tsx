@@ -525,19 +525,23 @@ export const PS5Backdrop = memo(function PS5Backdrop({
 
   const hasGameHero = mode === "games" && Boolean(featuredGame);
   const showGameHero = hasGameHero && ambientSettings.dashboardArt;
-  const isStill = ambientSettings.livingMode === "still" || isFastGpuMode;
-  // Never run WebGL2 mix-blend-mode: screen on top of full-bleed game wallpapers (causes D3D11 compositor readback lag on laptops/iGPUs)
-  const shouldMountWebGl = wakeReady && !isStill && !showGameHero;
-  // High-visibility crisp living atmosphere over both 4K game wallpapers and Studio/Controllers
+  const isStill = ambientSettings.livingMode === "still";
+  const activeWorldId =
+    ambientSettings.livingMode === "fixed"
+      ? ambientSettings.livingWorldId
+      : LIVING_WORLDS[ambientSettings.livingSeed % LIVING_WORLDS.length]?.id ?? "vapor";
+  // Run WebGL2 on non-iGPU systems; run vivid zero-lag GPU-composited living atmosphere on iGPU and over game wallpapers
+  const shouldMountWebGl = wakeReady && !isStill && !isFastGpuMode && !showGameHero;
+  const shouldShowVividAtmosphere = !isStill && (isFastGpuMode || showGameHero);
   const motionIntensity = showGameHero
-    ? 0.94
+    ? 0.96
     : mode === "games"
-      ? 0.96
+      ? 0.98
       : mode === "studio"
-        ? 0.96
+        ? 0.98
         : mode === "controllers"
           ? 1.0
-          : 0.96;
+          : 0.98;
 
   const prevModeRef = useRef<PS5BackdropMode>(mode);
   useEffect(() => {
@@ -609,6 +613,50 @@ export const PS5Backdrop = memo(function PS5Backdrop({
               "radial-gradient(circle at 50% 0%, rgba(255,255,255,0.025) 0%, transparent 56%)",
           }}
         />
+
+        {/* 4. High-Visibility GPU-Composited Living Atmosphere Layer (works smoothly on EVERY GPU including iGPUs & visibly over game wallpapers!) */}
+        {shouldShowVividAtmosphere && (
+          <div
+            key={`atmo-${activeWorldId}-${ambientSettings.livingSeed}`}
+            data-testid="ps5-living-atmosphere-overlay"
+            data-living-world={activeWorldId}
+            className={`hz-living-atmo world-${activeWorldId} ${showGameHero ? "over-hero" : "full-stage"}`}
+            style={{
+              ["--atmo-accent" as string]: accentHex,
+              zIndex: 4,
+            }}
+          >
+            <div className="hz-atmo-layer hz-atmo-layer-1" />
+            <div className="hz-atmo-layer hz-atmo-layer-2" />
+            <div className="hz-atmo-layer hz-atmo-layer-3" />
+            {(activeWorldId === "bokeh" || activeWorldId === "nebula") && (
+              <div className="hz-atmo-particles" aria-hidden="true">
+                {[
+                  { x: 12, y: 26, s: 54, d: 0 },
+                  { x: 28, y: 68, s: 38, d: 1.4 },
+                  { x: 48, y: 34, s: 64, d: 0.8 },
+                  { x: 67, y: 74, s: 44, d: 2.1 },
+                  { x: 82, y: 28, s: 58, d: 0.4 },
+                  { x: 90, y: 62, s: 34, d: 1.8 },
+                  { x: 38, y: 18, s: 30, d: 2.6 },
+                  { x: 60, y: 50, s: 46, d: 1.1 },
+                ].map((pt, i) => (
+                  <span
+                    key={i}
+                    className="hz-atmo-orb"
+                    style={{
+                      left: `${pt.x}%`,
+                      top: `${pt.y}%`,
+                      width: pt.s,
+                      height: pt.s,
+                      animationDelay: `${pt.d}s`,
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* 3. WebGL2 Living Atmosphere Canvas (only mounted on dedicated GPUs when not behind a full-bleed game hero) */}
