@@ -72,7 +72,7 @@ function getModelPlatforms(modelId: ControllerModelId): string[] {
 
 function getModelWallpaperPath(modelId: ControllerModelId): string {
   if (modelId === "generic_xinput") {
-    return "/controllers/gamesir_g7_se/wallpaper.webp";
+    return "/controllers/xbox_series_x/wallpaper.webp";
   }
   return `/controllers/${modelId}/wallpaper.webp`;
 }
@@ -150,8 +150,8 @@ export function PS5AccessoryPicker({
           ? "GameSir VID 0x3537 Native HID Controller"
           : "EasySMX Console Accessory",
       accent_hex: isGen ? "#10B981" : isGs ? "#EF4444" : "#2E7CF6",
-      image_path: isGen ? "/controllers/x10/front-full.webp" : `/controllers/${id}/front-full.webp`,
-      rear_image_path: isGen ? "/controllers/x10/rear-full.webp" : `/controllers/${id}/rear-full.webp`,
+      image_path: isGen ? "/controllers/xbox_series_x/front-full.webp" : `/controllers/${id}/front-full.webp`,
+      rear_image_path: isGen ? "/controllers/xbox_series_x/rear-full.webp" : `/controllers/${id}/rear-full.webp`,
       finishes: [],
       max_polling_hz: id.includes("8k") ? 8000 : 1000,
       has_screen: id === "x20_pro",
@@ -339,7 +339,7 @@ export function PS5AccessoryPicker({
       ? hoveredBrand === "gamesir"
         ? "/brands/gamesir-wallpaper.webp"
         : hoveredBrand === "generic"
-          ? "/controllers/gamesir_g7_se/wallpaper.webp"
+          ? "/brands/xbox-wallpaper.webp"
           : "/brands/easysmx-wallpaper.webp"
       : getModelWallpaperPath(activeModel.id);
   const modelBgShiftX = 44 + ((selectedIdx * 5) % 14);

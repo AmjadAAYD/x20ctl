@@ -26,4 +26,9 @@ X20CTL source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICEN
 - **[Gopher360](https://github.com/Tylemagne/Gopher360)** (Tylemagne, GPL-3.0): Desktop mouse-control ergonomics inspiration.
 - **[iitzrohan / ucon](https://github.com/iitzrohan/ucon)**, **[broroeror / gamesir-linux-tools](https://github.com/broroeror/gamesir-linux-tools)**, **[pedrosegato / gamesir-reverse-engineering](https://github.com/pedrosegato/gamesir-reverse-engineering)**, and **[KerbalSpace / gamesir-connect-codec](https://github.com/KerbalSpace/gamesir-connect-codec)** (MIT): Hardware-verified GameSir VID `0x3537` Usage Page `0xFFF0` HID protocol (`0x0F`/`0x10`/`0x12`), per-model register maps (Cyclone 2, G7 Pro 8K, G7 Pro, Tarantula Pro 8K, G7 SE), and `GAMESIR:...` share-code format.
 
+## Controller Photography & Media Credits
+
+- **Xbox Series X Carbon Black Controller front & rear cutouts** (`public/controllers/xbox_series_x/`): Derived from Wikimedia Commons photographs (`Xbox Series Controller Carbon Black.jpg`, CC BY-SA 4.0; `Xbox Series Controller Gold Shadow Special Edition (back).jpg` by Serhio Magpie, CC BY 4.0) with studio background isolation and framing adjustments.
+- **Game Metadata & Artwork Database Integrations**: Supports user-synced [LaunchBox GamesDB](https://gamesdb.launchbox-app.com/) (`Metadata.zip` + `images.launchbox-app.com`), [SteamGridDB](https://www.steamgriddb.com/) API v2, [TheGamesDB](https://thegamesdb.net/) API v1, [IGDB](https://www.igdb.com/) API v4, [EmuMovies](https://emumovies.com/), and Steam Storefront.
+
 Exact pinned dependency versions are tracked in [`Cargo.lock`](Cargo.lock) and [`package-lock.json`](package-lock.json).

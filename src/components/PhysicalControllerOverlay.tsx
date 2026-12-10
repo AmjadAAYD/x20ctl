@@ -146,7 +146,7 @@ export function getModelShapeKey(modelId: ControllerModelId): string {
     case "gamesir_g7_se":
       return "gamesir_g7_se";
     case "generic_xinput":
-      return "x10";
+      return "generic_xinput";
     default:
       return "x20";
   }
