@@ -394,11 +394,27 @@ const COMMUNITY_CATEGORIES = [
 
 const CHAT_CHANNELS = [
   { id: "general", label: "# general", desc: "Community lounge & controller setups" },
-  { id: "gamesir", label: "# gamesir", desc: "GameSir G7 Pro 8K, Cyclone 2, Tarantula Pro & G7 SE" },
+  { id: "easysmx", label: "# easysmx", desc: "EasySMX X20 Pro, X20, X10, D10, X15, X05 Pro & Dune 8K" },
+  { id: "gamesir", label: "# gamesir", desc: "GameSir G7 Pro 8K, G7 Pro, Cyclone 2, Tarantula Pro & G7 SE" },
   { id: "setups-help", label: "# setups-help", desc: "Curves, deadzones & trigger help" },
   { id: "screen-art", label: "# screen-art", desc: "160x80 X20 Pro display animations" },
   { id: "announcements", label: "# announcements", desc: "Official X20CTL updates & announcements" },
 ];
+
+function badgeIdToIconKey(rawId: string): string {
+  const clean = (rawId || "").trim();
+  if (!clean) return "badge-og-v0026";
+  const map: Record<string, string> = {
+    "amjad-verified": "badge-owner",
+    "pixel-smith": "badge-screen-smith",
+    "upvoted-10": "badge-rising-spark",
+    "upvoted-100": "badge-community-pillar",
+    "upvoted-500": "badge-karma-legend",
+    "verified-tester": "badge-community-hero",
+  };
+  if (map[clean]) return map[clean];
+  return clean.startsWith("badge-") ? clean : `badge-${clean}`;
+}
 
 function formatModelLabel(raw: string): string {
   const norm = (raw || "").trim().toLowerCase().replace(/-/g, "_");
@@ -1444,9 +1460,23 @@ export function CommunityPage({
               setVaultOpen(true);
             }}
             className={activeChipCls}
-            style={{ height: 30, padding: "0 13px", fontSize: 11.5 }}
+            style={{ height: 30, padding: "0 13px", fontSize: 11.5, display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            {effectiveIdentity ? `@${effectiveIdentity.handle} · Vault` : "Claim Handle (P-256 Vault)"}
+            {effectiveIdentity ? (
+              <>
+                {effectiveIdentity.equipped_badge && (
+                  <img
+                    src={`/badges/${badgeIdToIconKey(effectiveIdentity.equipped_badge)}.png`}
+                    alt=""
+                    onError={(e) => { e.currentTarget.style.display = "none"; }}
+                    style={{ width: 16, height: 16, objectFit: "contain" }}
+                  />
+                )}
+                <span>@{effectiveIdentity.handle} · Profile &amp; Badges ({effectiveIdentity.badges.length})</span>
+              </>
+            ) : (
+              "Claim Handle (P-256 Vault)"
+            )}
           </button>
         </div>
       </div>
@@ -1994,8 +2024,29 @@ export function CommunityPage({
 
           {/* Col 3: Online & Offline Member Roster with Real Badges */}
           <aside className={cardCls} style={{ borderRadius: 16, padding: 12, display: "flex", flexDirection: "column", gap: 8, overflowY: "auto" }}>
-            <div style={{ fontSize: 10.5, fontWeight: 700, color: "#6EE7B7", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Members ({feed?.members.length ?? 0})
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: "#6EE7B7", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                Members ({feed?.members.length ?? 0})
+              </div>
+              <button
+                type="button"
+                title="Refresh member list from Cloudflare D1"
+                onClick={() => {
+                  playCue("nav");
+                  void backend.communitySyncOnline(true).then(() => refreshFeed());
+                }}
+                style={{
+                  border: "1px solid rgba(255,255,255,0.14)",
+                  background: "rgba(255,255,255,0.06)",
+                  color: "#CBD5E1",
+                  borderRadius: 6,
+                  fontSize: 10,
+                  padding: "2px 7px",
+                  cursor: "pointer",
+                }}
+              >
+                Sync
+              </button>
             </div>
             {(feed?.members ?? []).map((m) => {
               const isSelfOnline =
@@ -2008,8 +2059,29 @@ export function CommunityPage({
                         m.handle.toLowerCase() === effectiveIdentity.handle.toLowerCase()))
                 );
               const memberOnline = m.online || isSelfOnline;
+              const badgeCount = m.badges?.length ?? 0;
               return (
-              <div key={m.uid} data-testid={`member-row-${m.handle}`} data-online={memberOnline ? "true" : "false"} className={subCls} style={{ padding: "7px 9px", borderRadius: 10, display: "flex", alignItems: "center", gap: 8, opacity: memberOnline ? 1 : 0.72 }}>
+              <div
+                key={m.uid}
+                data-testid={`member-row-${m.handle}`}
+                data-online={memberOnline ? "true" : "false"}
+                className={subCls}
+                onClick={() => {
+                  if (isSelfOnline) {
+                    playCue("nav");
+                    setVaultOpen(true);
+                  }
+                }}
+                style={{
+                  padding: "7px 9px",
+                  borderRadius: 10,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  opacity: memberOnline ? 1 : 0.78,
+                  cursor: isSelfOnline ? "pointer" : "default",
+                }}
+              >
                 <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: memberOnline ? "#34D399" : "#64748B", boxShadow: memberOnline ? "0 0 7px rgba(52,211,153,0.75)" : undefined, flexShrink: 0 }} />
                 {m.pfp_url ? (
                   <img
@@ -2019,7 +2091,7 @@ export function CommunityPage({
                   />
                 ) : (
                   <img
-                    src={`/badges/${m.badge_id}.png`}
+                    src={`/badges/${m.badge_id || "badge-og-v0026"}.png`}
                     alt=""
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -2028,11 +2100,21 @@ export function CommunityPage({
                   />
                 )}
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: m.role_color || "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    @{m.handle}
+                  <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: m.role_color || "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      @{m.handle}
+                    </span>
+                    {m.badge_id && m.pfp_url && (
+                      <img
+                        src={`/badges/${m.badge_id}.png`}
+                        alt=""
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                        style={{ width: 14, height: 14, objectFit: "contain", flexShrink: 0 }}
+                      />
+                    )}
                   </div>
                   <div style={{ fontSize: 10, color: "rgba(255,255,255,0.58)" }}>
-                    {m.role_label} · {m.uploads} uploads
+                    {m.role_label} · {m.uploads} uploads{badgeCount > 0 ? ` · ${badgeCount} badges` : ""}
                   </div>
                 </div>
               </div>
@@ -2354,7 +2436,7 @@ export function CommunityPage({
         document.body
       )}
 
-      {/* ECDSA P-256 3-Layer Identity Vault Modal (Portaled) */}
+      {/* My Profile, Owned Badges & ECDSA P-256 Identity Vault Modal (Portaled) */}
       {vaultOpen &&
         createPortal(
           <div
@@ -2371,42 +2453,286 @@ export function CommunityPage({
             }}
           >
           <div
-            className={cardCls}
+            className={`${cardCls} scroll-clean`}
             onClick={(e) => e.stopPropagation()}
-            style={{ width: "min(540px, 100%)", padding: 22, borderRadius: 20, display: "flex", flexDirection: "column", gap: 12 }}
+            style={{
+              width: "min(760px, 96vw)",
+              maxHeight: "88vh",
+              overflowY: "auto",
+              padding: 24,
+              borderRadius: 22,
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+            }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#FFFFFF" }}>ECDSA P-256 Identity Vault</div>
-              <button type="button" onClick={() => setVaultOpen(false)} className={chipCls} style={{ height: 28, padding: "0 12px" }}>
+              <div>
+                <div style={{ fontSize: 19, fontWeight: 700, color: "#FFFFFF" }}>
+                  My Profile, Badges &amp; Identity Vault
+                </div>
+                <div style={{ fontSize: 12, color: "rgba(203,213,225,0.7)", marginTop: 2 }}>
+                  Inspect your owned emblems, equip your active badge live on Cloudflare D1, and view your ECDSA P-256 vault.
+                </div>
+              </div>
+              <button type="button" onClick={() => setVaultOpen(false)} className={chipCls} style={{ height: 30, padding: "0 14px" }}>
                 Close
               </button>
             </div>
-            <p style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)", lineHeight: 1.5 }}>
-              Passwordless cryptographic handle stored across 3 local vault layers with an exportable <code>X20K1.</code> recovery key.
-            </p>
-            {feed?.identity ? (
-              <div className={subCls} style={{ padding: 12, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "#6EE7B7" }}>@{feed.identity.handle} ({feed.identity.role_label})</div>
-                <div style={{ fontSize: 11.5, fontFamily: "monospace", color: "#DCEBFF", wordBreak: "break-all" }}>
-                  Recovery Key: {feed.identity.recovery_key}
-                </div>
-                <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
-                  {feed.identity.badges.map((b) => (
-                    <img key={b} src={`/badges/${b}.png`} alt={b} title={b} style={{ width: 26, height: 26, objectFit: "contain" }} />
-                  ))}
-                </div>
-              </div>
-            ) : (
+
+            {effectiveIdentity ? (() => {
+              const id = effectiveIdentity;
+              const catalog = feed?.badge_catalog ?? [];
+              const catalogMap = new Map(catalog.map((c) => [c.id, c]));
+              const ownedSet = new Set(id.badges ?? []);
+              const lockedBadges = catalog.filter((c) => !ownedSet.has(c.id));
+
+              const handleEquip = async (badgeId: string | null) => {
+                playCue("enter");
+                setStatusNote(badgeId ? `Equipping badge ${badgeId}...` : "Unequipping badge...");
+                try {
+                  const updated = await backend.communityEquipBadge(badgeId);
+                  setInstantIdentity(updated);
+                  setFeed((prev) => (prev ? { ...prev, identity: updated } : prev));
+                  onIdentityChanged?.(updated);
+                  setStatusNote(
+                    badgeId
+                      ? `Equipped "${catalogMap.get(badgeId)?.name ?? badgeId}" live across Chat & Members.`
+                      : "Badge unequipped."
+                  );
+                  void refreshFeed();
+                } catch (err) {
+                  setStatusNote(`Badge equip error: ${err instanceof Error ? err.message : String(err)}`);
+                }
+              };
+
+              return (
+                <>
+                  {/* Profile Banner */}
+                  <div
+                    className={subCls}
+                    style={{
+                      padding: 16,
+                      borderRadius: 16,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 16,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                      {id.pfp_url ? (
+                        <img
+                          src={id.pfp_url}
+                          alt={id.handle}
+                          style={{
+                            width: 56,
+                            height: 56,
+                            borderRadius: "50%",
+                            objectFit: "cover",
+                            border: `2px solid ${id.role_color || "#60A5FA"}`,
+                          }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: 56,
+                            height: 56,
+                            borderRadius: "50%",
+                            background: "rgba(56,189,248,0.16)",
+                            border: `2px solid ${id.role_color || "#60A5FA"}`,
+                            display: "grid",
+                            placeItems: "center",
+                            fontSize: 22,
+                            fontWeight: 800,
+                            color: id.role_color || "#FFFFFF",
+                          }}
+                        >
+                          {id.handle.slice(0, 1).toUpperCase()}
+                        </div>
+                      )}
+                      <div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontSize: 18, fontWeight: 800, color: id.role_color || "#6EE7B7" }}>
+                            @{id.handle}
+                          </span>
+                          {id.equipped_badge && (
+                            <img
+                              src={`/badges/${badgeIdToIconKey(id.equipped_badge)}.png`}
+                              alt={id.equipped_badge}
+                              title={catalogMap.get(id.equipped_badge)?.name ?? id.equipped_badge}
+                              style={{ width: 22, height: 22, objectFit: "contain" }}
+                            />
+                          )}
+                        </div>
+                        <div style={{ fontSize: 12.5, color: "rgba(226,232,240,0.82)", marginTop: 2 }}>
+                          {id.role_label} · UID: <code>{id.uid}</code>
+                        </div>
+                        <div style={{ fontSize: 11, color: "rgba(148,163,184,0.8)", marginTop: 3 }}>
+                          {id.recovery_key}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", gap: 10 }}>
+                      {[
+                        { k: "Owned Badges", v: String(id.badges.length) },
+                        { k: "Karma", v: String(id.karma ?? 0) },
+                        { k: "Uploads", v: String(id.uploads ?? 0) },
+                        { k: "Installs", v: String(id.installs_received ?? 0) },
+                      ].map((st) => (
+                        <div
+                          key={st.k}
+                          style={{
+                            padding: "8px 12px",
+                            borderRadius: 11,
+                            background: "rgba(6,10,20,0.65)",
+                            border: "1px solid rgba(255,255,255,0.09)",
+                            textAlign: "center",
+                            minWidth: 68,
+                          }}
+                        >
+                          <div style={{ fontSize: 16, fontWeight: 800, color: "#FFFFFF" }}>{st.v}</div>
+                          <div style={{ fontSize: 10, color: "rgba(148,163,184,0.85)" }}>{st.k}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Owned Badges Grid with Live Equip / Unequip */}
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 700, color: "#FFFFFF" }}>
+                        Your Owned Badges ({id.badges.length})
+                      </div>
+                      {id.equipped_badge && (
+                        <button
+                          type="button"
+                          onClick={() => void handleEquip(null)}
+                          className={chipCls}
+                          style={{ height: 26, padding: "0 10px", fontSize: 11 }}
+                        >
+                          Unequip Current
+                        </button>
+                      )}
+                    </div>
+                    {id.badges.length === 0 ? (
+                      <div className={subCls} style={{ padding: 14, borderRadius: 12, fontSize: 12.5, color: "rgba(203,213,225,0.75)" }}>
+                        No badges unlocked yet. Upload a setup, vote, or participate in Lounge channels to unlock your first emblem!
+                      </div>
+                    ) : (
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 10 }}>
+                        {id.badges.map((rawId) => {
+                          const meta = catalogMap.get(rawId);
+                          const isEquipped = id.equipped_badge === rawId;
+                          const iconKey = meta?.icon_key || badgeIdToIconKey(rawId);
+                          return (
+                            <div
+                              key={rawId}
+                              style={{
+                                padding: 12,
+                                borderRadius: 13,
+                                background: isEquipped
+                                  ? "rgba(56,189,248,0.14)"
+                                  : "rgba(12,18,32,0.72)",
+                                border: isEquipped
+                                  ? `1.5px solid ${meta?.border_hex || "#38BDF8"}`
+                                  : "1px solid rgba(255,255,255,0.10)",
+                                display: "flex",
+                                flexDirection: "column",
+                                justifyContent: "space-between",
+                                gap: 8,
+                              }}
+                            >
+                              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                                <img
+                                  src={`/badges/${iconKey}.png`}
+                                  alt={meta?.name ?? rawId}
+                                  onError={(e) => { e.currentTarget.style.opacity = "0.25"; }}
+                                  style={{ width: 34, height: 34, objectFit: "contain", flexShrink: 0 }}
+                                />
+                                <div style={{ minWidth: 0 }}>
+                                  <div style={{ fontSize: 13, fontWeight: 700, color: "#FFFFFF" }}>
+                                    {meta?.name ?? rawId}
+                                  </div>
+                                  <div style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: meta?.border_hex || "#93C5FD", fontWeight: 700 }}>
+                                    {meta?.rarity ?? "earned"}
+                                  </div>
+                                </div>
+                              </div>
+                              {meta?.description && (
+                                <div style={{ fontSize: 11, color: "rgba(203,213,225,0.72)", lineHeight: 1.4 }}>
+                                  {meta.description}
+                                </div>
+                              )}
+                              <button
+                                type="button"
+                                data-testid={`equip-badge-${rawId}`}
+                                onClick={() => void handleEquip(isEquipped ? null : rawId)}
+                                className={isEquipped ? activeChipCls : chipCls}
+                                style={{ height: 28, fontSize: 11.5, fontWeight: 700, width: "100%" }}
+                              >
+                                {isEquipped ? "Equipped (Click to Unequip)" : "Equip Badge"}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Locked / Unlockable Badges Preview */}
+                  {lockedBadges.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(203,213,225,0.72)", marginBottom: 8 }}>
+                        Locked Badges ({lockedBadges.length})
+                      </div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 8 }}>
+                        {lockedBadges.map((b) => (
+                          <div
+                            key={b.id}
+                            style={{
+                              padding: 10,
+                              borderRadius: 11,
+                              background: "rgba(10,14,24,0.5)",
+                              border: "1px solid rgba(255,255,255,0.06)",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 9,
+                              opacity: 0.62,
+                            }}
+                          >
+                            <img
+                              src={`/badges/${b.icon_key || badgeIdToIconKey(b.id)}.png`}
+                              alt={b.name}
+                              onError={(e) => { e.currentTarget.style.opacity = "0.2"; }}
+                              style={{ width: 26, height: 26, objectFit: "contain", filter: "grayscale(0.75)", flexShrink: 0 }}
+                            />
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: "#E2E8F0" }}>{b.name}</div>
+                              <div style={{ fontSize: 10.5, color: "rgba(148,163,184,0.82)", lineHeight: 1.3 }}>
+                                {b.description}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              );
+            })() : (
               <form onSubmit={(e) => void handleClaimHandle(e)} style={{ display: "flex", gap: 8 }}>
                 <input
                   type="text"
                   value={handleInput}
                   onChange={(e) => setHandleInput(e.target.value)}
-                  placeholder="Choose handle (3-24 chars)..."
-                  style={{ flex: 1, height: 34, padding: "0 12px", borderRadius: 9, border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(0,0,0,0.45)", color: "#FFFFFF", fontSize: 13 }}
+                  placeholder="Choose handle (3-20 chars)..."
+                  style={{ flex: 1, height: 36, padding: "0 12px", borderRadius: 9, border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(0,0,0,0.45)", color: "#FFFFFF", fontSize: 13 }}
                 />
-                <button type="submit" className={activeChipCls} style={{ height: 34, padding: "0 16px" }}>
-                  Claim Handle
+                <button type="submit" className={activeChipCls} style={{ height: 36, padding: "0 18px" }}>
+                  Claim &amp; Register Handle
                 </button>
               </form>
             )}

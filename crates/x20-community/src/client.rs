@@ -96,6 +96,33 @@ pub fn build_worker_request(
     }
 }
 
+pub fn build_ecdsa_worker_request(
+    cfg: &X20AdminWorkerConfig,
+    method: &str,
+    path: &str,
+    uid: &str,
+    ts_ms: u64,
+    sig_b64: &str,
+) -> SignedWorkerEnvelope {
+    let clean_base = cfg.base_url.trim_end_matches('/');
+    let clean_path = if path.starts_with('/') {
+        path.to_string()
+    } else {
+        format!("/{path}")
+    };
+    SignedWorkerEnvelope {
+        url: format!("{clean_base}{clean_path}"),
+        method: method.to_string(),
+        headers: vec![
+            ("x-x20-uid".into(), uid.to_string()),
+            ("x-x20-ts".into(), ts_ms.to_string()),
+            ("x-x20-hw-hash".into(), cfg.hw_hash.clone()),
+            ("x-x20-sig".into(), sig_b64.to_string()),
+        ],
+        offline_fallback: cfg.offline_mode,
+    }
+}
+
 pub fn parse_http_url(url: &str) -> Result<(bool, String, u16, String), String> {
     let (https, rest) = if let Some(r) = url.strip_prefix("https://") {
         (true, r)

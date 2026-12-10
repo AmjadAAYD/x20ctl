@@ -4573,8 +4573,11 @@ dependencies = [
 name = "x20-community"
 version = "0.28.0"
 dependencies = [
+ "base64 0.23.1",
+ "getrandom 0.4.3",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 

@@ -1,19 +1,20 @@
 pub mod client;
+pub mod crypto;
 pub mod moderation;
 pub mod store;
 
 pub use client::{
-    build_worker_request, execute_worker_request, parse_http_url, SignedWorkerEnvelope,
-    WorkerHttpResponse, X20AdminWorkerConfig, DEFAULT_WORKER_URL,
+    build_ecdsa_worker_request, build_worker_request, execute_worker_request, parse_http_url,
+    SignedWorkerEnvelope, WorkerHttpResponse, X20AdminWorkerConfig, DEFAULT_WORKER_URL,
 };
 pub use moderation::{
     reject_private_message, validate_avatar_bytes, AvatarValidationResult, ModerationError,
     PFP_MAX_BYTES, PFP_MAX_FRAMES, PFP_MAX_HEIGHT, PFP_MAX_WIDTH,
 };
 pub use store::{
-    community_data_dir, CommunityActionResult, CommunityFeedResponse, CommunityItem,
-    CommunityItemKind, CommunityMember, CommunityRequestItem, CommunityStore, IdentityVaultProfile,
-    PublicChatMessage,
+    community_data_dir, BadgeCatalogEntry, CommunityActionResult, CommunityFeedResponse,
+    CommunityItem, CommunityItemKind, CommunityMember, CommunityRequestItem, CommunityStore,
+    IdentityVaultProfile, PublicChatMessage,
 };
 
 #[cfg(test)]

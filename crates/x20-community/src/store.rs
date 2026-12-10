@@ -5,8 +5,12 @@ use std::path::{Path, PathBuf};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use crate::client::{
-    build_worker_request, execute_worker_request, WorkerHttpResponse, X20AdminWorkerConfig,
-    DEFAULT_WORKER_URL,
+    build_ecdsa_worker_request, build_worker_request, execute_worker_request, WorkerHttpResponse,
+    X20AdminWorkerConfig, DEFAULT_WORKER_URL,
+};
+use crate::crypto::{
+    generate_p256_keypair, load_vault_keypair, now_unix_ms, sign_worker_payload,
+    solve_pow_challenge,
 };
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -99,12 +103,28 @@ pub struct PublicChatMessage {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct BadgeCatalogEntry {
+    pub id: String,
+    pub name: String,
+    pub description: String,
+    pub rarity: String,
+    pub icon_key: String,
+    pub bg_hex: String,
+    pub border_hex: String,
+    pub text_hex: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct CommunityMember {
     pub uid: String,
     pub handle: String,
     pub role_label: String,
     pub role_color: String,
     pub badge_id: String,
+    #[serde(default)]
+    pub equipped_badge_raw: Option<String>,
+    #[serde(default)]
+    pub badges: Vec<String>,
     pub online: bool,
     pub karma: u32,
     pub uploads: u32,
@@ -112,6 +132,8 @@ pub struct CommunityMember {
     pub installs_received: u32,
     #[serde(default)]
     pub pfp_url: Option<String>,
+    #[serde(default)]
+    pub created_at: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -130,7 +152,19 @@ pub struct IdentityVaultProfile {
     pub uid: String,
     pub handle: String,
     pub role_label: String,
+    #[serde(default)]
+    pub role_color: String,
     pub badges: Vec<String>,
+    #[serde(default)]
+    pub equipped_badge: Option<String>,
+    #[serde(default)]
+    pub pfp_url: Option<String>,
+    #[serde(default)]
+    pub karma: u32,
+    #[serde(default)]
+    pub uploads: u32,
+    #[serde(default)]
+    pub installs_received: u32,
     pub recovery_key: String,
     pub vault_layers: Vec<String>,
 }
@@ -146,6 +180,8 @@ pub struct CommunityFeedResponse {
     pub members: Vec<CommunityMember>,
     pub requests: Vec<CommunityRequestItem>,
     pub identity: Option<IdentityVaultProfile>,
+    #[serde(default)]
+    pub badge_catalog: Vec<BadgeCatalogEntry>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -171,6 +207,8 @@ struct PersistedCommunityState {
     requests: Vec<CommunityRequestItem>,
     #[serde(default)]
     members: Vec<CommunityMember>,
+    #[serde(default)]
+    badge_catalog: Vec<BadgeCatalogEntry>,
 }
 
 /// Shared local X20CTL storage directory (supports portable `./data` folder next to executable).
@@ -199,53 +237,27 @@ fn now_unix_string() -> String {
         .unwrap_or_else(|_| "0".into())
 }
 
-/// Reads the user's real existing X20CTL V0.027 identity vault from disk if present.
+/// Reads the user's real existing X20CTL V0.027 / V0.028 ECDSA identity vault from disk if present.
 fn load_existing_x20ctl_identity() -> Option<IdentityVaultProfile> {
-    let mut candidates = Vec::new();
-    if let Ok(local) = std::env::var("LOCALAPPDATA") {
-        candidates.push(PathBuf::from(&local).join("X20Ctl").join("community-identity.json"));
-        candidates.push(PathBuf::from(&local).join("X20CTL").join("community-identity.json"));
-    }
-    if let Ok(roaming) = std::env::var("APPDATA") {
-        candidates.push(
-            PathBuf::from(&roaming)
-                .join("X20CTL-Vault")
-                .join("community-identity.v1.json"),
-        );
-    }
-    for path in candidates {
-        let Ok(raw) = fs::read_to_string(&path) else {
-            continue;
-        };
-        let Ok(v) = serde_json::from_str::<serde_json::Value>(&raw) else {
-            continue;
-        };
-        let uid = v
-            .get("Uid")
-            .or_else(|| v.get("uid"))
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
-            .trim()
-            .to_string();
-        let handle = v
-            .get("Handle")
-            .or_else(|| v.get("handle"))
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
-            .trim()
-            .to_string();
-        if !uid.is_empty() && !handle.is_empty() {
-            return Some(IdentityVaultProfile {
-                uid,
-                handle,
-                role_label: "Registered Maker".into(),
-                badges: Vec::new(),
-                recovery_key: "Loaded from local X20CTL Vault".into(),
-                vault_layers: vec![path.to_string_lossy().to_string()],
-            });
-        }
-    }
-    None
+    let mat = load_vault_keypair()?;
+    Some(IdentityVaultProfile {
+        uid: mat.uid,
+        handle: mat.handle,
+        role_label: "Registered Maker".into(),
+        role_color: "#93C5FD".into(),
+        badges: Vec::new(),
+        equipped_badge: None,
+        pfp_url: None,
+        karma: 0,
+        uploads: 0,
+        installs_received: 0,
+        recovery_key: if mat.private_key_pkcs8_b64.is_empty() {
+            "Loaded from local X20CTL Vault".into()
+        } else {
+            "ECDSA P-256 Key Active in Local Vault".into()
+        },
+        vault_layers: mat.vault_paths,
+    })
 }
 
 fn map_worker_badge_key(badge_id: &str) -> String {
@@ -253,13 +265,15 @@ fn map_worker_badge_key(badge_id: &str) -> String {
     if trimmed.is_empty() {
         return String::new();
     }
-    if trimmed == "amjad-verified" {
-        return "badge-owner".into();
-    }
-    if trimmed.starts_with("badge-") {
-        trimmed.to_string()
-    } else {
-        format!("badge-{trimmed}")
+    match trimmed {
+        "amjad-verified" => "badge-owner".into(),
+        "pixel-smith" => "badge-screen-smith".into(),
+        "upvoted-10" => "badge-rising-spark".into(),
+        "upvoted-100" => "badge-community-pillar".into(),
+        "upvoted-500" => "badge-karma-legend".into(),
+        "verified-tester" => "badge-community-hero".into(),
+        other if other.starts_with("badge-") => other.to_string(),
+        other => format!("badge-{other}"),
     }
 }
 
@@ -400,6 +414,17 @@ fn parse_worker_members_json(base_url: &str, body: &str) -> Option<(Vec<Communit
                     continue;
                 }
                 let raw_badge = m.get("equippedBadge").and_then(|x| x.as_str()).unwrap_or("");
+                let raw_badges: Vec<String> = m
+                    .get("badges")
+                    .and_then(|x| x.as_array())
+                    .map(|arr| {
+                        arr.iter()
+                            .filter_map(|v| v.as_str())
+                            .map(|s| s.trim().to_string())
+                            .filter(|s| !s.is_empty())
+                            .collect()
+                    })
+                    .unwrap_or_default();
                 members.push(CommunityMember {
                     uid,
                     handle,
@@ -414,6 +439,12 @@ fn parse_worker_members_json(base_url: &str, body: &str) -> Option<(Vec<Communit
                         .unwrap_or("#93C5FD")
                         .to_string(),
                     badge_id: map_worker_badge_key(raw_badge),
+                    equipped_badge_raw: if raw_badge.trim().is_empty() {
+                        None
+                    } else {
+                        Some(raw_badge.trim().to_string())
+                    },
+                    badges: raw_badges,
                     online: is_online || m.get("isOnline").and_then(|x| x.as_bool()).unwrap_or(false),
                     karma: m.get("karma").and_then(|x| x.as_u64()).unwrap_or(0) as u32,
                     uploads: m.get("approvedCount").and_then(|x| x.as_u64()).unwrap_or(0) as u32,
@@ -425,6 +456,11 @@ fn parse_worker_members_json(base_url: &str, body: &str) -> Option<(Vec<Communit
                         base_url,
                         m.get("pfpUrl").and_then(|x| x.as_str()),
                     ),
+                    created_at: m
+                        .get("createdAt")
+                        .and_then(|x| x.as_str())
+                        .unwrap_or("")
+                        .to_string(),
                 });
             }
         }
@@ -432,22 +468,80 @@ fn parse_worker_members_json(base_url: &str, body: &str) -> Option<(Vec<Communit
     Some((members, online_count))
 }
 
-fn parse_worker_leaderboard_json(body: &str) -> Vec<(String, u32, u32, u32)> {
+fn parse_worker_leaderboard_json(
+    body: &str,
+) -> (Vec<(String, u32, u32, u32)>, Vec<BadgeCatalogEntry>) {
     let Ok(v) = serde_json::from_str::<serde_json::Value>(body) else {
-        return Vec::new();
+        return (Vec::new(), Vec::new());
     };
-    let Some(arr) = v.get("makers").and_then(|x| x.as_array()) else {
-        return Vec::new();
-    };
-    arr.iter()
-        .filter_map(|m| {
-            let uid = m.get("uid")?.as_str()?.to_string();
-            let karma = m.get("karma").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
-            let uploads = m.get("approvedCount").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
-            let installs = m.get("installsReceived").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
-            Some((uid, karma, uploads, installs))
+    let makers = v
+        .get("makers")
+        .and_then(|x| x.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|m| {
+                    let uid = m.get("uid")?.as_str()?.to_string();
+                    let karma = m.get("karma").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
+                    let uploads = m.get("approvedCount").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
+                    let installs = m.get("installsReceived").and_then(|x| x.as_u64()).unwrap_or(0) as u32;
+                    Some((uid, karma, uploads, installs))
+                })
+                .collect()
         })
-        .collect()
+        .unwrap_or_default();
+
+    let catalog = v
+        .get("badgeCatalog")
+        .and_then(|x| x.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|b| {
+                    let id = b.get("id")?.as_str()?.trim().to_string();
+                    if id.is_empty() {
+                        return None;
+                    }
+                    let icon_key = b
+                        .get("iconKey")
+                        .and_then(|x| x.as_str())
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|s| s.trim().to_string())
+                        .unwrap_or_else(|| map_worker_badge_key(&id));
+                    Some(BadgeCatalogEntry {
+                        id,
+                        name: b.get("name").and_then(|x| x.as_str()).unwrap_or("Badge").to_string(),
+                        description: b
+                            .get("description")
+                            .and_then(|x| x.as_str())
+                            .unwrap_or("")
+                            .to_string(),
+                        rarity: b
+                            .get("rarity")
+                            .and_then(|x| x.as_str())
+                            .unwrap_or("common")
+                            .to_string(),
+                        icon_key,
+                        bg_hex: b
+                            .get("bgHex")
+                            .and_then(|x| x.as_str())
+                            .unwrap_or("#1E293B")
+                            .to_string(),
+                        border_hex: b
+                            .get("borderHex")
+                            .and_then(|x| x.as_str())
+                            .unwrap_or("#60A5FA")
+                            .to_string(),
+                        text_hex: b
+                            .get("textHex")
+                            .and_then(|x| x.as_str())
+                            .unwrap_or("#F8FAFC")
+                            .to_string(),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+
+    (makers, catalog)
 }
 
 fn parse_worker_requests_json(body: &str) -> Option<Vec<CommunityRequestItem>> {
@@ -566,6 +660,7 @@ pub struct CommunityStore {
     members: Vec<CommunityMember>,
     requests: Vec<CommunityRequestItem>,
     identity: Option<IdentityVaultProfile>,
+    badge_catalog: Vec<BadgeCatalogEntry>,
     online_count: usize,
     last_live_sync: Option<Instant>,
     last_sync_ok: bool,
@@ -585,6 +680,7 @@ impl CommunityStore {
             members: Vec::new(),
             requests: Vec::new(),
             identity: None,
+            badge_catalog: Vec::new(),
             online_count: 0,
             last_live_sync: None,
             last_sync_ok: false,
@@ -619,6 +715,7 @@ impl CommunityStore {
                     members: persisted.members,
                     requests: persisted.requests,
                     identity: chosen_identity,
+                    badge_catalog: persisted.badge_catalog,
                     online_count: 0,
                     last_live_sync: None,
                     last_sync_ok: false,
@@ -639,6 +736,7 @@ impl CommunityStore {
             members: Vec::new(),
             requests: Vec::new(),
             identity: existing_identity,
+            badge_catalog: Vec::new(),
             online_count: 0,
             last_live_sync: None,
             last_sync_ok: false,
@@ -660,6 +758,7 @@ impl CommunityStore {
             identity: self.identity.clone(),
             requests: self.requests.clone(),
             members: self.members.clone(),
+            badge_catalog: self.badge_catalog.clone(),
         };
         let bytes = serde_json::to_vec_pretty(&state).map_err(|e| e.to_string())?;
         fs::write(path, bytes).map_err(|e| e.to_string())
@@ -725,7 +824,11 @@ impl CommunityStore {
                 let env_lb = build_worker_request(&self.worker, "GET", "/api/community/leaderboard?by=karma", b"");
                 let resp_lb = execute_worker_request(&env_lb, b"");
                 if resp_lb.live_network && (200..300).contains(&resp_lb.status_code) {
-                    for (uid, karma, uploads, installs) in parse_worker_leaderboard_json(&resp_lb.body) {
+                    let (makers, catalog) = parse_worker_leaderboard_json(&resp_lb.body);
+                    if !catalog.is_empty() {
+                        self.badge_catalog = catalog;
+                    }
+                    for (uid, karma, uploads, installs) in makers {
                         if let Some(m) = members.iter_mut().find(|x| x.uid == uid) {
                             m.karma = karma;
                             m.uploads = uploads;
@@ -745,13 +848,41 @@ impl CommunityStore {
                         m.karma = item_upvotes;
                     }
                 }
-                // Ensure the active signed-in desktop user shows online while connected to Workshop
-                if let Some(ref me) = self.identity {
+                // Sync the active signed-in user's real owned badges, equipped badge, role & stats
+                let mut found_self = false;
+                if let Some(ref mut me) = self.identity {
                     for m in &mut members {
                         if (!me.uid.is_empty() && m.uid.eq_ignore_ascii_case(&me.uid))
                             || (!me.handle.is_empty() && m.handle.eq_ignore_ascii_case(&me.handle))
                         {
+                            found_self = true;
                             m.online = true;
+                            me.uid = m.uid.clone();
+                            me.handle = m.handle.clone();
+                            me.role_label = m.role_label.clone();
+                            me.role_color = m.role_color.clone();
+                            me.badges = m.badges.clone();
+                            me.equipped_badge = m.equipped_badge_raw.clone();
+                            me.pfp_url = m.pfp_url.clone();
+                            me.karma = m.karma;
+                            me.uploads = m.uploads;
+                            me.installs_received = m.installs_received;
+                        }
+                    }
+                }
+                // If user has a local ECDSA vault keypair that wasn't registered on D1 yet, register it now so every account appears in Members!
+                if !found_self {
+                    if let Some(mat) = load_vault_keypair() {
+                        if !mat.private_key_pkcs8_b64.is_empty() && !mat.public_key_b64.is_empty() {
+                            if self.register_keypair_on_worker(&mat).is_ok() {
+                                let env_mem2 = build_worker_request(&self.worker, "GET", "/api/community/members", b"");
+                                let resp_mem2 = execute_worker_request(&env_mem2, b"");
+                                if resp_mem2.live_network && (200..300).contains(&resp_mem2.status_code) {
+                                    if let Some((fresh_members, _)) = parse_worker_members_json(&base, &resp_mem2.body) {
+                                        members = fresh_members;
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -916,6 +1047,80 @@ impl CommunityStore {
             members: self.members.clone(),
             requests: self.requests.clone(),
             identity: self.identity.clone(),
+            badge_catalog: self.badge_catalog.clone(),
+        }
+    }
+
+    fn register_keypair_on_worker(
+        &self,
+        mat: &crate::crypto::VaultKeyMaterial,
+    ) -> Result<serde_json::Value, String> {
+        if self.worker.offline_mode {
+            return Err("Offline mode active".into());
+        }
+        let ch_env = build_worker_request(
+            &self.worker,
+            "GET",
+            "/api/community/challenge?action=register",
+            b"",
+        );
+        let ch_resp = execute_worker_request(&ch_env, b"");
+        if !ch_resp.live_network || !(200..300).contains(&ch_resp.status_code) {
+            return Err(format!("Could not fetch registration challenge (HTTP {})", ch_resp.status_code));
+        }
+        let ch_json: serde_json::Value =
+            serde_json::from_str(&ch_resp.body).map_err(|e| e.to_string())?;
+        let token = ch_json
+            .get("challenge")
+            .and_then(|c| c.get("token"))
+            .and_then(|t| t.as_str())
+            .ok_or_else(|| "Missing PoW token".to_string())?;
+        let difficulty = ch_json
+            .get("challenge")
+            .and_then(|c| c.get("difficulty"))
+            .and_then(|d| d.as_u64())
+            .unwrap_or(2) as usize;
+        let nonce = solve_pow_challenge(token, difficulty)
+            .ok_or_else(|| "Could not solve PoW registration challenge".to_string())?;
+
+        let ts_ms = now_unix_ms();
+        let sig = sign_worker_payload(
+            &mat.private_key_pkcs8_b64,
+            &mat.uid,
+            ts_ms,
+            "profile:register",
+            &mat.handle,
+        )?;
+        let body = serde_json::json!({
+            "uid": mat.uid,
+            "publicKey": mat.public_key_b64,
+            "handle": mat.handle,
+            "timestamp": ts_ms,
+            "signature": sig,
+            "pow": { "token": token, "nonce": nonce },
+        })
+        .to_string();
+        let env = build_worker_request(
+            &self.worker,
+            "POST",
+            "/api/community/profile/register",
+            body.as_bytes(),
+        );
+        let resp = execute_worker_request(&env, body.as_bytes());
+        if !resp.live_network {
+            return Err("Workshop server unreachable".into());
+        }
+        let parsed: serde_json::Value =
+            serde_json::from_str(&resp.body).unwrap_or_else(|_| serde_json::json!({}));
+        if (200..300).contains(&resp.status_code) && parsed.get("success").and_then(|x| x.as_bool()).unwrap_or(false) {
+            Ok(parsed)
+        } else {
+            let err_msg = parsed
+                .get("error")
+                .and_then(|e| e.get("message"))
+                .and_then(|m| m.as_str())
+                .unwrap_or("Handle registration rejected by server");
+            Err(err_msg.to_string())
         }
     }
 
@@ -925,31 +1130,148 @@ impl CommunityStore {
 
     pub fn claim_identity(&mut self, handle: &str) -> Result<IdentityVaultProfile, String> {
         let clean = handle.trim().trim_start_matches('@');
-        if clean.len() < 3 || clean.len() > 24 {
-            return Err("Handle must be between 3 and 24 characters.".into());
+        if clean.len() < 3 || clean.len() > 20 {
+            return Err("Handle must be between 3 and 20 characters (letters, numbers, _, ., -).".into());
         }
-        let mut hash: u64 = 0xcbf29ce484222325;
-        for b in clean.as_bytes() {
-            hash ^= u64::from(*b);
-            hash = hash.wrapping_mul(0x100000001b3);
-        }
-        let profile = IdentityVaultProfile {
-            uid: format!("X20-{:04X}-{:04X}", (hash >> 16) & 0xFFFF, hash & 0xFFFF),
+        let mat = generate_p256_keypair(clean)?;
+        let mut profile = IdentityVaultProfile {
+            uid: mat.uid.clone(),
             handle: clean.to_string(),
             role_label: "Registered Maker".into(),
+            role_color: "#93C5FD".into(),
             badges: Vec::new(),
-            recovery_key: format!("X20K1.{hash:016X}.P256VAULT"),
-            vault_layers: vec![
-                community_data_dir()
-                    .join("community-identity.json")
-                    .to_string_lossy()
-                    .to_string(),
-            ],
+            equipped_badge: None,
+            pfp_url: None,
+            karma: 0,
+            uploads: 0,
+            installs_received: 0,
+            recovery_key: "ECDSA P-256 Key Active in Local Vault".into(),
+            vault_layers: mat.vault_paths.clone(),
         };
+
+        // Register immediately on live Cloudflare Worker D1 so every new user appears in Members!
+        if !self.worker.offline_mode {
+            match self.register_keypair_on_worker(&mat) {
+                Ok(resp) => {
+                    if let Some(creator) = resp.get("creator") {
+                        if let Some(role) = creator.get("roleTitle").and_then(|x| x.as_str()) {
+                            profile.role_label = role.to_string();
+                        }
+                        if let Some(col) = creator.get("roleColor").and_then(|x| x.as_str()) {
+                            profile.role_color = col.to_string();
+                        }
+                        if let Some(arr) = creator.get("badges").and_then(|x| x.as_array()) {
+                            profile.badges = arr
+                                .iter()
+                                .filter_map(|v| v.as_str().map(|s| s.to_string()))
+                                .collect();
+                        }
+                        profile.equipped_badge = creator
+                            .get("equippedBadge")
+                            .and_then(|x| x.as_str())
+                            .map(|s| s.to_string());
+                    }
+                }
+                Err(err) => {
+                    // Reject duplicate/invalid handles reported by server cleanly instead of silently faking signup
+                    if err.to_ascii_lowercase().contains("taken")
+                        || err.to_ascii_lowercase().contains("reserved")
+                        || err.to_ascii_lowercase().contains("blocked")
+                        || err.to_ascii_lowercase().contains("handle")
+                    {
+                        return Err(err);
+                    }
+                }
+            }
+        }
+
         self.worker.account_uid = profile.uid.clone();
         self.identity = Some(profile.clone());
+        let _ = self.sync_from_cloudflare(true);
         let _ = self.save();
-        Ok(profile)
+        Ok(self.identity.clone().unwrap_or(profile))
+    }
+
+    pub fn equip_badge(&mut self, badge_id: Option<&str>) -> Result<IdentityVaultProfile, String> {
+        let target = badge_id
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+
+        let mat = load_vault_keypair().ok_or_else(|| {
+            "No local ECDSA P-256 keypair found in your X20CTL Vault. Claim or restore your handle first.".to_string()
+        })?;
+        if mat.private_key_pkcs8_b64.is_empty() {
+            return Err("Your local identity vault does not contain a signing key.".into());
+        }
+
+        let uid = self
+            .identity
+            .as_ref()
+            .map(|i| i.uid.clone())
+            .filter(|u| !u.is_empty())
+            .unwrap_or_else(|| mat.uid.clone());
+
+        if let Some(ref want) = target {
+            if let Some(ref me) = self.identity {
+                if !me.badges.is_empty() && !me.badges.iter().any(|b| b == want) {
+                    return Err(format!("You have not unlocked badge '{want}' yet."));
+                }
+            }
+        }
+
+        let body = serde_json::json!({
+            "equippedBadge": target.clone()
+        })
+        .to_string();
+
+        if !self.worker.offline_mode {
+            let ts_ms = now_unix_ms();
+            let sig = sign_worker_payload(
+                &mat.private_key_pkcs8_b64,
+                &uid,
+                ts_ms,
+                "profile:update",
+                &body,
+            )?;
+            let env = build_ecdsa_worker_request(
+                &self.worker,
+                "POST",
+                "/api/community/profile/update",
+                &uid,
+                ts_ms,
+                &sig,
+            );
+            let resp = execute_worker_request(&env, body.as_bytes());
+            if !resp.live_network {
+                return Err("Could not reach X20CTL Workshop server to equip badge.".into());
+            }
+            if !(200..300).contains(&resp.status_code) {
+                let msg = serde_json::from_str::<serde_json::Value>(&resp.body)
+                    .ok()
+                    .and_then(|v| v.get("error")?.get("message")?.as_str().map(|s| s.to_string()))
+                    .unwrap_or_else(|| format!("Badge equip failed (HTTP {})", resp.status_code));
+                return Err(msg);
+            }
+        }
+
+        let mapped_key = target
+            .as_deref()
+            .map(map_worker_badge_key)
+            .unwrap_or_default();
+
+        if let Some(ref mut me) = self.identity {
+            me.equipped_badge = target.clone();
+        }
+        for m in &mut self.members {
+            if m.uid.eq_ignore_ascii_case(&uid) {
+                m.equipped_badge_raw = target.clone();
+                m.badge_id = mapped_key.clone();
+            }
+        }
+        let _ = self.save();
+        self.identity
+            .clone()
+            .ok_or_else(|| "Identity unavailable".into())
     }
 
     pub fn upload_item(
@@ -1189,21 +1511,72 @@ impl CommunityStore {
         } else {
             author.trim()
         };
+        let target_channel = if channel_id.trim().is_empty() {
+            "general".to_string()
+        } else {
+            channel_id.trim().to_string()
+        };
+
+        // Post live to Cloudflare Worker Lounge when online & ECDSA signing key is present
+        if !self.worker.offline_mode {
+            if let Some(mat) = load_vault_keypair() {
+                if !mat.private_key_pkcs8_b64.is_empty() {
+                    let uid = self
+                        .identity
+                        .as_ref()
+                        .map(|i| i.uid.clone())
+                        .filter(|u| !u.is_empty())
+                        .unwrap_or_else(|| mat.uid.clone());
+                    let payload = serde_json::json!({
+                        "channel": target_channel,
+                        "body": trimmed,
+                    })
+                    .to_string();
+                    let ts_ms = now_unix_ms();
+                    if let Ok(sig) = sign_worker_payload(
+                        &mat.private_key_pkcs8_b64,
+                        &uid,
+                        ts_ms,
+                        "lounge:post",
+                        &payload,
+                    ) {
+                        let env = build_ecdsa_worker_request(
+                            &self.worker,
+                            "POST",
+                            "/api/community/lounge",
+                            &uid,
+                            ts_ms,
+                            &sig,
+                        );
+                        let _ = execute_worker_request(&env, payload.as_bytes());
+                    }
+                }
+            }
+        }
+
+        let equipped_icon = self
+            .identity
+            .as_ref()
+            .and_then(|i| i.equipped_badge.as_deref())
+            .map(map_worker_badge_key)
+            .unwrap_or_default();
+
         let msg = PublicChatMessage {
             id: format!("msg-{}", now_unix_string()),
-            channel_id: if channel_id.trim().is_empty() {
-                "general".into()
-            } else {
-                channel_id.trim().into()
-            },
+            channel_id: target_channel.clone(),
             author: clean_author.into(),
             role_label: self
                 .identity
                 .as_ref()
                 .map(|i| i.role_label.clone())
                 .unwrap_or_else(|| "Maker".into()),
-            role_color: "#60A5FA".into(),
-            badge_id: String::new(),
+            role_color: self
+                .identity
+                .as_ref()
+                .map(|i| i.role_color.clone())
+                .filter(|c| !c.is_empty())
+                .unwrap_or_else(|| "#60A5FA".into()),
+            badge_id: equipped_icon,
             avatar_verified: false,
             body: trimmed.into(),
             sent_at: "Just now".into(),
