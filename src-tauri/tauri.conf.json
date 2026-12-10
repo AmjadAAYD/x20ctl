@@ -12,6 +12,7 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "X20CTL",
         "width": 1220,
         "height": 700,
@@ -21,7 +22,25 @@
         "maximized": true,
         "decorations": false,
         "skipTaskbar": false,
-        "backgroundColor": "#030712"
+        "backgroundColor": "#000000"
+      },
+      {
+        "label": "overlay",
+        "title": "X20CTL HUD Overlay",
+        "url": "overlay.html",
+        "width": 332,
+        "height": 244,
+        "x": 28,
+        "y": 28,
+        "visible": false,
+        "decorations": false,
+        "transparent": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "focus": false,
+        "shadow": true,
+        "backgroundColor": "#090D16"
       }
     ],
     "security": {

@@ -1,9 +1,11 @@
-//! Always-on-top transparent, draggable Desktop & In-Game HUD Overlay window manager.
+//! Always-on-top, draggable Desktop & In-Game 3D Controller & Battery HUD Overlay manager.
 //!
-//! Renders a lightweight secondary WebviewWindow (`label = "overlay"`) showing live controller
-//! battery telemetry and a 3D interactive miniature controller widget. Remembers per-game screen
-//! placements so players can drag the widget to the cleanest corner for each game, and supports
-//! one-click cursor pass-through locking (`set_ignore_cursor_events`).
+//! Uses a pre-declared secondary WebviewWindow (`label = "overlay"`, `url = "overlay.html"`)
+//! configured in `tauri.conf.json` so toggling the overlay never builds a WebView2 instance
+//! mid-session on the UI thread (avoiding asset-protocol stalls and GPU texture eviction on
+//! integrated graphics). On Windows, native `WS_EX_LAYERED`, `WS_EX_NOACTIVATE`,
+//! `WS_EX_TOOLWINDOW`, and Windows 11 DWM rounded corners provide smooth OS-level opacity and
+//! focus-safe topmost floating above borderless games.
 
 use std::collections::HashMap;
 use std::fs;
@@ -11,7 +13,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize};
 use x20_pcmode::detect_currently_playing_game;
 use x20_protocol::PlayerSlot;
 use x20_transport::{poll_xinput_slot, XInputSnapshot};
@@ -48,6 +50,8 @@ pub struct OverlayConfig {
     pub opacity: f32,
     pub scale: f32,
     pub tilt_3d_chassis: bool,
+    #[serde(default)]
+    pub show_rear: bool,
     pub default_position: OverlayPosition,
     pub per_game_positions: HashMap<String, OverlayPosition>,
 }
@@ -61,6 +65,7 @@ impl Default for OverlayConfig {
             opacity: 0.94,
             scale: 1.0,
             tilt_3d_chassis: true,
+            show_rear: false,
             default_position: OverlayPosition { x: 28, y: 28 },
             per_game_positions: HashMap::new(),
         }
@@ -97,11 +102,92 @@ fn overlay_config_path() -> PathBuf {
 pub fn overlay_logical_dimensions(mode: OverlayDisplayMode, scale: f32) -> (f64, f64) {
     let s = f64::from(scale.clamp(0.75, 1.35));
     let (base_w, base_h) = match mode {
-        OverlayDisplayMode::Full => (328.0, 232.0),
-        OverlayDisplayMode::BatteryOnly => (232.0, 74.0),
-        OverlayDisplayMode::PadOnly => (312.0, 204.0),
+        OverlayDisplayMode::Full => (332.0, 244.0),
+        OverlayDisplayMode::BatteryOnly => (240.0, 76.0),
+        OverlayDisplayMode::PadOnly => (316.0, 210.0),
     };
     ((base_w * s).round(), (base_h * s).round())
+}
+
+#[cfg(target_os = "windows")]
+mod win_overlay_style {
+    use core::ffi::c_void;
+
+    const GWL_EXSTYLE: i32 = -20;
+    const WS_EX_LAYERED: isize = 0x0008_0000;
+    const WS_EX_TRANSPARENT: isize = 0x0000_0020;
+    const WS_EX_TOOLWINDOW: isize = 0x0000_0080;
+    const WS_EX_NOACTIVATE: isize = 0x0800_0000;
+    const WS_EX_TOPMOST: isize = 0x0000_0008;
+    const LWA_ALPHA: u32 = 0x0000_0002;
+    const HWND_TOPMOST: *mut c_void = (-1isize) as *mut c_void;
+    const SWP_NOMOVE: u32 = 0x0002;
+    const SWP_NOSIZE: u32 = 0x0001;
+    const SWP_NOACTIVATE: u32 = 0x0010;
+    const SWP_FRAMECHANGED: u32 = 0x0020;
+
+    #[link(name = "user32")]
+    extern "system" {
+        fn GetWindowLongPtrW(hwnd: *mut c_void, n_index: i32) -> isize;
+        fn SetWindowLongPtrW(hwnd: *mut c_void, n_index: i32, dw_new_long: isize) -> isize;
+        fn SetLayeredWindowAttributes(hwnd: *mut c_void, cr_key: u32, b_alpha: u8, dw_flags: u32) -> i32;
+        fn SetWindowPos(
+            hwnd: *mut c_void,
+            hwnd_insert_after: *mut c_void,
+            x: i32,
+            y: i32,
+            cx: i32,
+            cy: i32,
+            u_flags: u32,
+        ) -> i32;
+    }
+
+    #[link(name = "dwmapi")]
+    extern "system" {
+        fn DwmSetWindowAttribute(
+            hwnd: *mut c_void,
+            dw_attribute: u32,
+            pv_attribute: *const c_void,
+            cb_attribute: u32,
+        ) -> i32;
+    }
+
+    pub fn apply(hwnd: *mut c_void, opacity: f32, click_through: bool) {
+        if hwnd.is_null() {
+            return;
+        }
+        unsafe {
+            let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+            let mut next_ex = ex | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
+            if click_through {
+                next_ex |= WS_EX_NOACTIVATE | WS_EX_TRANSPARENT;
+            } else {
+                next_ex &= !(WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
+            }
+            if next_ex != ex {
+                SetWindowLongPtrW(hwnd, GWL_EXSTYLE, next_ex);
+            }
+            let alpha = (opacity.clamp(0.45, 1.0) * 255.0).round() as u8;
+            let _ = SetLayeredWindowAttributes(hwnd, 0, alpha, LWA_ALPHA);
+            // Windows 11 crisp rounded corners: DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2
+            let round_pref: u32 = 2;
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                33,
+                (&round_pref as *const u32).cast::<c_void>(),
+                core::mem::size_of::<u32>() as u32,
+            );
+            let _ = SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED,
+            );
+        }
+    }
 }
 
 impl OverlayManager {
@@ -110,7 +196,6 @@ impl OverlayManager {
             .ok()
             .and_then(|raw| serde_json::from_str::<OverlayConfig>(&raw).ok())
             .unwrap_or_default();
-        // Always start unlocked if restored so a user never gets stuck with an invisible click-through lock
         cfg.opacity = cfg.opacity.clamp(0.45, 1.0);
         cfg.scale = cfg.scale.clamp(0.75, 1.35);
         Self {
@@ -156,8 +241,7 @@ impl OverlayManager {
     pub fn toggle_enabled(&self, app: &AppHandle, explicit: Option<bool>) -> OverlayConfig {
         let mut next = self.get_config();
         next.enabled = explicit.unwrap_or(!next.enabled);
-        // Opening manually always starts interactive if previously hidden while locked
-        if next.enabled && explicit == Some(true) {
+        if next.enabled {
             next.click_through = false;
         }
         self.update_config(app, next)
@@ -200,17 +284,35 @@ impl OverlayManager {
         self.update_config(app, next)
     }
 
-    /// Background watcher that automatically moves the open overlay to the user's saved
-    /// placement whenever they switch between games (or back to the desktop).
     pub fn start_game_position_watcher(
         self: &Arc<Self>,
         app: AppHandle,
         store_state: Arc<Mutex<x20_protocol::AppState>>,
     ) {
+        // Keep the pre-declared overlay window reusable on Alt+F4 instead of destroying it,
+        // and cleanly exit the whole process when the main window is destroyed.
+        if let Some(overlay_win) = app.get_webview_window(OVERLAY_WINDOW_LABEL) {
+            let mgr_close = Arc::clone(self);
+            let app_close = app.clone();
+            overlay_win.on_window_event(move |ev| {
+                if let tauri::WindowEvent::CloseRequested { api, .. } = ev {
+                    api.prevent_close();
+                    let _ = mgr_close.toggle_enabled(&app_close, Some(false));
+                }
+            });
+        }
+        if let Some(main_win) = app.get_webview_window("main") {
+            let app_exit = app.clone();
+            main_win.on_window_event(move |ev| {
+                if let tauri::WindowEvent::Destroyed = ev {
+                    app_exit.exit(0);
+                }
+            });
+        }
+
         let mgr = Arc::clone(self);
         std::thread::spawn(move || {
-            // If user left the overlay enabled in their last session, restore it cleanly after boot.
-            std::thread::sleep(std::time::Duration::from_millis(1200));
+            std::thread::sleep(std::time::Duration::from_millis(1600));
             let boot_cfg = mgr.get_config();
             if boot_cfg.enabled {
                 let app_boot = app.clone();
@@ -270,8 +372,21 @@ pub fn build_overlay_live_snapshot(
                 .cloned()
         });
 
-    let slot_idx = slot.as_ref().map(|s| s.slot_index).unwrap_or(1);
-    let input = poll_xinput_slot(slot_idx);
+    let preferred_idx = slot.as_ref().map(|s| s.slot_index).unwrap_or(1).clamp(1, 4);
+    let mut input = poll_xinput_slot(preferred_idx);
+    // If preferred XInput slot isn't live (e.g. Bluetooth controller mapped to slot 2/3/4), fall back to any live slot
+    if !input.connected {
+        for candidate in 1..=4u8 {
+            if candidate == preferred_idx {
+                continue;
+            }
+            let probe = poll_xinput_slot(candidate);
+            if probe.connected {
+                input = probe;
+                break;
+            }
+        }
+    }
     let active_game = mgr.cached_active_game();
 
     OverlayLiveSnapshot {
@@ -287,45 +402,20 @@ pub fn apply_overlay_window_state(
     cfg: &OverlayConfig,
     active_game: Option<&str>,
 ) {
+    let Some(win) = app.get_webview_window(OVERLAY_WINDOW_LABEL) else {
+        return;
+    };
+
+    if !cfg.enabled {
+        let _ = win.set_ignore_cursor_events(false);
+        let _ = win.hide();
+        return;
+    }
+
     let (logical_w, logical_h) = overlay_logical_dimensions(cfg.mode, cfg.scale);
     let target_pos = active_game
         .and_then(|g| cfg.per_game_positions.get(g))
         .unwrap_or(&cfg.default_position);
-
-    if !cfg.enabled {
-        if let Some(win) = app.get_webview_window(OVERLAY_WINDOW_LABEL) {
-            let _ = win.hide();
-        }
-        return;
-    }
-
-    let win = if let Some(existing) = app.get_webview_window(OVERLAY_WINDOW_LABEL) {
-        existing
-    } else {
-        let builder = WebviewWindowBuilder::new(
-            app,
-            OVERLAY_WINDOW_LABEL,
-            WebviewUrl::App("index.html?window=overlay".into()),
-        )
-        .title("X20CTL HUD Overlay")
-        .inner_size(logical_w, logical_h)
-        .decorations(false)
-        .transparent(true)
-        .shadow(false)
-        .always_on_top(true)
-        .skip_taskbar(true)
-        .resizable(false)
-        .focused(false)
-        .visible(true);
-
-        match builder.build() {
-            Ok(w) => w,
-            Err(err) => {
-                eprintln!("Overlay window build failed: {err}");
-                return;
-            }
-        }
-    };
 
     let scale = win.scale_factor().unwrap_or(1.0).max(1.0);
     let phys_w = (logical_w * scale).round() as u32;
@@ -335,6 +425,15 @@ pub fn apply_overlay_window_state(
     let _ = win.set_always_on_top(true);
     let _ = win.set_ignore_cursor_events(cfg.click_through);
     let _ = win.show();
+
+    #[cfg(target_os = "windows")]
+    if let Ok(hwnd) = win.hwnd() {
+        win_overlay_style::apply(
+            hwnd.0 as *mut core::ffi::c_void,
+            cfg.opacity,
+            cfg.click_through,
+        );
+    }
 }
 
 #[cfg(test)]
@@ -349,6 +448,6 @@ mod tests {
         assert!(fw > bw && fh > bh);
         assert!(pw > bw && ph > bh);
         let (clamped_w, _) = overlay_logical_dimensions(OverlayDisplayMode::Full, 5.0);
-        assert_eq!(clamped_w, (328.0_f64 * 1.35).round());
+        assert_eq!(clamped_w, (332.0_f64 * 1.35).round());
     }
 }

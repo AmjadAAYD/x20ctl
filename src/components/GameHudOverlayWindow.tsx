@@ -1,5 +1,17 @@
-import { useEffect, useRef, useState } from "react";
-import { GripHorizontal, Lock, Unlock, Layers, X, Zap, Usb, Bluetooth, Radio } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  GripHorizontal,
+  Lock,
+  Unlock,
+  Layers,
+  X,
+  Zap,
+  Usb,
+  Bluetooth,
+  Radio,
+  FlipHorizontal2,
+  Gamepad2,
+} from "lucide-react";
 import {
   backend,
   isTauriRuntime,
@@ -8,6 +20,7 @@ import {
   type OverlayLiveSnapshot,
   type PlayerSlot,
 } from "../bridge";
+import { readWebGamepad } from "../hooks/useLiveGamepad";
 import { Controller3DMini } from "./Controller3DMini";
 
 const MODE_ORDER: OverlayDisplayMode[] = ["full", "battery_only", "pad_only"];
@@ -37,9 +50,15 @@ function shortTransport(slot: PlayerSlot | null): { text: string; kind: "bt" | "
   const raw = (slot?.transport_label || slot?.connection || "").toLowerCase();
   if (raw.includes("blue") || raw.includes("ble")) return { text: "BT", kind: "bt" };
   if (raw.includes("2.4") || raw.includes("dongle") || raw.includes("receiver")) {
-    return { text: slot && slot.polling_hz >= 4000 ? `${Math.round(slot.polling_hz / 1000)}K` : "2.4G", kind: "rf" };
+    return {
+      text: slot && slot.polling_hz >= 4000 ? `${Math.round(slot.polling_hz / 1000)}K` : "2.4G",
+      kind: "rf",
+    };
   }
-  return { text: slot && slot.polling_hz >= 4000 ? `${Math.round(slot.polling_hz / 1000)}K USB` : "USB", kind: "usb" };
+  return {
+    text: slot && slot.polling_hz >= 4000 ? `${Math.round(slot.polling_hz / 1000)}K USB` : "USB",
+    kind: "usb",
+  };
 }
 
 export function GameHudOverlayWindow() {
@@ -48,7 +67,7 @@ export function GameHudOverlayWindow() {
   const saveTimerRef = useRef<number | null>(null);
   const inFlightRef = useRef(false);
 
-  // Mark document transparent so zero opaque backdrop bleeds through WebView2
+  // Mark document for dedicated borderless HUD overlay styling
   useEffect(() => {
     document.documentElement.classList.add("hud-overlay-doc");
     document.body.classList.add("hud-overlay-doc");
@@ -58,10 +77,30 @@ export function GameHudOverlayWindow() {
     };
   }, []);
 
-  // Listen for instant config updates emitted from Settings / Tray Popover
+  const refreshSnapshot = useCallback(async () => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    try {
+      const next = await backend.getOverlayLiveSnapshot();
+      activeGameRef.current = next.active_game ?? null;
+      setSnapshot(next);
+    } catch {
+      // Keep last good frame
+    } finally {
+      inFlightRef.current = false;
+    }
+  }, []);
+
+  // Load initial snapshot once on boot so hidden window knows config & active slot
+  useEffect(() => {
+    void refreshSnapshot();
+  }, [refreshSnapshot]);
+
+  // Listen for instant config AND controller/colorway slot updates from X20CTL
   useEffect(() => {
     if (!isTauriRuntime()) return;
     let unlistenConfig: (() => void) | null = null;
+    let unlistenSlots: (() => void) | null = null;
     let unlistenMoved: (() => void) | null = null;
     let cancelled = false;
 
@@ -75,6 +114,13 @@ export function GameHudOverlayWindow() {
 
         unlistenConfig = await listen<OverlayConfig>("overlay-config-updated", (ev) => {
           setSnapshot((prev) => (prev ? { ...prev, config: ev.payload } : prev));
+          if (ev.payload?.enabled) {
+            void refreshSnapshot();
+          }
+        });
+
+        unlistenSlots = await listen("app-state-slots-updated", () => {
+          void refreshSnapshot();
         });
 
         const win = getCurrentWindow();
@@ -99,15 +145,18 @@ export function GameHudOverlayWindow() {
         window.clearTimeout(saveTimerRef.current);
       }
       unlistenConfig?.();
+      unlistenSlots?.();
       unlistenMoved?.();
     };
-  }, []);
+  }, [refreshSnapshot]);
 
-  // Live telemetry & 3D input loop (throttles automatically in battery-only mode to save iGPU/CPU)
+  // Live telemetry & 3D input loop: 0% CPU/GPU while hidden, smooth ~45-50 Hz when visible
+  const enabled = Boolean(snapshot?.config.enabled);
   const mode = snapshot?.config.mode ?? "full";
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
-    const intervalMs = mode === "battery_only" ? 260 : 30;
+    const intervalMs = mode === "battery_only" ? 260 : 22;
 
     const tick = async () => {
       if (cancelled || inFlightRef.current) return;
@@ -133,7 +182,7 @@ export function GameHudOverlayWindow() {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, [mode]);
+  }, [enabled, mode]);
 
   const config = snapshot?.config;
   const slot = snapshot?.slot ?? null;
@@ -142,13 +191,51 @@ export function GameHudOverlayWindow() {
   const clickThrough = Boolean(config?.click_through);
   const opacity = config?.opacity ?? 0.94;
   const tilt3d = config?.tilt_3d_chassis ?? true;
+  const showRear = Boolean(config?.show_rear);
+
+  const activeFinish =
+    slot?.available_finishes.find((f) => f.id === slot.finish_id) ??
+    slot?.available_finishes[0] ??
+    null;
+
+  // Seamless dual-source input: native Rust XInput first, Web Gamepad API fallback for BT/DInput
+  const webFallback = !input?.connected ? readWebGamepad(slot?.slot_index ?? 1) : null;
+  const padInput = input?.connected
+    ? {
+        lx: input.left_stick_x ?? 0,
+        ly: input.left_stick_y ?? 0,
+        rx: input.right_stick_x ?? 0,
+        ry: input.right_stick_y ?? 0,
+        lt: input.left_trigger ?? 0,
+        rt: input.right_trigger ?? 0,
+        pressedButtons: input.pressed_buttons ?? [],
+      }
+    : webFallback
+      ? {
+          lx: webFallback.lx,
+          ly: webFallback.ly,
+          rx: webFallback.rx,
+          ry: webFallback.ry,
+          lt: webFallback.lt,
+          rt: webFallback.rt,
+          pressedButtons: webFallback.pressedButtons,
+        }
+      : {
+          lx: 0,
+          ly: 0,
+          rx: 0,
+          ry: 0,
+          lt: 0,
+          rt: 0,
+          pressedButtons: [],
+        };
 
   const pct = slot?.battery_pct ?? null;
   const wiredOnly = isWiredOnlyLabel(slot);
   const charging = isChargingSlot(slot);
   const tone = batteryTone(pct, charging, wiredOnly);
   const transport = shortTransport(slot);
-  const connected = Boolean(slot?.connected || input?.connected);
+  const connected = Boolean(slot?.connected || input?.connected || webFallback?.connected);
 
   const batteryText = wiredOnly
     ? "USB"
@@ -177,6 +264,12 @@ export function GameHudOverlayWindow() {
     setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
   };
 
+  const handleToggleRear = async () => {
+    if (!config) return;
+    const updated = await backend.setOverlayConfig({ ...config, show_rear: !config.show_rear });
+    setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
+  };
+
   const handleLockClickThrough = async () => {
     const updated = await backend.toggleOverlayClickThrough();
     setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
@@ -186,20 +279,14 @@ export function GameHudOverlayWindow() {
     await backend.toggleOverlayWindow(false);
   };
 
-  const padInput = {
-    lx: input?.left_stick_x ?? 0,
-    ly: input?.left_stick_y ?? 0,
-    rx: input?.right_stick_x ?? 0,
-    ry: input?.right_stick_y ?? 0,
-    lt: input?.left_trigger ?? 0,
-    rt: input?.right_trigger ?? 0,
-    pressedButtons: input?.pressed_buttons ?? [],
-  };
+  // In Tauri desktop runtime, native Win32 WS_EX_LAYERED handles true window opacity cleanly
+  // without double-dimming or WebView2 compositor corruption.
+  const cssOpacity = isTauriRuntime() ? 1 : opacity;
 
   return (
     <div
       className={`hud-overlay-shell mode-${mode} ${clickThrough ? "locked" : ""}`}
-      style={{ opacity }}
+      style={{ opacity: cssOpacity }}
     >
       {/* Hover drag handle & quick controls (automatically hidden while locked click-through) */}
       {!clickThrough && (
@@ -219,6 +306,16 @@ export function GameHudOverlayWindow() {
             className="hud-overlay-actions"
             onMouseDown={(e) => e.stopPropagation()}
           >
+            {mode !== "battery_only" && slot && (
+              <button
+                type="button"
+                className={`hud-overlay-icon-btn ${showRear ? "active" : ""}`}
+                onClick={handleToggleRear}
+                title={showRear ? "Show front 3D controls" : "Flip to rear paddles"}
+              >
+                <FlipHorizontal2 size={12} />
+              </button>
+            )}
             <button
               type="button"
               className="hud-overlay-icon-btn"
@@ -231,7 +328,7 @@ export function GameHudOverlayWindow() {
               type="button"
               className="hud-overlay-icon-btn"
               onClick={handleLockClickThrough}
-              title="Lock click-through for gaming (unlock anytime from X20CTL Tray)"
+              title="Lock click-through for gaming (unlock anytime from X20CTL)"
             >
               {clickThrough ? <Lock size={12} /> : <Unlock size={12} />}
             </button>
@@ -264,18 +361,29 @@ export function GameHudOverlayWindow() {
             )}
             <div className="hud-overlay-ident-copy">
               <span className="hud-overlay-pad-name">
-                {slot?.display_name ?? "No Controller"}
+                {slot?.display_name ?? "No Controller Selected"}
               </span>
-              <span className="hud-overlay-transport-pill">
-                {transport.kind === "bt" ? (
-                  <Bluetooth size={10} />
-                ) : transport.kind === "rf" ? (
-                  <Radio size={10} />
-                ) : (
-                  <Usb size={10} />
+              <div className="hud-overlay-meta-row">
+                <span className="hud-overlay-transport-pill">
+                  {transport.kind === "bt" ? (
+                    <Bluetooth size={10} />
+                  ) : transport.kind === "rf" ? (
+                    <Radio size={10} />
+                  ) : (
+                    <Usb size={10} />
+                  )}
+                  {slot ? (connected ? transport.text : "Ready") : "Pick in X20CTL"}
+                </span>
+                {activeFinish && (
+                  <span className="hud-overlay-variant-pill">
+                    <span
+                      className="hud-overlay-variant-dot"
+                      style={{ background: activeFinish.swatch_hex }}
+                    />
+                    {activeFinish.label}
+                  </span>
                 )}
-                {connected ? transport.text : "Offline"}
-              </span>
+              </div>
             </div>
           </div>
 
@@ -295,16 +403,31 @@ export function GameHudOverlayWindow() {
         </div>
       )}
 
-      {/* Miniature 3D Interactive Controller (shown in Full and Pad-Only modes) */}
+      {/* Miniature 3D Interactive Controller (EXACT chosen model + colorway + rear paddles) */}
       {mode !== "battery_only" && (
         <div className="hud-overlay-pad-stage" onMouseDown={handleStartDrag}>
-          <Controller3DMini
-            modelId={slot?.model_id ?? "generic_xinput"}
-            imagePath={slot?.image_path ?? "/controllers/xbox_series_x/front-full.webp"}
-            input={padInput}
-            tilt3d={tilt3d}
-            compact
-          />
+          {slot ? (
+            <Controller3DMini
+              modelId={slot.model_id}
+              imagePath={slot.image_path}
+              rearImagePath={slot.rear_image_path}
+              showRear={showRear}
+              swatchHex={activeFinish?.swatch_hex}
+              macroSlots={slot.macro_slots}
+              finishLabel={activeFinish?.label}
+              input={padInput}
+              tilt3d={tilt3d}
+              compact
+            />
+          ) : (
+            <div className="hud-overlay-empty-pad">
+              <Gamepad2 size={24} style={{ color: "#38BDF8", opacity: 0.85 }} />
+              <div className="hud-overlay-empty-title">No Controller Selected</div>
+              <div className="hud-overlay-empty-sub">
+                Choose any EasySMX, GameSir, or Xbox model in X20CTL to display its live 3D HUD.
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -48,6 +48,7 @@ const WEB_BUTTON_NAMES: Array<[number, string]> = [
   [13, "D-pad Down"],
   [14, "D-pad Left"],
   [15, "D-pad Right"],
+  [16, "Home"],
 ];
 
 function clampUnit(v: number): number {
@@ -55,7 +56,7 @@ function clampUnit(v: number): number {
   return Math.max(-1, Math.min(1, v));
 }
 
-function readWebGamepad(slotIndex: number): LiveGamepadState | null {
+export function readWebGamepad(slotIndex: number): LiveGamepadState | null {
   if (typeof navigator === "undefined" || typeof navigator.getGamepads !== "function") {
     return null;
   }

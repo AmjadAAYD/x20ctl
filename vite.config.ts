@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -17,6 +18,10 @@ export default defineConfig({
     cssCodeSplit: true,
     minify: "esbuild",
     rollupOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        overlay: resolve(__dirname, "overlay.html"),
+      },
       output: {
         manualChunks: {
           "react-vendor": ["react", "react-dom"],

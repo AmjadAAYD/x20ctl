@@ -703,7 +703,11 @@ fn get_d10_hardware_insights() -> D10HardwareInsights {
 }
 
 #[tauri::command]
-fn select_slot(store: tauri::State<'_, AppStore>, slot_index: u8) -> Result<AppState, String> {
+fn select_slot(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    slot_index: u8,
+) -> Result<AppState, String> {
     let snapshot = {
         let mut state = store.state.lock().map_err(|e| e.to_string())?;
         if !state.slots.iter().any(|s| s.slot_index == slot_index) {
@@ -713,11 +717,16 @@ fn select_slot(store: tauri::State<'_, AppStore>, slot_index: u8) -> Result<AppS
         state.clone()
     };
     store.discord_rpc.notify_state_changed();
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
     Ok(snapshot)
 }
 
 #[tauri::command]
 fn add_controller_to_slot(
+    app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
     slot_index: Option<u8>,
     model_id: ControllerModelId,
@@ -744,6 +753,10 @@ fn add_controller_to_slot(
         *dismissed = None;
     }
     store.discord_rpc.notify_state_changed();
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
     Ok(snapshot)
 }
 
@@ -797,33 +810,84 @@ fn remove_slot(
     }
 
     store.discord_rpc.notify_state_changed();
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
     Ok(snapshot)
 }
 
 #[tauri::command]
-fn cycle_slot_finish(store: tauri::State<'_, AppStore>, slot_index: u8) -> Result<AppState, String> {
-    let mut state = store.state.lock().map_err(|e| e.to_string())?;
-    let slot = state
-        .slots
-        .iter_mut()
-        .find(|s| s.slot_index == slot_index)
-        .ok_or_else(|| format!("slot P{slot_index} not found"))?;
-    if slot.available_finishes.len() > 1 {
-        let cur = slot
-            .available_finishes
-            .iter()
-            .position(|f| f.id == slot.finish_id)
-            .unwrap_or(0);
-        let next = &slot.available_finishes[(cur + 1) % slot.available_finishes.len()];
-        slot.finish_id = next.id.clone();
-        slot.image_path = next.front_image.clone();
-        slot.rear_image_path = next.rear_image.clone();
-    }
-    Ok(state.clone())
+fn cycle_slot_finish(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    slot_index: u8,
+) -> Result<AppState, String> {
+    let snapshot = {
+        let mut state = store.state.lock().map_err(|e| e.to_string())?;
+        let slot = state
+            .slots
+            .iter_mut()
+            .find(|s| s.slot_index == slot_index)
+            .ok_or_else(|| format!("slot P{slot_index} not found"))?;
+        if slot.available_finishes.len() > 1 {
+            let cur = slot
+                .available_finishes
+                .iter()
+                .position(|f| f.id == slot.finish_id)
+                .unwrap_or(0);
+            let next = &slot.available_finishes[(cur + 1) % slot.available_finishes.len()];
+            slot.finish_id = next.id.clone();
+            slot.image_path = next.front_image.clone();
+            slot.rear_image_path = next.rear_image.clone();
+        }
+        state.clone()
+    };
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
+    Ok(snapshot)
 }
 
 #[tauri::command]
-fn cycle_demo_scenario(store: tauri::State<'_, AppStore>) -> Result<AppState, String> {
+fn set_slot_finish(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+    slot_index: u8,
+    finish_id: String,
+) -> Result<AppState, String> {
+    let snapshot = {
+        let mut state = store.state.lock().map_err(|e| e.to_string())?;
+        let slot = state
+            .slots
+            .iter_mut()
+            .find(|s| s.slot_index == slot_index)
+            .ok_or_else(|| format!("slot P{slot_index} not found"))?;
+        if let Some(found) = slot
+            .available_finishes
+            .iter()
+            .find(|f| f.id.eq_ignore_ascii_case(finish_id.trim()))
+            .cloned()
+        {
+            slot.finish_id = found.id;
+            slot.image_path = found.front_image;
+            slot.rear_image_path = found.rear_image;
+        }
+        state.clone()
+    };
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
+    Ok(snapshot)
+}
+
+#[tauri::command]
+fn cycle_demo_scenario(
+    app: tauri::AppHandle,
+    store: tauri::State<'_, AppStore>,
+) -> Result<AppState, String> {
     let snapshot = {
         let mut state = store.state.lock().map_err(|e| e.to_string())?;
         let next = match state.demo_scenario.as_str() {
@@ -847,6 +911,10 @@ fn cycle_demo_scenario(store: tauri::State<'_, AppStore>) -> Result<AppState, St
         state.clone()
     };
     store.discord_rpc.notify_state_changed();
+    let _ = app.emit(
+        "app-state-slots-updated",
+        serde_json::json!({ "slots": snapshot.slots, "active_slot": snapshot.active_slot }),
+    );
     Ok(snapshot)
 }
 
@@ -1967,6 +2035,20 @@ async fn community_claim_handle(
     })
     .await
     .map_err(|e| format!("Claim handle failed: {e}"))?
+}
+
+#[tauri::command]
+async fn community_equip_badge(
+    store: tauri::State<'_, AppStore>,
+    badge_id: Option<String>,
+) -> Result<IdentityVaultProfile, String> {
+    let comm_arc = Arc::clone(&store.community);
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut hub = comm_arc.lock().map_err(|e| e.to_string())?;
+        hub.equip_badge(badge_id.as_deref())
+    })
+    .await
+    .map_err(|e| format!("Equip badge failed: {e}"))?
 }
 
 #[tauri::command]
@@ -3193,58 +3275,60 @@ async fn export_disconnect_report(
 }
 
 #[tauri::command]
-fn get_overlay_config(store: tauri::State<'_, AppStore>) -> OverlayConfig {
-    store.overlay.get_config()
+async fn get_overlay_config(store: tauri::State<'_, AppStore>) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.get_config())
 }
 
 #[tauri::command]
-fn set_overlay_config(
+async fn set_overlay_config(
     app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
     config: OverlayConfig,
-) -> OverlayConfig {
-    store.overlay.update_config(&app, config)
+) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.update_config(&app, config))
 }
 
 #[tauri::command]
-fn toggle_overlay_window(
+async fn toggle_overlay_window(
     app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
     enabled: Option<bool>,
-) -> OverlayConfig {
-    store.overlay.toggle_enabled(&app, enabled)
+) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.toggle_enabled(&app, enabled))
 }
 
 #[tauri::command]
-fn toggle_overlay_click_through(
+async fn toggle_overlay_click_through(
     app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
-) -> OverlayConfig {
-    store.overlay.toggle_click_through(&app)
+) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.toggle_click_through(&app))
 }
 
 #[tauri::command]
-fn save_overlay_position(
+async fn save_overlay_position(
     app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
     x: i32,
     y: i32,
     game_key: Option<String>,
-) -> OverlayConfig {
-    store.overlay.save_position(&app, x, y, game_key)
+) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.save_position(&app, x, y, game_key))
 }
 
 #[tauri::command]
-fn clear_overlay_game_positions(
+async fn clear_overlay_game_positions(
     app: tauri::AppHandle,
     store: tauri::State<'_, AppStore>,
-) -> OverlayConfig {
-    store.overlay.clear_per_game_positions(&app)
+) -> Result<OverlayConfig, String> {
+    Ok(store.overlay.clear_per_game_positions(&app))
 }
 
 #[tauri::command]
-fn get_overlay_live_snapshot(store: tauri::State<'_, AppStore>) -> OverlayLiveSnapshot {
-    build_overlay_live_snapshot(&store.overlay, &store)
+async fn get_overlay_live_snapshot(
+    store: tauri::State<'_, AppStore>,
+) -> Result<OverlayLiveSnapshot, String> {
+    Ok(build_overlay_live_snapshot(&store.overlay, &store))
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -3527,6 +3611,7 @@ pub fn run() {
             add_controller_to_slot,
             remove_slot,
             cycle_slot_finish,
+            set_slot_finish,
             cycle_demo_scenario,
             toggle_eco_mode,
             scan_local_games,
@@ -3620,6 +3705,7 @@ pub fn run() {
             community_send_channel_chat,
             community_react_chat,
             community_claim_handle,
+            community_equip_badge,
             get_local_community_identity,
             ble_read_keylinker_probe,
             restart_app,

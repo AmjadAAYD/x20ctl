@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { PlayerSlot } from "../../bridge";
+import { backend, isTauriRuntime, type OverlayConfig, type PlayerSlot } from "../../bridge";
 import { playCue } from "../../audio";
 import { FloatingMediaWidget } from "../../components/FloatingMediaWidget";
 import { useEscapeLayer } from "../../lib/escapeStack";
@@ -33,7 +33,7 @@ interface PS5BottomControllerDockProps {
   onTogglePcMode: () => void;
   onToggleHaptics: () => void;
   onToggleMouseMode: () => void;
-  onOpenControllers: () => void;
+  onOpenControllers?: () => void;
   onOpenStudio: () => void;
   onToggleMuted: () => void;
   onChangeMasterVibration: (val: number) => void;
@@ -251,7 +251,6 @@ export const PS5BottomControllerDock = memo(function PS5BottomControllerDock({
   onTogglePcMode,
   onToggleHaptics,
   onToggleMouseMode,
-  onOpenControllers,
   onOpenStudio,
   onToggleMuted,
   onChangeMasterVibration,
@@ -262,7 +261,36 @@ export const PS5BottomControllerDock = memo(function PS5BottomControllerDock({
   useEscapeLayer(open, onClose);
   const [ambient, updateAmbient] = useAmbientSettings();
   const [motionExpanded, setMotionExpanded] = useState(false);
+  const [overlayCfg, setOverlayCfg] = useState<OverlayConfig | null>(null);
   const isConnected = Boolean(activeSlot?.connected);
+
+  useEffect(() => {
+    let active = true;
+    void backend.getOverlayConfig().then((cfg) => {
+      if (active) setOverlayCfg(cfg);
+    });
+    if (!isTauriRuntime()) {
+      return () => {
+        active = false;
+      };
+    }
+    let unlisten: (() => void) | null = null;
+    void (async () => {
+      try {
+        const { listen } = await import("@tauri-apps/api/event");
+        if (!active) return;
+        unlisten = await listen<OverlayConfig>("overlay-config-updated", (ev) => {
+          if (active && ev.payload) setOverlayCfg(ev.payload);
+        });
+      } catch {
+        // Ignore outside Tauri
+      }
+    })();
+    return () => {
+      active = false;
+      unlisten?.();
+    };
+  }, []);
   const prevConnectedRef = useRef<boolean>(isConnected);
   const [fallbackGlowHex, setFallbackGlowHex] = useState<string>(() => pickRandomDockRgb());
   const [justConnected, setJustConnected] = useState<boolean>(isConnected);
@@ -364,14 +392,13 @@ export const PS5BottomControllerDock = memo(function PS5BottomControllerDock({
       disabled: false,
     },
     {
-      id: "docks",
-      label: "Player Docks",
-      kind: "action",
-      active: false,
+      id: "overlay",
+      label: "HUD Overlay",
+      kind: "toggle",
+      active: Boolean(overlayCfg?.enabled),
       onClick: () => {
-        playCue("nav");
-        onOpenControllers();
-        onClose();
+        playCue("enter");
+        void backend.toggleOverlayWindow().then(setOverlayCfg);
       },
       disabled: false,
     },

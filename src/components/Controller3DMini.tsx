@@ -327,6 +327,139 @@ const FACE_BUTTON_COLORS = {
   Y: { core: "#FACC15", rim: "#FEF08A", glow: "rgba(250,204,21,0.85)" },
 };
 
+interface RearPaddleAnchor {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tiltDeg: number;
+}
+
+function getRearPaddleAnchors(count: number): RearPaddleAnchor[] {
+  if (count >= 6) {
+    return [
+      { x: 0.30, y: 0.44, w: 0.13, h: 0.095, tiltDeg: -14 },
+      { x: 0.70, y: 0.44, w: 0.13, h: 0.095, tiltDeg: 14 },
+      { x: 0.33, y: 0.56, w: 0.13, h: 0.095, tiltDeg: -10 },
+      { x: 0.67, y: 0.56, w: 0.13, h: 0.095, tiltDeg: 10 },
+      { x: 0.37, y: 0.68, w: 0.12, h: 0.09, tiltDeg: -6 },
+      { x: 0.63, y: 0.68, w: 0.12, h: 0.09, tiltDeg: 6 },
+    ];
+  }
+  if (count >= 4) {
+    return [
+      { x: 0.32, y: 0.47, w: 0.14, h: 0.10, tiltDeg: -14 },
+      { x: 0.68, y: 0.47, w: 0.14, h: 0.10, tiltDeg: 14 },
+      { x: 0.36, y: 0.61, w: 0.135, h: 0.095, tiltDeg: -8 },
+      { x: 0.64, y: 0.61, w: 0.135, h: 0.095, tiltDeg: 8 },
+    ];
+  }
+  if (count >= 2) {
+    return [
+      { x: 0.33, y: 0.53, w: 0.15, h: 0.105, tiltDeg: -12 },
+      { x: 0.67, y: 0.53, w: 0.15, h: 0.105, tiltDeg: 12 },
+    ];
+  }
+  return [];
+}
+
+function resolveVariantAccent(
+  swatchHex: string | undefined,
+  finishLabel: string | undefined,
+  fallbackHex: string
+): string {
+  const lbl = (finishLabel || "").toLowerCase();
+  if (lbl.includes("elite")) return "#F59E0B";
+  if (!swatchHex || !/^#[0-9a-f]{6}$/i.test(swatchHex.trim())) {
+    return fallbackHex;
+  }
+  const clean = swatchHex.trim();
+  const r = parseInt(clean.slice(1, 3), 16) / 255;
+  const g = parseInt(clean.slice(3, 5), 16) / 255;
+  const b = parseInt(clean.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const sat = max === 0 ? 0 : (max - min) / max;
+
+  // Bright pure-white editions get a crisp ice-platinum rim
+  if (max >= 0.86 && sat < 0.16) {
+    return "#E2E8F0";
+  }
+  // Low-saturation dark shells keep the model's signature neon accent
+  if (sat < 0.22 || max < 0.26) {
+    return fallbackHex;
+  }
+  // Lift dark saturated colors slightly so canvas glows stay vivid against dark HUD glass
+  const lift = max < 0.68 ? 0.72 / max : 1.0;
+  const nr = Math.min(255, Math.round(r * lift * 255));
+  const ng = Math.min(255, Math.round(g * lift * 255));
+  const nb = Math.min(255, Math.round(b * lift * 255));
+  return `#${nr.toString(16).padStart(2, "0")}${ng.toString(16).padStart(2, "0")}${nb
+    .toString(16)
+    .padStart(2, "0")}`;
+}
+
+function draw3DRearPaddles(
+  ctx: CanvasRenderingContext2D,
+  cssW: number,
+  cssH: number,
+  macroSlots: string[],
+  pressedSet: Set<string>,
+  accentHex: string
+) {
+  const labels = macroSlots.length > 0 ? macroSlots : ["P1", "P2", "P3", "P4"];
+  const anchors = getRearPaddleAnchors(labels.length);
+  const count = Math.min(labels.length, anchors.length);
+
+  for (let i = 0; i < count; i++) {
+    const label = labels[i];
+    const a = anchors[i];
+    const cx = cssW * a.x;
+    const cy = cssH * a.y;
+    const w = cssW * a.w;
+    const h = cssH * a.h;
+    const pressed = pressedSet.has(label.toLowerCase());
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((a.tiltDeg * Math.PI) / 180);
+
+    // Metallic bevel shadow
+    ctx.shadowColor = pressed ? accentHex : "rgba(0, 0, 0, 0.75)";
+    ctx.shadowBlur = pressed ? 14 : 6;
+    ctx.shadowOffsetY = pressed ? 0 : 2;
+
+    const grad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+    if (pressed) {
+      grad.addColorStop(0, "#FFFFFF");
+      grad.addColorStop(0.45, accentHex);
+      grad.addColorStop(1, "#0F172A");
+    } else {
+      grad.addColorStop(0, "rgba(226, 232, 240, 0.34)");
+      grad.addColorStop(0.48, "rgba(30, 41, 59, 0.88)");
+      grad.addColorStop(1, "rgba(9, 13, 22, 0.94)");
+    }
+
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(5, h * 0.36));
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.lineWidth = pressed ? 1.5 : 1.05;
+    ctx.strokeStyle = pressed ? "#FFFFFF" : `${accentHex}CC`;
+    ctx.stroke();
+
+    ctx.fillStyle = pressed ? "#060911" : "#F8FAFC";
+    ctx.font = `800 ${Math.max(8, Math.round(h * 0.56))}px "Segoe UI", system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, 0, 0.5);
+    ctx.restore();
+  }
+}
+
 function draw3DThumbstick(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -596,6 +729,11 @@ function drawSystemPulse(
 export interface Controller3DMiniProps {
   modelId: ControllerModelId;
   imagePath: string;
+  rearImagePath?: string;
+  showRear?: boolean;
+  swatchHex?: string;
+  macroSlots?: string[];
+  finishLabel?: string;
   input: Controller3DInput;
   tilt3d?: boolean;
   compact?: boolean;
@@ -604,13 +742,19 @@ export interface Controller3DMiniProps {
 
 /**
  * Miniature real-time 3D interactive controller widget (zero SVG).
- * Renders the exact connected controller cutout inside a 3D perspective stage with
- * hinged 3D analog triggers (LT/RT), depressed 3D bumpers (LB/RB), and a high-DPI
- * 3D-projected canvas layer for sculpted concave thumbsticks, face buttons, and D-pad.
+ * Renders the exact connected controller colorway cutout inside a 3D perspective stage with
+ * hinged 3D analog triggers (LT/RT), depressed 3D bumpers (LB/RB), rear paddle inspection,
+ * and a high-DPI 3D-projected canvas layer for sculpted concave thumbsticks, face buttons,
+ * D-pad, and metallic rear paddles.
  */
 export function Controller3DMini({
   modelId,
   imagePath,
+  rearImagePath,
+  showRear = false,
+  swatchHex,
+  macroSlots = [],
+  finishLabel,
   input,
   tilt3d = true,
   compact = false,
@@ -634,6 +778,28 @@ export function Controller3DMini({
     () => GEOMETRY_BY_MODEL[modelId] ?? GEOMETRY_BY_MODEL.x20,
     [modelId]
   );
+
+  const activeAccent = useMemo(
+    () => resolveVariantAccent(swatchHex, finishLabel, geom.accentHex),
+    [swatchHex, finishLabel, geom.accentHex]
+  );
+
+  const fallbackImg = isGameSirModel(modelId)
+    ? "/controllers/gamesir_g7_pro_8k/front-full.webp"
+    : modelId === "generic_xinput"
+      ? "/controllers/xbox_series_x/front-full.webp"
+      : "/controllers/x20/front-full.webp";
+
+  const fallbackRearImg = isGameSirModel(modelId)
+    ? "/controllers/gamesir_g7_pro_8k/rear-full.webp"
+    : modelId === "generic_xinput"
+      ? "/controllers/xbox_series_x/rear-full.webp"
+      : "/controllers/x20/rear-full.webp";
+
+  const resolvedSrc = showRear
+    ? rearImagePath || imagePath || fallbackRearImg
+    : imagePath || fallbackImg;
+  const macroKey = macroSlots.join(",");
 
   const pressedSet = useMemo(
     () => new Set(input.pressedButtons.map((b) => b.trim().toLowerCase())),
@@ -678,6 +844,10 @@ export function Controller3DMini({
 
     const drawSig = [
       modelId,
+      resolvedSrc,
+      showRear ? 1 : 0,
+      activeAccent,
+      macroKey,
       cssW,
       cssH,
       dpr,
@@ -698,6 +868,7 @@ export function Controller3DMini({
       viewPressed ? 1 : 0,
       menuPressed ? 1 : 0,
       homePressed ? 1 : 0,
+      input.pressedButtons.join(","),
     ].join("|");
 
     if (drawSig === lastDrawSigRef.current) return;
@@ -716,6 +887,11 @@ export function Controller3DMini({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
 
+    if (showRear) {
+      draw3DRearPaddles(ctx, cssW, cssH, macroSlots, pressedSet, activeAccent);
+      return;
+    }
+
     // Draw 3D sculpted thumbsticks directly over physical gimbal sockets
     const stickR = cssW * geom.stickRadius;
     draw3DThumbstick(
@@ -726,7 +902,7 @@ export function Controller3DMini({
       input.lx,
       input.ly,
       l3Pressed,
-      geom.accentHex
+      activeAccent
     );
     draw3DThumbstick(
       ctx,
@@ -736,7 +912,7 @@ export function Controller3DMini({
       input.rx,
       input.ry,
       r3Pressed,
-      geom.accentHex
+      activeAccent
     );
 
     // Draw 3D face button presses
@@ -756,26 +932,33 @@ export function Controller3DMini({
       dpDown,
       dpLeft,
       dpRight,
-      geom.accentHex
+      activeAccent
     );
 
     // System buttons
     if (viewPressed) {
-      drawSystemPulse(ctx, cssW * geom.view.x, cssH * geom.view.y, cssW * 0.018, geom.accentHex);
+      drawSystemPulse(ctx, cssW * geom.view.x, cssH * geom.view.y, cssW * 0.018, activeAccent);
     }
     if (menuPressed) {
-      drawSystemPulse(ctx, cssW * geom.menu.x, cssH * geom.menu.y, cssW * 0.018, geom.accentHex);
+      drawSystemPulse(ctx, cssW * geom.menu.x, cssH * geom.menu.y, cssW * 0.018, activeAccent);
     }
     if (homePressed) {
-      drawSystemPulse(ctx, cssW * geom.home.x, cssH * geom.home.y, cssW * 0.030, geom.accentHex);
+      drawSystemPulse(ctx, cssW * geom.home.x, cssH * geom.home.y, cssW * 0.030, activeAccent);
     }
   }, [
     modelId,
+    resolvedSrc,
+    showRear,
+    activeAccent,
+    macroKey,
+    macroSlots,
+    pressedSet,
     geom,
     input.lx,
     input.ly,
     input.rx,
     input.ry,
+    input.pressedButtons,
     l3Pressed,
     r3Pressed,
     aPressed,
@@ -792,60 +975,59 @@ export function Controller3DMini({
     resizeTick,
   ]);
 
-  const fallbackImg = isGameSirModel(modelId)
-    ? "/controllers/gamesir_g7_pro_8k/front-full.webp"
-    : modelId === "generic_xinput"
-      ? "/controllers/xbox_series_x/front-full.webp"
-      : "/controllers/x20/front-full.webp";
-
-  const resolvedSrc = imagePath || fallbackImg;
   const ltPct = Math.round(lt * 100);
   const rtPct = Math.round(rt * 100);
 
+  const leftTriggerBlock = (
+    <div className="ctrl3d-shoulder-group left">
+      <div
+        className={`ctrl3d-trigger ${lt > 0.04 ? "active" : ""}`}
+        style={{
+          transform: `perspective(160px) rotateX(${(lt * 46).toFixed(1)}deg) translateY(${(lt * 2.6).toFixed(1)}px)`,
+        }}
+      >
+        <div className="ctrl3d-trigger-fill" style={{ width: `${ltPct}%` }} />
+        <span className="ctrl3d-shoulder-label">LT</span>
+        <span className="ctrl3d-trigger-pct">{ltPct}%</span>
+      </div>
+      <div className={`ctrl3d-bumper ${lbPressed ? "pressed" : ""}`}>LB</div>
+    </div>
+  );
+
+  const rightTriggerBlock = (
+    <div className="ctrl3d-shoulder-group right">
+      <div className={`ctrl3d-bumper ${rbPressed ? "pressed" : ""}`}>RB</div>
+      <div
+        className={`ctrl3d-trigger ${rt > 0.04 ? "active" : ""}`}
+        style={{
+          transform: `perspective(160px) rotateX(${(rt * 46).toFixed(1)}deg) translateY(${(rt * 2.6).toFixed(1)}px)`,
+        }}
+      >
+        <div className="ctrl3d-trigger-fill right" style={{ width: `${rtPct}%` }} />
+        <span className="ctrl3d-shoulder-label">RT</span>
+        <span className="ctrl3d-trigger-pct">{rtPct}%</span>
+      </div>
+    </div>
+  );
+
   return (
     <div
-      className={`ctrl3d-stage ${compact ? "compact" : ""} ${className}`}
-      style={{ ["--ctrl3d-accent" as string]: geom.accentHex }}
+      className={`ctrl3d-stage ${compact ? "compact" : ""} ${showRear ? "rear" : ""} ${className}`}
+      style={{ ["--ctrl3d-accent" as string]: activeAccent }}
     >
-      {/* Top 3D Hinged Triggers (LT / RT) and 3D Depressing Bumpers (LB / RB) */}
+      {/* Top 3D Hinged Triggers (LT / RT) and 3D Depressing Bumpers (LB / RB); mirrors naturally in rear view */}
       <div className="ctrl3d-shoulder-rail">
-        <div className="ctrl3d-shoulder-group left">
-          <div
-            className={`ctrl3d-trigger ${lt > 0.04 ? "active" : ""}`}
-            style={{
-              transform: `perspective(160px) rotateX(${(lt * 46).toFixed(1)}deg) translateY(${(lt * 2.6).toFixed(1)}px)`,
-            }}
-          >
-            <div
-              className="ctrl3d-trigger-fill"
-              style={{ width: `${ltPct}%` }}
-            />
-            <span className="ctrl3d-shoulder-label">LT</span>
-            <span className="ctrl3d-trigger-pct">{ltPct}%</span>
-          </div>
-          <div className={`ctrl3d-bumper ${lbPressed ? "pressed" : ""}`}>
-            LB
-          </div>
-        </div>
-
-        <div className="ctrl3d-shoulder-group right">
-          <div className={`ctrl3d-bumper ${rbPressed ? "pressed" : ""}`}>
-            RB
-          </div>
-          <div
-            className={`ctrl3d-trigger ${rt > 0.04 ? "active" : ""}`}
-            style={{
-              transform: `perspective(160px) rotateX(${(rt * 46).toFixed(1)}deg) translateY(${(rt * 2.6).toFixed(1)}px)`,
-            }}
-          >
-            <div
-              className="ctrl3d-trigger-fill right"
-              style={{ width: `${rtPct}%` }}
-            />
-            <span className="ctrl3d-shoulder-label">RT</span>
-            <span className="ctrl3d-trigger-pct">{rtPct}%</span>
-          </div>
-        </div>
+        {showRear ? (
+          <>
+            {rightTriggerBlock}
+            {leftTriggerBlock}
+          </>
+        ) : (
+          <>
+            {leftTriggerBlock}
+            {rightTriggerBlock}
+          </>
+        )}
       </div>
 
       {/* 3D Perspective Miniature Controller Chassis */}
@@ -853,14 +1035,15 @@ export function Controller3DMini({
         className="ctrl3d-chassis-wrap"
         style={{
           aspectRatio: geom.aspect,
-          transform: `rotateX(${chassisPitchX.toFixed(2)}deg) rotateY(${chassisRollY.toFixed(2)}deg)`,
+          transform: `rotateX(${chassisPitchX.toFixed(2)}deg) rotateY(${(showRear ? -chassisRollY : chassisRollY).toFixed(2)}deg)`,
         }}
       >
         <img
+          key={resolvedSrc}
           src={resolvedSrc}
           alt={modelId}
           draggable={false}
-          className="ctrl3d-body-img"
+          className={`ctrl3d-body-img ${showRear ? "rear" : ""}`}
         />
         <canvas ref={canvasRef} className="ctrl3d-canvas" />
       </div>

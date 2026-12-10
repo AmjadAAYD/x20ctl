@@ -1301,17 +1301,31 @@ export interface PublicChatMessage {
   reactions: Record<string, number>;
 }
 
+export interface BadgeCatalogEntry {
+  id: string;
+  name: string;
+  description: string;
+  rarity: string;
+  icon_key: string;
+  bg_hex: string;
+  border_hex: string;
+  text_hex: string;
+}
+
 export interface CommunityMember {
   uid: string;
   handle: string;
   role_label: string;
   role_color: string;
   badge_id: string;
+  equipped_badge_raw?: string | null;
+  badges?: string[];
   online: boolean;
   karma: number;
   uploads: number;
   installs_received?: number;
   pfp_url?: string | null;
+  created_at?: string;
 }
 
 export interface CommunityRequestItem {
@@ -1328,7 +1342,13 @@ export interface IdentityVaultProfile {
   uid: string;
   handle: string;
   role_label: string;
+  role_color?: string;
   badges: string[];
+  equipped_badge?: string | null;
+  pfp_url?: string | null;
+  karma?: number;
+  uploads?: number;
+  installs_received?: number;
   recovery_key: string;
   vault_layers: string[];
 }
@@ -1343,6 +1363,7 @@ export interface CommunityFeedResponse {
   members: CommunityMember[];
   requests: CommunityRequestItem[];
   identity: IdentityVaultProfile | null;
+  badge_catalog?: BadgeCatalogEntry[];
 }
 
 export type OverlayDisplayMode = "full" | "battery_only" | "pad_only";
@@ -1359,6 +1380,7 @@ export interface OverlayConfig {
   opacity: number;
   scale: number;
   tilt_3d_chassis: boolean;
+  show_rear?: boolean;
   default_position: OverlayPosition;
   per_game_positions: Record<string, OverlayPosition>;
 }
@@ -1377,6 +1399,7 @@ const DEFAULT_PREVIEW_OVERLAY_CONFIG: OverlayConfig = {
   opacity: 0.94,
   scale: 1.0,
   tilt_3d_chassis: true,
+  show_rear: false,
   default_position: { x: 28, y: 28 },
   per_game_positions: {},
 };
@@ -2520,6 +2543,25 @@ export const backend = {
     return structuredClone(previewState);
   },
 
+  async setSlotFinish(slotIndex: number, finishId: string): Promise<AppState> {
+    if (isTauriRuntime()) return callTauri("set_slot_finish", { slotIndex, finishId });
+    previewState = {
+      ...previewState,
+      slots: previewState.slots.map((s) => {
+        if (s.slot_index !== slotIndex) return s;
+        const found = s.available_finishes.find((f) => f.id === finishId);
+        if (!found) return s;
+        return {
+          ...s,
+          finish_id: found.id,
+          image_path: found.front_image,
+          rear_image_path: found.rear_image,
+        };
+      }),
+    };
+    return structuredClone(previewState);
+  },
+
   async cycleDemoScenario(): Promise<AppState> {
     if (isTauriRuntime()) return callTauri("cycle_demo_scenario");
     const nextScenario =
@@ -3383,6 +3425,20 @@ export const backend = {
     if (!msg) throw new Error("Message not found");
     msg.reactions[emoji] = (msg.reactions[emoji] ?? 0) + 1;
     return structuredClone(msg);
+  },
+
+  async communityEquipBadge(badgeId: string | null): Promise<IdentityVaultProfile> {
+    if (isTauriRuntime()) {
+      return callTauri("community_equip_badge", { badgeId });
+    }
+    if (!previewIdentity) {
+      throw new Error("Claim a handle first to equip badges.");
+    }
+    previewIdentity = {
+      ...previewIdentity,
+      equipped_badge: badgeId,
+    };
+    return structuredClone(previewIdentity);
   },
 
   async communityClaimHandle(handle: string): Promise<IdentityVaultProfile> {

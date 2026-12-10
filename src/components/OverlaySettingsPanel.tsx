@@ -9,9 +9,12 @@ import {
   BatteryCharging,
   Layers,
   Move,
+  FlipHorizontal2,
 } from "lucide-react";
 import {
   backend,
+  isTauriRuntime,
+  type ControllerCatalogEntry,
   type OverlayConfig,
   type OverlayDisplayMode,
   type PlayerSlot,
@@ -51,6 +54,7 @@ export function OverlaySettingsPanel({
   onStatusMessage,
 }: OverlaySettingsPanelProps) {
   const [config, setConfig] = useState<OverlayConfig | null>(null);
+  const [catalog, setCatalog] = useState<ControllerCatalogEntry[]>([]);
   const [saving, setSaving] = useState(false);
 
   const livePad = useLiveGamepad(activeSlot?.slot_index ?? 1, true, 32);
@@ -60,8 +64,32 @@ export function OverlaySettingsPanel({
     void backend.getOverlayConfig().then((cfg) => {
       if (active) setConfig(cfg);
     });
+    void backend.getControllerCatalog().then((items) => {
+      if (active) setCatalog(items);
+    });
+
+    if (!isTauriRuntime()) {
+      return () => {
+        active = false;
+      };
+    }
+
+    let unlistenCfg: (() => void) | null = null;
+    void (async () => {
+      try {
+        const { listen } = await import("@tauri-apps/api/event");
+        if (!active) return;
+        unlistenCfg = await listen<OverlayConfig>("overlay-config-updated", (ev) => {
+          if (active && ev.payload) setConfig(ev.payload);
+        });
+      } catch {
+        // Ignore outside Tauri
+      }
+    })();
+
     return () => {
       active = false;
+      unlistenCfg?.();
     };
   }, []);
 
@@ -117,6 +145,27 @@ export function OverlaySettingsPanel({
     }
   };
 
+  const handleSelectFinish = async (finishId: string) => {
+    if (!activeSlot) return;
+    setSaving(true);
+    try {
+      await backend.setSlotFinish(activeSlot.slot_index, finishId);
+      onStatusMessage?.("Updated controller colorway across X20CTL and HUD Overlay.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleQuickAssign = async (item: ControllerCatalogEntry) => {
+    setSaving(true);
+    try {
+      await backend.addControllerToSlot(1, item.id, null, "usb_wired");
+      onStatusMessage?.(`Assigned ${item.name} to Player 1 and synced HUD Overlay.`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   if (!config) {
     return (
       <div className="ps5-card" style={{ padding: 20, opacity: 0.7 }}>
@@ -126,6 +175,11 @@ export function OverlaySettingsPanel({
   }
 
   const savedGames = Object.entries(config.per_game_positions ?? {});
+  const activeFinish =
+    activeSlot?.available_finishes.find((f) => f.id === activeSlot.finish_id) ??
+    activeSlot?.available_finishes[0] ??
+    null;
+  const showRear = Boolean(config.show_rear);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -133,7 +187,7 @@ export function OverlaySettingsPanel({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(0, 1.15fr) minmax(240px, 0.85fr)",
+          gridTemplateColumns: "minmax(0, 1.05fr) minmax(280px, 0.95fr)",
           gap: 16,
           alignItems: "stretch",
         }}
@@ -158,8 +212,9 @@ export function OverlaySettingsPanel({
               </span>
             </div>
             <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "rgba(226,232,240,0.74)" }}>
-              Floats cleanly over borderless games and your desktop. Drag it to any corner
-              and X20CTL automatically remembers a separate screen placement for each game you play.
+              Mirrors your exact active controller, color edition, and rear paddles over borderless
+              games and your desktop. Drag it to any corner and X20CTL remembers a separate screen
+              placement for each game you play.
             </p>
           </div>
 
@@ -218,42 +273,233 @@ export function OverlaySettingsPanel({
           </div>
         </div>
 
-        {/* Live 3D Miniature Preview Stage */}
+        {/* Live 3D Miniature Preview Stage (EXACT Active Controller + Colorway + Rear Paddles) */}
         <div
           style={{
-            background: "radial-gradient(circle at 50% 25%, rgba(56,189,248,0.12), rgba(7,11,20,0.82))",
+            background: "radial-gradient(circle at 50% 25%, rgba(56,189,248,0.12), rgba(7,11,20,0.86))",
             border: "1px solid rgba(255,255,255,0.10)",
             borderRadius: 16,
             padding: "12px 14px",
             display: "flex",
             flexDirection: "column",
-            gap: 8,
+            gap: 10,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 11, color: "rgba(226,232,240,0.72)" }}>
-            <span style={{ fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase" }}>
-              Live 3D Preview
-            </span>
-            <span style={{ color: livePad.connected ? "#34D399" : "#94A3B8" }}>
-              {livePad.connected ? "Move sticks or pull LT / RT" : "Connect controller to test live"}
-            </span>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              fontSize: 11,
+              color: "rgba(226,232,240,0.78)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+              <span style={{ fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+                {activeSlot ? activeSlot.display_name : "Live 3D Preview"}
+              </span>
+              {activeFinish && (
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 4,
+                    padding: "2px 7px",
+                    borderRadius: 999,
+                    background: "rgba(255,255,255,0.08)",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    fontSize: 10,
+                    color: "#E2E8F0",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: "50%",
+                      background: activeFinish.swatch_hex,
+                      border: "1px solid rgba(255,255,255,0.4)",
+                    }}
+                  />
+                  {activeFinish.label}
+                </span>
+              )}
+            </div>
+
+            {activeSlot ? (
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => void applyConfig({ ...config, show_rear: !showRear })}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "3px 8px",
+                  borderRadius: 7,
+                  border: showRear
+                    ? "1px solid rgba(56,189,248,0.65)"
+                    : "1px solid rgba(255,255,255,0.14)",
+                  background: showRear ? "rgba(56,189,248,0.22)" : "rgba(255,255,255,0.06)",
+                  color: "#F8FAFC",
+                  fontSize: 10.5,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                <FlipHorizontal2 size={11} />
+                {showRear ? "Rear Paddles" : "Front 3D"}
+              </button>
+            ) : (
+              <span style={{ color: "#94A3B8" }}>No active controller</span>
+            )}
           </div>
-          <div style={{ opacity: config.opacity }}>
-            <Controller3DMini
-              modelId={activeSlot?.model_id ?? "generic_xinput"}
-              imagePath={activeSlot?.image_path ?? "/controllers/xbox_series_x/front-full.webp"}
-              input={{
-                lx: livePad.lx,
-                ly: livePad.ly,
-                rx: livePad.rx,
-                ry: livePad.ry,
-                lt: livePad.lt,
-                rt: livePad.rt,
-                pressedButtons: livePad.pressedButtons,
+
+          {activeSlot ? (
+            <>
+              <div style={{ opacity: config.opacity }}>
+                <Controller3DMini
+                  modelId={activeSlot.model_id}
+                  imagePath={activeSlot.image_path}
+                  rearImagePath={activeSlot.rear_image_path}
+                  showRear={showRear}
+                  swatchHex={activeFinish?.swatch_hex}
+                  macroSlots={activeSlot.macro_slots}
+                  finishLabel={activeFinish?.label}
+                  input={{
+                    lx: livePad.lx,
+                    ly: livePad.ly,
+                    rx: livePad.rx,
+                    ry: livePad.ry,
+                    lt: livePad.lt,
+                    rt: livePad.rt,
+                    pressedButtons: livePad.pressedButtons,
+                  }}
+                  tilt3d={config.tilt_3d_chassis}
+                />
+              </div>
+
+              {/* Live Color Variant Switcher (syncs immediately to floating HUD Overlay) */}
+              {activeSlot.available_finishes.length > 1 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
+                  {activeSlot.available_finishes.map((fin) => {
+                    const selected = fin.id === activeSlot.finish_id;
+                    return (
+                      <button
+                        key={fin.id}
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleSelectFinish(fin.id)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 5,
+                          padding: "4px 9px",
+                          borderRadius: 999,
+                          border: selected
+                            ? "1px solid rgba(255,255,255,0.75)"
+                            : "1px solid rgba(255,255,255,0.12)",
+                          background: selected
+                            ? "rgba(255,255,255,0.16)"
+                            : "rgba(255,255,255,0.04)",
+                          color: selected ? "#FFFFFF" : "rgba(226,232,240,0.78)",
+                          fontSize: 10.5,
+                          fontWeight: selected ? 700 : 500,
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: "50%",
+                            background: fin.swatch_hex,
+                            border: "1px solid rgba(255,255,255,0.42)",
+                          }}
+                        />
+                        {fin.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  fontSize: 10.5,
+                  color: "rgba(148,163,184,0.88)",
+                }}
+              >
+                <span>
+                  {activeSlot.macro_slots.length > 0
+                    ? `Rear Paddles: ${activeSlot.macro_slots.join(" / ")}`
+                    : "Standard Layout"}
+                </span>
+                <span style={{ color: livePad.connected ? "#34D399" : "#94A3B8" }}>
+                  {livePad.connected ? "Live input active" : "Connect controller to test live"}
+                </span>
+              </div>
+            </>
+          ) : (
+            <div
+              style={{
+                flex: 1,
+                minHeight: 150,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 10,
+                textAlign: "center",
+                padding: "10px 8px",
               }}
-              tilt3d={config.tilt_3d_chassis}
-            />
-          </div>
+            >
+              <Gamepad2 size={28} style={{ color: "#38BDF8", opacity: 0.85 }} />
+              <div style={{ fontSize: 13, fontWeight: 700, color: "#F8FAFC" }}>
+                Pick Your Controller First
+              </div>
+              <div style={{ fontSize: 11.5, color: "rgba(203,213,225,0.72)", maxWidth: 260 }}>
+                The HUD overlay always renders your exact chosen controller and color edition.
+                Quick-assign one below or open the Controller Picker:
+              </div>
+              {catalog.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
+                  {catalog
+                    .filter((c) =>
+                      ["x20_pro", "gamesir_g7_pro_8k", "gamesir_g7_se", "generic_xinput"].includes(
+                        c.id
+                      )
+                    )
+                    .map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickAssign(item)}
+                        style={{
+                          padding: "5px 10px",
+                          borderRadius: 8,
+                          border: "1px solid rgba(56,189,248,0.38)",
+                          background: "rgba(56,189,248,0.12)",
+                          color: "#F8FAFC",
+                          fontSize: 11,
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        + {item.name}
+                      </button>
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
