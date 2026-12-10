@@ -96,7 +96,7 @@ Built around a crisp, controller-first console interface designed for full D-pad
 
 | Category | Transports | Capabilities | OS |
 |---|---|---|---|
-| **Xbox Series / One / 360 &amp; Generic Gamepads** | USB, Xbox Wireless, Bluetooth | Honest XInput / `evdev` detection (zero phantom EasySMX auto-connect), live battery/button telemetry, Smart Diagnostics, Audio Haptics, and PC Mode curves, remaps, and macros | Windows &amp; Linux |
+| **Xbox Series X / S / One / 360 &amp; Generic Gamepads** | USB, Xbox Wireless, Bluetooth | Authentic Xbox Series X studio renders, honest XInput / `evdev` detection, native OS Bluetooth battery (`DEVPKEY_Bluetooth_Battery` / Linux `sysfs`), live 3D HUD overlay, Smart Diagnostics, Audio Haptics, and PC Mode curves, remaps, and macros | Windows &amp; Linux |
 
 ---
 
@@ -136,6 +136,24 @@ Built around a crisp, controller-first console interface designed for full D-pad
         <li><strong>Smart Diagnosis Wizard</strong>: Choose your symptom, confirm safe read-only probes, and get real root-cause findings for USB dropouts, driver conflicts, or drift.</li>
         <li><strong>Disconnect Watchdog</strong>: Zero-idle-CPU flight recorder with Windows USB Selective Suspend auditing to pinpoint mid-game 2.4 GHz / 8000 Hz dropouts.</li>
         <li><strong>Feedback &amp; Controller Scan</strong>: Guided interactive button/trigger scan plus model-specific firmware upgrade/downgrade guidance.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>3D Controller &amp; Battery HUD Overlay</h3>
+      <ul>
+        <li>Draggable always-on-top desktop and in-game HUD widget (<strong>3D Pad + Battery</strong>, <strong>Compact Battery Pill</strong>, or <strong>3D Pad Only</strong>) that remembers a separate screen placement per game.</li>
+        <li>Real-time 3D miniature of your active controller (zero flat SVG) with 3D-projected sculpted concave thumbsticks, hinged <code>LT</code>/<code>RT</code> analog triggers, depressing bumpers, glowing face buttons, and optional 3D chassis tilt.</li>
+        <li>One-click click-through lock for uninterrupted gaming, unlockable anytime from the System-Tray Quick Blade, Control Center, or <strong>Settings &rarr; 3D HUD Overlay</strong>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Multi-Database Game Metadata &amp; Artwork Engine</h3>
+      <ul>
+        <li>Expands game names, genres, icons, clear logos, covers, and wallpapers well beyond the built-in 800-game catalog across <strong>LaunchBox GamesDB</strong> (1-click <code>100,000+</code> local index sync, no API key), <strong>Steam Storefront</strong>, <strong>SteamGridDB</strong>, <strong>TheGamesDB</strong>, <strong>IGDB</strong>, and <strong>EmuMovies</strong> (local Sync folder + API).</li>
+        <li>Unified multi-source artwork pool (up to 24 wallpapers per game) with inline database search directly inside the Dashboard Wallpaper Picker and provider management in <strong>Settings &rarr; Game Databases</strong>.</li>
+        <li>Upgraded multi-layer battery telemetry across GameSir vendor HID (<code>0x12</code> + G7 Pro <code>0x10</code>/<code>A2</code>/<code>E0</code>), EasySMX KeyLinker/KRLY BLE, Bluetooth SIG GATT (<code>0x180F</code>), and Win32/Linux OS Bluetooth PnP.</li>
       </ul>
     </td>
   </tr>
@@ -228,14 +246,14 @@ npm run tauri build
 
 | Crate / Folder | Responsibility |
 |---|---|
-| `crates/x20-protocol` | Controller catalog, EasySMX KeyLinker/KRLY/D10 codecs, GameSir `0x3537` HID bank codecs, Precision Response DSP curves, game scanner, official artwork LRU cache, backups, SHA-256 GitHub updater |
-| `crates/x20-transport` | Cross-platform Windows &amp; Linux hardware transport (BLE GATT, HID / `hidraw`, D10 WinUSB, fast battery reader, LT165 LCD screen flashing) |
+| `crates/x20-protocol` | Controller catalog, EasySMX KeyLinker/KRLY/D10 codecs, GameSir `0x3537` HID bank/battery codecs, Precision Response DSP curves, multi-provider GameDB engine (LaunchBox, SteamGridDB, TheGamesDB, IGDB, EmuMovies), artwork LRU cache, backups, SHA-256 GitHub updater |
+| `crates/x20-transport` | Cross-platform Windows &amp; Linux hardware transport (BLE GATT + SIG Battery `0x180F`, HID / `hidraw`, Win32 `DEVPKEY_Bluetooth_Battery` &amp; Linux `sysfs`, D10 WinUSB, LT165 LCD screen flashing) |
 | `crates/x20-pcmode` | Virtual gamepad engine (`ViGEmBus` / `/dev/uinput`), foreground game auto-switching, macros, keyboard/mouse injection |
 | `crates/x20-haptics` | Offline 4-motor neural audio-to-haptics classifier and 1024-pt FFT audio-reactive RGB engine |
 | `crates/x20-community` | Community Workshop &amp; Public Chat API client (`x20ctl-workshop.aaydamjad.workers.dev`) and local ECDSA identity vault |
 | `crates/x20-agent` | 100% offline Agent XCTL assistant and lighting resolver |
-| `src-tauri` | Tauri v2 desktop host, async command layer, Win32 Task Manager subclass, SMTC/MPRIS media integration, Discord RPC, Disconnect Watchdog, NSIS hooks |
-| `src` &amp; `public` | React 19 + TypeScript Console UI, Horizon &amp; Classic themes, 6-language i18n, Universal iGPU Fast Mode, controller renders |
+| `src-tauri` | Tauri v2 desktop host, async command layer, always-on-top 3D HUD overlay window manager (`overlay.rs`), Win32 Task Manager subclass, SMTC/MPRIS media integration, Discord RPC, Disconnect Watchdog, NSIS hooks |
+| `src` &amp; `public` | React 19 + TypeScript Console UI, Horizon &amp; Classic themes, miniature 3D controller renderer (`Controller3DMini`), Universal iGPU Fast Mode, Xbox Series X / EasySMX / GameSir hardware renders |
 | `packaging` | Linux `install-linux.sh` + `99-x20ctl-controllers.rules` and Windows MSIX packaging scripts |
 
 </details>
