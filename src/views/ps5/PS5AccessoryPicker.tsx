@@ -334,23 +334,30 @@ export function PS5AccessoryPicker({
         ? "usb_wired"
         : "dongle24_g");
 
-  const wallpaperSrc =
-    selectedBrand === null
-      ? hoveredBrand === "gamesir"
-        ? "/brands/gamesir-wallpaper.webp"
-        : hoveredBrand === "generic"
-          ? "/brands/xbox-wallpaper.webp"
-          : "/brands/easysmx-wallpaper.webp"
-      : getModelWallpaperPath(activeModel.id);
+  const activeBrandStage: BrandKey = hoveredBrand ?? "easysmx";
   const modelBgShiftX = 44 + ((selectedIdx * 5) % 14);
   const activeAuraGlow =
     selectedBrand === null
-      ? hoveredBrand === "gamesir"
-        ? "rgba(220, 38, 38, 0.22)"
-        : hoveredBrand === "generic"
-          ? "rgba(16, 185, 129, 0.22)"
-          : "rgba(245, 158, 11, 0.20)"
+      ? activeBrandStage === "gamesir"
+        ? "rgba(220, 38, 38, 0.24)"
+        : activeBrandStage === "generic"
+          ? "rgba(16, 185, 129, 0.24)"
+          : "rgba(245, 158, 11, 0.22)"
       : getModelAuraColor(activeModel.id);
+
+  // Smoothly preserve chosen colorway finish whenever assigning a controller
+  const assignWithSelectedFinish = (
+    conn: ConnectionMode,
+    enterStudio?: boolean
+  ) => {
+    const chosenFinishId = activeFinish?.id ?? null;
+    onAssign(slotIndex, activeModel.id, conn, enterStudio);
+    if (chosenFinishId && chosenFinishId !== "native") {
+      window.setTimeout(() => {
+        void backend.setSlotFinish(slotIndex, chosenFinishId).catch(() => {});
+      }, 120);
+    }
+  };
 
   const content = (
     <motion.div
@@ -369,26 +376,55 @@ export function PS5AccessoryPicker({
         overflow: "hidden",
       }}
     >
-      {/* Per-Controller Wallpaper (Step 2) or High-Visibility PS5 Brand Showcase Wallpaper (Step 1) */}
-      <div
-        key={selectedBrand === null ? `brand-stage-${hoveredBrand ?? "easysmx"}` : `model-wp-${activeModel.id}`}
-        data-testid={
-          selectedBrand === null
-            ? `picker-brand-stage-${hoveredBrand ?? "ambient"}`
-            : `picker-model-wallpaper-${activeModel.id}`
-        }
-        style={{
-          position: "absolute",
-          inset: 0,
-          opacity: selectedBrand === null ? (hoveredBrand ? 0.96 : 0.84) : 0.98,
-          backgroundImage: `url(${wallpaperSrc})`,
-          backgroundSize: "cover",
-          backgroundPosition: selectedBrand === null ? "center" : `${modelBgShiftX}% 50%`,
-          transition: "opacity 220ms ease",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
+      {/* Silky-Smooth Preloaded Multi-Layer Brand Crossfade Stage (Zero Instant Snap!) */}
+      {selectedBrand === null ? (
+        <>
+          {(
+            [
+              { key: "easysmx" as BrandKey, src: "/brands/easysmx-wallpaper.webp" },
+              { key: "gamesir" as BrandKey, src: "/brands/gamesir-wallpaper.webp" },
+              { key: "generic" as BrandKey, src: "/brands/xbox-wallpaper.webp" },
+            ]
+          ).map((layer) => {
+            const visible = activeBrandStage === layer.key;
+            return (
+              <div
+                key={layer.key}
+                data-testid={visible ? `picker-brand-stage-${hoveredBrand ?? "ambient"}` : undefined}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: `url(${layer.src})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  opacity: visible ? (hoveredBrand ? 0.96 : 0.86) : 0,
+                  transform: visible ? "scale(1.0)" : "scale(1.035)",
+                  transition:
+                    "opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  pointerEvents: "none",
+                  zIndex: 0,
+                  willChange: "opacity, transform",
+                }}
+              />
+            );
+          })}
+        </>
+      ) : (
+        <div
+          data-testid={`picker-model-wallpaper-${activeModel.id}`}
+          style={{
+            position: "absolute",
+            inset: 0,
+            opacity: 0.98,
+            backgroundImage: `url(${getModelWallpaperPath(activeModel.id)})`,
+            backgroundSize: "cover",
+            backgroundPosition: `${modelBgShiftX}% 50%`,
+            transition: "background-position 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease",
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
+      )}
       {/* Subtle Brand or Per-Controller Atmospheric Accent Wave */}
       <div
         aria-hidden="true"
@@ -650,8 +686,61 @@ export function PS5AccessoryPicker({
                         }}
                       />
                     ) : (
-                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                        <PlatformMedallion platform="Xbox" size={88} />
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: 10,
+                          filter: "drop-shadow(0 14px 28px rgba(0, 0, 0, 0.68))",
+                        }}
+                      >
+                        {/* Authentic sleek Xbox Sphere emblem (no generic 'Designed for Xbox' stamp) */}
+                        <svg width="78" height="78" viewBox="0 0 100 100" fill="none" aria-label="Xbox Emblem">
+                          <defs>
+                            <radialGradient id="xbSphereBase" cx="38%" cy="30%" r="72%">
+                              <stop offset="0%" stopColor="#22C55E" />
+                              <stop offset="52%" stopColor="#107C10" />
+                              <stop offset="100%" stopColor="#084208" />
+                            </radialGradient>
+                            <linearGradient id="xbSlashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#FFFFFF" />
+                              <stop offset="100%" stopColor="#D1FAE5" />
+                            </linearGradient>
+                          </defs>
+                          <circle cx="50" cy="50" r="46" fill="url(#xbSphereBase)" stroke="rgba(167, 243, 208, 0.45)" strokeWidth="2" />
+                          {/* Top highlight sheen */}
+                          <ellipse cx="42" cy="24" rx="22" ry="11" fill="rgba(255,255,255,0.16)" />
+                          {/* Authentic curved Xbox X slashes */}
+                          <path
+                            d="M27.5 19.5C35.2 21.8 43.2 26.8 50 32.8C56.8 26.8 64.8 21.8 72.5 19.5C66.2 15.1 58.4 12.6 50 12.6C41.6 12.6 33.8 15.1 27.5 19.5Z"
+                            fill="rgba(255,255,255,0.0)"
+                          />
+                          <path
+                            d="M21 27.5C30.5 32.8 39.2 41.4 45.2 50C35.4 60.2 26.6 71.2 22.8 81.2C18.6 76.2 15.4 69.9 14 62.9C17.4 52.8 25.1 42.8 35.8 34.4C29.8 30.8 24.7 28.6 21 27.5Z"
+                            fill="url(#xbSlashGrad)"
+                          />
+                          <path
+                            d="M79 27.5C69.5 32.8 60.8 41.4 54.8 50C64.6 60.2 73.4 71.2 77.2 81.2C81.4 76.2 84.6 69.9 86 62.9C82.6 52.8 74.9 42.8 64.2 34.4C70.2 30.8 75.3 28.6 79 27.5Z"
+                            fill="url(#xbSlashGrad)"
+                          />
+                          <path
+                            d="M28.5 19.8C36.8 23.2 44.3 28.6 50 34.6C55.7 28.6 63.2 23.2 71.5 19.8C74.1 21.5 76.4 23.6 78.4 26C69.2 29.8 59.5 37.8 50 48.2C40.5 37.8 30.8 29.8 21.6 26C23.6 23.6 25.9 21.5 28.5 19.8Z"
+                            fill="url(#xbSlashGrad)"
+                          />
+                        </svg>
+                        <span
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontSize: 16,
+                            fontWeight: 700,
+                            letterSpacing: "0.28em",
+                            color: "#ECFDF5",
+                            paddingLeft: "0.28em",
+                          }}
+                        >
+                          XBOX
+                        </span>
                       </div>
                     )}
                   </motion.div>
@@ -901,7 +990,7 @@ export function PS5AccessoryPicker({
                   <button
                     type="button"
                     data-testid={`ps5-picker-assign-offline-${activeModel.id}`}
-                    onClick={() => onAssign(slotIndex, activeModel.id, preferredConn, false)}
+                    onClick={() => assignWithSelectedFinish(preferredConn, false)}
                     className="ps5-frosted-pill"
                     style={{ height: 48, padding: "0 24px", fontSize: 13.5 }}
                   >
@@ -1122,7 +1211,7 @@ export function PS5AccessoryPicker({
                       <button
                         key={i}
                         type="button"
-                        onClick={() => onAssign(slotIndex, activeModel.id, d.connection, true)}
+                        onClick={() => assignWithSelectedFinish(d.connection, true)}
                         style={{
                           padding: "13px 16px",
                           borderRadius: 16,
@@ -1198,7 +1287,7 @@ export function PS5AccessoryPicker({
                   <button
                     type="button"
                     data-testid="ps5-scan-confirm-assign"
-                    onClick={() => onAssign(slotIndex, activeModel.id, preferredConn, true)}
+                    onClick={() => assignWithSelectedFinish(preferredConn, true)}
                     className="ps5-frosted-pill-primary"
                     style={{ height: 38, padding: "0 18px", fontSize: 12.5, marginLeft: "auto" }}
                   >
