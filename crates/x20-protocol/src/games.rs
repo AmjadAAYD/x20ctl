@@ -1053,9 +1053,9 @@ pub fn resolve_launch_plan(
     }
 
     let path = Path::new(&base);
-    let fname = path
-        .file_name()
-        .and_then(|f| f.to_str())
+    let fname = base
+        .rsplit(['\\', '/'])
+        .next()
         .unwrap_or_default()
         .to_ascii_lowercase();
 
