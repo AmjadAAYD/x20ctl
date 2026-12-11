@@ -176,6 +176,11 @@ jobs:
     needs: [windows, linux]
     runs-on: ubuntu-22.04
     steps:
+      - name: Checkout tagged revision for changelog notes
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
       - name: Download all release artifacts
         uses: actions/download-artifact@v4
         with:
@@ -188,7 +193,7 @@ jobs:
           sha256sum * | sort -k2 > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Create or update GitHub Release (Pre-release for preview/beta/rc, Draft for stable)
+      - name: Create or update GitHub Release with full changelog
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -201,22 +206,44 @@ jobs:
             *-preview*|*-beta*|*-alpha*|*-rc*) IS_PRE=true ;;
           esac
 
-          cat > /tmp/release-notes.md <<'NOTES_EOF'
-          ## X20CTL V0.028 Pre-Release (Rust + Tauri v2)
+          python3 - <<'PY_EOF' > /tmp/release-notes.md
+          import os, re
+          from pathlib import Path
 
-          This pre-release packages the full Rust + Tauri v2 cross-platform rewrite of **X20CTL** for Windows and Linux testing. Existing stable `V0.027` auto-updaters intentionally ignore pre-releases.
+          tag = os.environ["TAG"]
+          clean = tag.lstrip("vV")
+          base_ver = clean.split("-")[0]
+          is_pre = any(k in tag.lower() for k in ("-preview", "-beta", "-alpha", "-rc"))
 
-          ### Highlights
-          - **Native Multi-Brand Support:** EasySMX (KeyLinker BLE, X10 KRLY, D10 WinUSB, X20 Pro 160x80 LCD), GameSir (native VID `0x3537` HID up to 8000 Hz, onboard banks, Home Ring & 4-zone RGB, `GAMESIR:...` share codes, fast battery reader, real Eco Mode), and Xbox / Generic controllers.
-          - **Full Linux Parity:** `/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput` virtual PC Mode, PipeWire/PulseAudio audio haptics, MPRIS media controls, XDG Discord RPC, and `install-linux.sh` udev setup.
-          - **Universal Integrated-GPU Fast Mode:** Auto-detects Intel UHD/HD/Iris and AMD Radeon/Vega laptops for instant clicks and tab switches, with a live override under `Settings -> Appearance & Motion`.
-          - **Diagnostics & Polish:** Guided Smart Diagnosis, Disconnect Watchdog flight recorder, Feedback & interactive Controller Scan, Dashboard game right-click menu, Handle claim prompt, in-app FAQ, Windows 11 Task Manager `Apps` visibility, lean LZMA setup with optional SHA-256-verified ViGEmBus (never HidHide), and 6 full languages (`EN`, `FR`, `DE`, `ES`, `JA`, `AR`).
+          header = (
+              f"## X20CTL V{clean} {'Pre-Release' if is_pre else 'Release'} (Rust + Tauri v2)\n\n"
+              f"This {'pre-release' if is_pre else 'release'} packages the full Rust + Tauri v2 cross-platform rewrite of **X20CTL** for Windows and Linux.\n\n"
+              "### Highlights\n"
+              "- **Native Multi-Brand Support & Official Color Editions:** EasySMX (KeyLinker BLE, X10 KRLY, D10 WinUSB, X20 Pro 160x80 LCD), GameSir (native VID `0x3537` HID up to 8000 Hz, onboard banks, Home Ring & 4-zone RGB, `GAMESIR:...` share codes, fast battery reader, real Eco Mode, plus G7 Pro 8K / G7 Pro / G7 SE / Cyclone 2 / Tarantula Pro 8K colorways), and Xbox / Generic controllers (8 Xbox Series X|S editions including Elite Series 2 with 4 rear paddles).\n"
+              "- **Transparent Always-On-Top 3D Controller & Battery HUD Overlay:** Dedicated transparent desktop and in-game widget with a frosted console glass battery bar, inline scale controls (`65%`-`150%`), saved per-game placement, Bottom Dock **HUD Overlay** switch, and live 3D rendering of your exact chosen controller and color edition.\n"
+              "- **Multi-Source Game Databases, Game-File Discovery & Native Launching:** Scans games directly by game files and across LaunchBox GamesDB (`100,000+` local metadata sync), Steam, SteamGridDB, TheGamesDB, IGDB, and EmuMovies, launching titles natively via Win32 `ShellExecuteW` (with UAC, Riot Vanguard, Roblox, Epic, and Steam support) and Linux `xdg-open`.\n"
+              "- **Accurate Cross-Transport Battery Telemetry & Community Profile:** Multi-endpoint GameSir HID (`0x12` + G7 Pro `0x10`/`0xA2`/`0xE0`), EasySMX KeyLinker (`0x1D`) and X10 KRLY (`0x31`), Bluetooth SIG GATT (`0x180F`/`0x2A19`), OS Bluetooth battery (`DEVPKEY_Bluetooth_Battery` / Linux `sysfs`), plus pure-Rust P-256 Community registration, **My Profile & Badges** live equipping, and `#easysmx`.\n"
+              "- **Full Linux Parity & Universal Integrated-GPU Fast Mode:** `/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput` virtual PC Mode, PipeWire/PulseAudio audio haptics, MPRIS media controls, XDG Discord RPC, `install-linux.sh` udev setup, zero-flash pure-black console wake intro, vivid iGPU-safe Living Atmosphere, Guided Smart Diagnosis, Disconnect Watchdog, Controller Scan, and lean LZMA Windows setup.\n\n"
+          )
 
-          ### Verify Downloads
-          All binaries and installers in this release were compiled from source in GitHub Actions and match the checksums in `SHA256SUMS.txt`.
-          NOTES_EOF
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[V{re.escape(base_ver)}\][^\n]*\n(.*?)(?=^## \[V|\Z)", changelog, flags=re.M | re.S)
+          section = m.group(1).strip() if m else ""
+          if section:
+              body = header + "---\n\n### Full Changelog\n\n" + section + "\n\n"
+          else:
+              body = header
+
+          body += (
+              "---\n\n"
+              "### Verify Downloads\n"
+              "All binaries and installers in this release were compiled from source in GitHub Actions and match the checksums in `SHA256SUMS.txt`.\n"
+          )
+          print(body)
+          PY_EOF
 
           if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GH_REPO" --title "$TITLE" --notes-file /tmp/release-notes.md
             gh release upload "$TAG" dist/* --repo "$GH_REPO" --clobber
           elif [ "$IS_PRE" = "true" ]; then
             gh release create "$TAG" dist/* \
@@ -228,6 +255,6 @@ jobs:
             gh release create "$TAG" dist/* \
               --repo "$GH_REPO" \
               --title "$TITLE" \
-              --generate-notes \
-              --draft
+              --notes-file /tmp/release-notes.md \
+              --latest
           fi
