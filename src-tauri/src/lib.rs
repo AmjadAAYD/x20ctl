@@ -1039,10 +1039,50 @@ async fn add_custom_folder(
 }
 
 #[tauri::command]
-async fn launch_game(launch_uri: String, install_dir: Option<String>) -> Result<String, String> {
-    tauri::async_runtime::spawn_blocking(move || launch_game_entry(&launch_uri, install_dir.as_deref()))
-        .await
-        .map_err(|e| format!("Launch task failed: {e}"))?
+async fn launch_game(
+    store: tauri::State<'_, AppStore>,
+    launch_uri: String,
+    install_dir: Option<String>,
+) -> Result<String, String> {
+    let trimmed = launch_uri.trim().to_string();
+    // Resolve against scanned games so passing a game ID, stale URI, or exe path all launch cleanly
+    let (resolved_uri, resolved_dir) = store
+        .state
+        .lock()
+        .ok()
+        .and_then(|st| {
+            st.games
+                .iter()
+                .find(|g| {
+                    g.id == trimmed
+                        || g.launch_uri.eq_ignore_ascii_case(&trimmed)
+                        || g.exe_path
+                            .as_deref()
+                            .is_some_and(|e| e.eq_ignore_ascii_case(&trimmed))
+                })
+                .map(|g| {
+                    let uri = if !g.launch_uri.trim().is_empty() {
+                        g.launch_uri.clone()
+                    } else if let Some(exe) = g.exe_path.clone().filter(|e| !e.trim().is_empty()) {
+                        exe
+                    } else {
+                        trimmed.clone()
+                    };
+                    let dir = if !g.install_dir.trim().is_empty() {
+                        Some(g.install_dir.clone())
+                    } else {
+                        install_dir.clone()
+                    };
+                    (uri, dir)
+                })
+        })
+        .unwrap_or_else(|| (trimmed, install_dir));
+
+    tauri::async_runtime::spawn_blocking(move || {
+        launch_game_entry(&resolved_uri, resolved_dir.as_deref())
+    })
+    .await
+    .map_err(|e| format!("Launch task failed: {e}"))?
 }
 
 fn reconcile_live_hardware_slots(

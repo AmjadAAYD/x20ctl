@@ -749,10 +749,15 @@ export function DashboardView({
               type="button"
               onClick={() => {
                 if (!selectedGame) return;
+                const target = selectedGame.launch_uri || selectedGame.exe_path || selectedGame.id;
                 void backend
-                  .launchGame(selectedGame.id)
+                  .launchGame(target, selectedGame.install_dir)
                   .then((msg) => setStatusNotice(msg))
-                  .catch(() => setStatusNotice(`Launching ${selectedGame.title} (${setupChoice})`));
+                  .catch((err) =>
+                    setStatusNotice(
+                      err instanceof Error ? err.message : `Failed to launch ${selectedGame.title}`
+                    )
+                  );
               }}
               disabled={!selectedGame}
               className="x20-btn-primary x20-btn-sm"

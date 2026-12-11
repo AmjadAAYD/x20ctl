@@ -677,10 +677,11 @@ export function PS5ThemeShell({
     playCue("enter");
     setSelectedGameId(game.id);
     try {
-      const res = await backend.launchGame(game.id);
+      const target = game.launch_uri || game.exe_path || game.id;
+      const res = await backend.launchGame(target, game.install_dir);
       setActionToast(res);
     } catch (err) {
-      setActionToast(err instanceof Error ? err.message : `Launching ${game.title}`);
+      setActionToast(err instanceof Error ? err.message : `Failed to launch ${game.title}`);
     }
   }
 

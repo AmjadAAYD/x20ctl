@@ -218,12 +218,115 @@ fn is_non_game_exe(name: &str) -> bool {
         "diagnostic",
         "telemetry",
         "overlay",
+        "epicgameslauncher",
+        "steamwebhelper",
+        "ubisoftconnect",
+        "eadesktop",
+        "goggalaxy",
+        "galaxyclient",
+        "battle.net",
+        "hoyoplay",
+        "robloxplayerinstaller",
+        "robloxstudioinstaller",
+        "wallpaperui",
     ] {
         if lower.contains(bad) {
             return true;
         }
     }
-    false
+    matches!(lower.as_str(), "steam.exe" | "upc.exe" | "hyp.exe" | "launcher.exe")
+}
+
+/// Checks whether a folder contains unmistakable real game-engine / runtime files
+/// (Unity, Unreal, Steamworks, EOS, Godot, RPG Maker, Ren'Py, FMOD/Wwise/Bink/DLSS)
+/// so standalone, indie, portable, and manually extracted games are discovered by their
+/// actual game files without picking up desktop utilities or launchers.
+pub fn has_game_engine_signature(dir: &Path) -> bool {
+    fn walk_sig(dir: &Path, depth: usize) -> bool {
+        let Ok(entries) = fs::read_dir(dir) else {
+            return false;
+        };
+        let mut subdirs = Vec::new();
+        for entry in entries.flatten() {
+            let fname = entry.file_name().to_string_lossy().to_ascii_lowercase();
+            let path = entry.path();
+            let Ok(ft) = entry.file_type() else {
+                continue;
+            };
+            if ft.is_file() {
+                if matches!(
+                    fname.as_str(),
+                    "unityplayer.dll"
+                        | "gameassembly.dll"
+                        | "steam_api64.dll"
+                        | "steam_api.dll"
+                        | "eossdk-win64-shipping.dll"
+                        | "eossdk-win32-shipping.dll"
+                        | "bink2w64.dll"
+                        | "binkw32.dll"
+                        | "fmod.dll"
+                        | "fmodstudio.dll"
+                        | "fmodex.dll"
+                        | "crysystem.dll"
+                        | "dstorage.dll"
+                        | "nvngx_dlss.dll"
+                        | "amd_ags_x64.dll"
+                        | "sl.interposer.dll"
+                        | "globalgamemanagers"
+                        | "rpg_core.js"
+                ) || fname.ends_with("-win64-shipping.exe")
+                    || fname.ends_with("-win32-shipping.exe")
+                    || fname.starts_with("gfsdk_")
+                    || fname.starts_with("wwise")
+                {
+                    return true;
+                }
+                if fname.ends_with(".pck") {
+                    if let Ok(meta) = entry.metadata() {
+                        if meta.len() >= 8 * 1024 * 1024 {
+                            return true;
+                        }
+                    }
+                }
+                if fname.ends_with(".pak") {
+                    let in_paks_dir = dir
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .is_some_and(|n| n.eq_ignore_ascii_case("paks"));
+                    if in_paks_dir {
+                        if let Ok(meta) = entry.metadata() {
+                            if meta.len() >= 8 * 1024 * 1024 {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            } else if ft.is_dir() && depth < 3 {
+                if fname.ends_with("_data") || fname == "renpy" || fname == "tagame" {
+                    if path.join("globalgamemanagers").is_file()
+                        || path.join("level0").is_file()
+                        || fname == "renpy"
+                        || fname == "tagame"
+                    {
+                        return true;
+                    }
+                }
+                if !matches!(
+                    fname.as_str(),
+                    "node_modules" | ".git" | "logs" | "saved" | "cache" | "temp" | "tmp" | "__pycache__"
+                ) {
+                    subdirs.push(path);
+                }
+            }
+        }
+        for sub in subdirs {
+            if walk_sig(&sub, depth + 1) {
+                return true;
+            }
+        }
+        false
+    }
+    walk_sig(dir, 0)
 }
 
 /// Finds the primary game executable inside a folder (largest .exe > 300 KB ignoring helpers).
@@ -343,6 +446,8 @@ fn is_skipped_system_root_dir(name: &str) -> bool {
         lower.as_str(),
         "windows"
             | "programdata"
+            | "program files"
+            | "program files (x86)"
             | "users"
             | "perflogs"
             | "recovery"
@@ -397,6 +502,45 @@ fn is_skipped_system_root_dir(name: &str) -> bool {
             | "hoyoplay"
             | "riot games"
             | "ubisoft"
+            | "ea desktop"
+            | "electronic arts"
+            | "gog galaxy"
+            | "battle.net"
+            | "blizzard"
+            | "playnite"
+            | "x20ctl"
+            | "discord"
+            | "spotify"
+            | "adobe"
+            | "autodesk"
+            | "blender foundation"
+            | "jetbrains"
+            | "cursor"
+            | "microsoft vs code"
+            | "python"
+            | "python312"
+            | "python311"
+            | "mozilla firefox"
+            | "opera"
+            | "vmware"
+            | "oracle"
+            | "postgresql"
+            | "mysql"
+            | "xampp"
+            | "msys64"
+            | "mingw64"
+            | "cygwin64"
+            | "anaconda3"
+            | "miniconda3"
+            | "rust"
+            | "cargo"
+            | "study"
+            | "projects"
+            | "work"
+            | "documents"
+            | "pictures"
+            | "videos"
+            | "music"
     )
 }
 
@@ -815,38 +959,271 @@ pub fn add_custom_game_folder(folder_path: &str) -> Result<(), String> {
     Ok(())
 }
 
+fn split_quoted_command(input: &str) -> (String, Option<String>) {
+    let s = input.trim();
+    if let Some(after_quote) = s.strip_prefix('"') {
+        if let Some(end_idx) = after_quote.find('"') {
+            let exe = after_quote[..end_idx].trim().to_string();
+            let rest = after_quote[end_idx + 1..].trim();
+            let params = if rest.is_empty() {
+                None
+            } else {
+                Some(rest.to_string())
+            };
+            return (exe, params);
+        }
+    }
+    (s.to_string(), None)
+}
+
+fn find_riot_client_services_exe() -> Option<PathBuf> {
+    if let Ok(raw) = fs::read_to_string(r"C:\ProgramData\Riot Games\RiotClientInstalls.json") {
+        if let Ok(v) = serde_json::from_str::<serde_json::Value>(&raw) {
+            for key in ["rc_live", "rc_default"] {
+                if let Some(p) = v.get(key).and_then(|x| x.as_str()) {
+                    let pb = PathBuf::from(p.replace('/', "\\"));
+                    if pb.is_file() {
+                        return Some(pb);
+                    }
+                }
+            }
+        }
+    }
+    for drive in ['C', 'D', 'E', 'F'] {
+        let candidate = PathBuf::from(format!(r"{drive}:\Riot Games\Riot Client\RiotClientServices.exe"));
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
+fn riot_product_slug(title_or_path: &str) -> Option<&'static str> {
+    let lower = title_or_path.to_ascii_lowercase();
+    if lower.contains("valorant") {
+        Some("valorant")
+    } else if lower.contains("league of legends") || lower.contains("leagueclient") {
+        Some("league_of_legends")
+    } else if lower.contains("runeterra") || lower.contains("bacon") {
+        Some("bacon")
+    } else if lower.contains("2xko") || lower.contains("lion") {
+        Some("lion")
+    } else {
+        None
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn is_epic_protocol_installed() -> bool {
+    if let Ok(local) = std::env::var("LOCALAPPDATA") {
+        if PathBuf::from(&local)
+            .join("Epic Games")
+            .join("Launcher")
+            .join("EpicGamesLauncher.exe")
+            .is_file()
+        {
+            return true;
+        }
+    }
+    for candidate in [
+        r"C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe",
+        r"C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win32\EpicGamesLauncher.exe",
+        r"C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe",
+    ] {
+        if Path::new(candidate).is_file() {
+            return true;
+        }
+    }
+    false
+}
+
+/// Resolves a raw launch URI / executable path into `(target, optional_args, optional_working_dir)`
+/// so games with mandatory anti-cheat/auth bootstrappers (Riot Vanguard, Roblox Desktop App,
+/// Epic EOS) launch cleanly while all standalone/direct game `.exe` files run directly with
+/// proper working directory and UAC support.
+pub fn resolve_launch_plan(
+    launch_uri: &str,
+    install_dir: Option<&str>,
+) -> (String, Option<String>, Option<String>) {
+    let (base, explicit_args) = split_quoted_command(launch_uri);
+    let lower_base = base.to_ascii_lowercase();
+
+    if base.contains("://") || lower_base.starts_with("shell:") {
+        return (base, explicit_args, None);
+    }
+
+    let path = Path::new(&base);
+    let fname = path
+        .file_name()
+        .and_then(|f| f.to_str())
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+
+    if explicit_args.is_none()
+        && matches!(
+            fname.as_str(),
+            "valorant-win64-shipping.exe" | "valorant.exe" | "league of legends.exe"
+        )
+    {
+        if let (Some(rc), Some(slug)) = (find_riot_client_services_exe(), riot_product_slug(&base)) {
+            let dir = rc.parent().map(|p| p.to_string_lossy().to_string());
+            return (
+                rc.to_string_lossy().to_string(),
+                Some(format!("--launch-product={slug} --launch-patchline=live")),
+                dir,
+            );
+        }
+    }
+
+    if explicit_args.is_none() && fname == "robloxplayerbeta.exe" {
+        let dir = path.parent().map(|p| p.to_string_lossy().to_string());
+        return (base, Some("--app".to_string()), dir);
+    }
+
+    #[cfg(target_os = "windows")]
+    if explicit_args.is_none() && is_epic_protocol_installed() {
+        if fname == "fortniteclient-win64-shipping.exe" || fname == "fortnitelauncher.exe" {
+            return (
+                "com.epicgames.launcher://apps/Fortnite?action=launch&silent=true".to_string(),
+                None,
+                None,
+            );
+        }
+        if fname == "rocketleague.exe" && lower_base.contains("epic games") {
+            return (
+                "com.epicgames.launcher://apps/Sugar?action=launch&silent=true".to_string(),
+                None,
+                None,
+            );
+        }
+    }
+
+    let work_dir = path
+        .parent()
+        .filter(|p| p.is_dir())
+        .map(|p| p.to_string_lossy().to_string())
+        .or_else(|| {
+            install_dir
+                .filter(|d| !d.is_empty() && Path::new(d).is_dir())
+                .map(|d| d.to_string())
+        });
+
+    (base, explicit_args, work_dir)
+}
+
+#[cfg(target_os = "windows")]
+fn win_shell_execute_open(
+    target: &str,
+    params: Option<&str>,
+    work_dir: Option<&str>,
+) -> Result<(), String> {
+    use core::ffi::c_void;
+    use std::os::windows::ffi::OsStrExt;
+
+    #[link(name = "shell32")]
+    extern "system" {
+        fn ShellExecuteW(
+            hwnd: *mut c_void,
+            lp_operation: *const u16,
+            lp_file: *const u16,
+            lp_parameters: *const u16,
+            lp_directory: *const u16,
+            n_show_cmd: i32,
+        ) -> isize;
+    }
+
+    fn to_wide(s: &str) -> Vec<u16> {
+        std::ffi::OsStr::new(s)
+            .encode_wide()
+            .chain(std::iter::once(0))
+            .collect()
+    }
+
+    let verb = to_wide("open");
+    let file = to_wide(target);
+    let params_w = params.map(to_wide);
+    let dir_w = work_dir.map(to_wide);
+
+    const SW_SHOWNORMAL: i32 = 1;
+    let res = unsafe {
+        ShellExecuteW(
+            core::ptr::null_mut(),
+            verb.as_ptr(),
+            file.as_ptr(),
+            params_w
+                .as_ref()
+                .map_or(core::ptr::null(), |v| v.as_ptr()),
+            dir_w.as_ref().map_or(core::ptr::null(), |v| v.as_ptr()),
+            SW_SHOWNORMAL,
+        )
+    };
+    if res > 32 {
+        Ok(())
+    } else {
+        let reason = match res {
+            2 => "File not found",
+            3 => "Path not found",
+            5 => "Access denied",
+            8 => "Out of memory",
+            27 | 31 => "No application registered to open this launch URI",
+            _ => "Windows ShellExecute failed",
+        };
+        Err(format!("{reason} (code {res}) for {target}"))
+    }
+}
+
 pub fn launch_game_entry(launch_uri: &str, install_dir: Option<&str>) -> Result<String, String> {
     let trimmed = launch_uri.trim();
     if trimmed.is_empty() {
         return Err("This title has no local launch path configured.".into());
     }
+    let (target, params, work_dir) = resolve_launch_plan(trimmed, install_dir);
+
     #[cfg(target_os = "windows")]
     {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        let path = Path::new(trimmed);
-        if path.is_file() {
-            let mut cmd = Command::new(path);
-            if let Some(dir) = install_dir.filter(|d| !d.is_empty() && Path::new(d).is_dir()) {
-                cmd.current_dir(dir);
-            } else if let Some(parent) = path.parent() {
-                cmd.current_dir(parent);
-            }
-            cmd.spawn()
-                .map_err(|e| format!("Failed to launch executable: {e}"))?;
-            return Ok(format!("Launched {}", path.file_name().unwrap_or_default().to_string_lossy()));
+        let is_uri = target.contains("://") || target.to_ascii_lowercase().starts_with("shell:");
+        if !is_uri && !Path::new(&target).exists() {
+            return Err(format!("Game file not found: {target}"));
         }
-        Command::new("cmd")
-            .args(["/C", "start", "", trimmed])
-            .creation_flags(CREATE_NO_WINDOW)
-            .spawn()
-            .map_err(|e| format!("Failed to open launch URI: {e}"))?;
-        return Ok(format!("Launching {trimmed}"));
+        win_shell_execute_open(&target, params.as_deref(), work_dir.as_deref())?;
+        let label = if is_uri {
+            target
+        } else {
+            Path::new(&target)
+                .file_name()
+                .map(|f| f.to_string_lossy().to_string())
+                .unwrap_or(target)
+        };
+        Ok(format!("Launched {label}"))
     }
     #[cfg(not(target_os = "windows"))]
     {
-        let _ = install_dir;
-        Ok(format!("Launch requested: {trimmed}"))
+        if target.contains("://") {
+            Command::new("xdg-open")
+                .arg(&target)
+                .spawn()
+                .map_err(|e| format!("Failed to open launch URI: {e}"))?;
+            return Ok(format!("Launching {target}"));
+        }
+        let path = Path::new(&target);
+        if !path.exists() {
+            return Err(format!("Game file not found: {target}"));
+        }
+        let mut cmd = Command::new(path);
+        if let Some(p) = params {
+            for arg in p.split_whitespace() {
+                cmd.arg(arg);
+            }
+        }
+        if let Some(dir) = work_dir {
+            cmd.current_dir(dir);
+        }
+        cmd.spawn()
+            .map_err(|e| format!("Failed to launch executable: {e}"))?;
+        Ok(format!(
+            "Launched {}",
+            path.file_name().unwrap_or_default().to_string_lossy()
+        ))
     }
 }
 
@@ -1226,30 +1603,45 @@ pub fn scan_installed_games(limit: usize) -> Vec<GameEntry> {
         }
     }
 
-    // 2. Epic Games manifests
-    let epic_dir = Path::new(r"C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests");
-    if let Ok(entries) = fs::read_dir(epic_dir) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.extension().and_then(|e| e.to_str()) == Some("item") {
-                if let Ok(content) = fs::read_to_string(&path) {
-                    if let Some((app_name, title, install_dir, launch_rel)) =
-                        parse_epic_manifest_full(&content)
-                    {
-                        let exe = launch_rel
-                            .map(|r| Path::new(&install_dir).join(r))
-                            .filter(|p| p.is_file())
-                            .or_else(|| best_exe_in_dir(Path::new(&install_dir), 4))
-                            .map(|p| p.to_string_lossy().to_string());
-                        let enriched = enrich_with_catalog(
-                            format!("epic-{app_name}"),
-                            title,
-                            "Epic Games",
-                            install_dir,
-                            format!("com.epicgames.launcher://apps/{app_name}?action=launch&silent=true"),
-                            exe,
-                        );
-                        push_unique_game(&mut games, &mut seen_keys, &mut seen_dirs, enriched);
+    // 2. Epic Games manifests (system ProgramData + per-user LocalAppData)
+    let mut epic_manifest_dirs = vec![PathBuf::from(
+        r"C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests",
+    )];
+    if let Ok(local) = std::env::var("LOCALAPPDATA") {
+        epic_manifest_dirs.push(
+            PathBuf::from(&local)
+                .join("EpicGamesLauncher")
+                .join("Data")
+                .join("Manifests"),
+        );
+    }
+    for epic_dir in epic_manifest_dirs {
+        if let Ok(entries) = fs::read_dir(&epic_dir) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.extension().and_then(|e| e.to_str()) == Some("item") {
+                    if let Ok(content) = fs::read_to_string(&path) {
+                        if let Some((app_name, title, install_dir, launch_rel)) =
+                            parse_epic_manifest_full(&content)
+                        {
+                            if !Path::new(&install_dir).is_dir() {
+                                continue;
+                            }
+                            let exe = launch_rel
+                                .map(|r| Path::new(&install_dir).join(r))
+                                .filter(|p| p.is_file())
+                                .or_else(|| best_exe_in_dir(Path::new(&install_dir), 4))
+                                .map(|p| p.to_string_lossy().to_string());
+                            let enriched = enrich_with_catalog(
+                                format!("epic-{app_name}"),
+                                title,
+                                "Epic Games",
+                                install_dir,
+                                format!("com.epicgames.launcher://apps/{app_name}?action=launch&silent=true"),
+                                exe,
+                            );
+                            push_unique_game(&mut games, &mut seen_keys, &mut seen_dirs, enriched);
+                        }
                     }
                 }
             }
@@ -1259,14 +1651,20 @@ pub fn scan_installed_games(limit: usize) -> Vec<GameEntry> {
     // 2b. Riot Games (RiotClientInstalls.json)
     let riot_installs_path = Path::new(r"C:\ProgramData\Riot Games\RiotClientInstalls.json");
     if let Ok(content) = fs::read_to_string(riot_installs_path) {
-        for (title, install_dir, _client_exe) in parse_riot_client_installs(&content) {
+        for (title, install_dir, client_exe) in parse_riot_client_installs(&content) {
             if !install_dir.is_dir() {
                 continue;
             }
             let exe = best_exe_in_dir(&install_dir, 4).map(|p| p.to_string_lossy().to_string());
-            let launch = exe
-                .clone()
-                .unwrap_or_else(|| install_dir.to_string_lossy().to_string());
+            let launch = if let (Some(rc), Some(slug)) = (
+                client_exe.as_deref().filter(|p| Path::new(p).is_file()),
+                riot_product_slug(&title).or_else(|| riot_product_slug(&install_dir.to_string_lossy())),
+            ) {
+                format!("\"{rc}\" --launch-product={slug} --launch-patchline=live")
+            } else {
+                exe.clone()
+                    .unwrap_or_else(|| install_dir.to_string_lossy().to_string())
+            };
             let enriched = enrich_with_catalog(
                 format!("riot-{}", fnv1a_hex(&install_dir.to_string_lossy())),
                 title,
@@ -1428,12 +1826,13 @@ pub fn scan_installed_games(limit: usize) -> Vec<GameEntry> {
                 let candidate = entry.path().join("RobloxPlayerBeta.exe");
                 if candidate.is_file() {
                     let exe_str = candidate.to_string_lossy().to_string();
+                    let launch_str = format!("\"{exe_str}\" --app");
                     let enriched = enrich_with_catalog(
                         format!("roblox-{}", fnv1a_hex(&exe_str)),
                         "Roblox".into(),
                         "Roblox",
                         entry.path().to_string_lossy().to_string(),
-                        exe_str.clone(),
+                        launch_str,
                         Some(exe_str),
                     );
                     push_unique_game(&mut games, &mut seen_keys, &mut seen_dirs, enriched);
@@ -1502,9 +1901,10 @@ pub fn scan_installed_games(limit: usize) -> Vec<GameEntry> {
                         },
                     );
                 }
-            } else if let Some(exe_pb) = best_exe_in_dir(&entry.path(), 2) {
-                // Fallback: catch standalone/cracked folders whose folder name is generic (e.g. "Rockstar_Backup")
+            } else if let Some(exe_pb) = best_exe_in_dir(&entry.path(), 3) {
+                // Fallback 1: catch standalone/cracked folders whose folder name is generic (e.g. "Rockstar_Backup")
                 // by matching the primary .exe stem against known game executables (e.g. GTA5.exe -> Grand Theft Auto V)
+                let mut matched_by_stem = false;
                 if let Some(stem) = exe_pb.file_stem().and_then(|s| s.to_str()) {
                     if let Some(mapped_title) = match_exe_stem_to_catalog_query(stem) {
                         if let Some((matched, _)) = fuzzy_match_game(mapped_title) {
@@ -1529,8 +1929,27 @@ pub fn scan_installed_games(limit: usize) -> Vec<GameEntry> {
                                     logo_data_uri: None,
                                 },
                             );
+                            matched_by_stem = true;
                         }
                     }
+                }
+                // Fallback 2: direct game-file discovery (Unity, Unreal, Steamworks, EOS, Godot, RPG Maker, Ren'Py)
+                if !matched_by_stem && has_game_engine_signature(&entry.path()) {
+                    let exe_str = exe_pb.to_string_lossy().to_string();
+                    let display = if sanitized_dir.len() >= 2 {
+                        sanitized_dir
+                    } else {
+                        dir_name
+                    };
+                    let enriched = enrich_with_catalog(
+                        format!("gamefile-{}", fnv1a_hex(&exe_str)),
+                        display,
+                        "Standalone",
+                        entry.path().to_string_lossy().to_string(),
+                        exe_str.clone(),
+                        Some(exe_str),
+                    );
+                    push_unique_game(&mut games, &mut seen_keys, &mut seen_dirs, enriched);
                 }
             }
         }
@@ -1926,6 +2345,50 @@ mod tests {
         assert!(file_to_data_uri(&logo, 1_500_000).unwrap().starts_with("data:image/png;base64,"));
         assert!(file_to_data_uri(&app.join("corrupt.jpg"), 1_500_000).is_none());
 
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn resolves_launch_plans_for_direct_exes_riot_roblox_and_quoted_args() {
+        let (exe, args, _) = resolve_launch_plan(
+            r#""C:\Riot Games\Riot Client\RiotClientServices.exe" --launch-product=valorant --launch-patchline=live"#,
+            None,
+        );
+        assert!(exe.ends_with("RiotClientServices.exe"));
+        assert_eq!(
+            args.as_deref(),
+            Some("--launch-product=valorant --launch-patchline=live")
+        );
+
+        let (rb_exe, rb_args, _) = resolve_launch_plan(
+            r"C:\Users\test\AppData\Local\Roblox\Versions\version-1\RobloxPlayerBeta.exe",
+            None,
+        );
+        assert!(rb_exe.ends_with("RobloxPlayerBeta.exe"));
+        assert_eq!(rb_args.as_deref(), Some("--app"));
+
+        let (steam_uri, steam_args, _) = resolve_launch_plan("steam://rungameid/730", None);
+        assert_eq!(steam_uri, "steam://rungameid/730");
+        assert!(steam_args.is_none());
+
+        let (direct_exe, direct_args, _) =
+            resolve_launch_plan(r"C:\Games\Hades\Hades.exe", Some(r"C:\Games\Hades"));
+        assert_eq!(direct_exe, r"C:\Games\Hades\Hades.exe");
+        assert!(direct_args.is_none());
+    }
+
+    #[test]
+    fn detects_real_game_engine_files_and_skips_plain_folders() {
+        let base = std::env::temp_dir().join(format!("x20_gamesig_test_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let unity_dir = base.join("HollowKnight");
+        let plain_dir = base.join("RandomNotes");
+        fs::create_dir_all(&unity_dir).unwrap();
+        fs::create_dir_all(&plain_dir).unwrap();
+        fs::write(unity_dir.join("UnityPlayer.dll"), b"MZ").unwrap();
+        fs::write(plain_dir.join("notes.txt"), b"hello").unwrap();
+        assert!(has_game_engine_signature(&unity_dir));
+        assert!(!has_game_engine_signature(&plain_dir));
         let _ = fs::remove_dir_all(&base);
     }
 }
