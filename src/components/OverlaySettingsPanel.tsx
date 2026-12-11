@@ -2,14 +2,11 @@ import { useEffect, useState } from "react";
 import {
   Eye,
   EyeOff,
-  Lock,
-  Unlock,
   RotateCcw,
   Gamepad2,
   BatteryCharging,
   Layers,
   Move,
-  FlipHorizontal2,
 } from "lucide-react";
 import {
   backend,
@@ -34,18 +31,18 @@ const MODE_OPTIONS: Array<{
 }> = [
   {
     id: "full",
-    title: "3D Pad + Battery",
-    desc: "Miniature 3D controller with live sticks, triggers, buttons, and battery bar.",
+    title: "3D Pad + Glass Bar",
+    desc: "Transparent floating 3D controller with the sleek macOS console battery pill bar.",
   },
   {
     id: "battery_only",
-    title: "Battery Pill",
-    desc: "Ultra-compact draggable battery widget for minimal screen footprint.",
+    title: "Glass Battery Bar",
+    desc: "Ultra-compact floating console battery bar for minimal screen footprint.",
   },
   {
     id: "pad_only",
     title: "3D Pad Only",
-    desc: "Floating 3D live input viewer without the battery header strip.",
+    desc: "Pure transparent floating 3D controller with hover-only controls.",
   },
 ];
 
@@ -119,21 +116,6 @@ export function OverlaySettingsPanel({
     }
   };
 
-  const handleToggleLock = async () => {
-    setSaving(true);
-    try {
-      const updated = await backend.toggleOverlayClickThrough();
-      setConfig(updated);
-      onStatusMessage?.(
-        updated.click_through
-          ? "HUD Overlay locked click-through. Unlock anytime here or from the System Tray."
-          : "HUD Overlay unlocked for dragging."
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const handleClearGamePositions = async () => {
     setSaving(true);
     try {
@@ -179,7 +161,6 @@ export function OverlaySettingsPanel({
     activeSlot?.available_finishes.find((f) => f.id === activeSlot.finish_id) ??
     activeSlot?.available_finishes[0] ??
     null;
-  const showRear = Boolean(config.show_rear);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -212,9 +193,9 @@ export function OverlaySettingsPanel({
               </span>
             </div>
             <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "rgba(226,232,240,0.74)" }}>
-              Mirrors your exact active controller, color edition, and rear paddles over borderless
-              games and your desktop. Drag it to any corner and X20CTL remembers a separate screen
-              placement for each game you play.
+              Floats completely transparent over borderless games and your desktop with a compact
+              console glass battery bar. Drag it anywhere, zoom up or down cleanly, and X20CTL
+              remembers a separate screen placement for each game.
             </p>
           </div>
 
@@ -244,39 +225,13 @@ export function OverlaySettingsPanel({
               {config.enabled ? <EyeOff size={15} /> : <Eye size={15} />}
               {config.enabled ? "Hide HUD Overlay" : "Launch HUD Overlay"}
             </button>
-
-            <button
-              type="button"
-              disabled={saving || !config.enabled}
-              onClick={handleToggleLock}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "9px 14px",
-                borderRadius: 10,
-                border: config.click_through
-                  ? "1px solid rgba(251,191,36,0.55)"
-                  : "1px solid rgba(255,255,255,0.12)",
-                background: config.click_through
-                  ? "rgba(245,158,11,0.18)"
-                  : "rgba(255,255,255,0.05)",
-                color: config.enabled ? "#F8FAFC" : "rgba(255,255,255,0.38)",
-                fontWeight: 600,
-                fontSize: 12.5,
-                cursor: config.enabled ? "pointer" : "not-allowed",
-              }}
-            >
-              {config.click_through ? <Lock size={14} /> : <Unlock size={14} />}
-              {config.click_through ? "Click-Through Locked" : "Lock Click-Through"}
-            </button>
           </div>
         </div>
 
-        {/* Live 3D Miniature Preview Stage (EXACT Active Controller + Colorway + Rear Paddles) */}
+        {/* Live 3D Front Preview Stage (EXACT Active Controller + Colorway) */}
         <div
           style={{
-            background: "radial-gradient(circle at 50% 25%, rgba(56,189,248,0.12), rgba(7,11,20,0.86))",
+            background: "radial-gradient(circle at 50% 35%, rgba(56,189,248,0.12), rgba(7,11,20,0.82))",
             border: "1px solid rgba(255,255,255,0.10)",
             borderRadius: 16,
             padding: "12px 14px",
@@ -328,46 +283,19 @@ export function OverlaySettingsPanel({
               )}
             </div>
 
-            {activeSlot ? (
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => void applyConfig({ ...config, show_rear: !showRear })}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 5,
-                  padding: "3px 8px",
-                  borderRadius: 7,
-                  border: showRear
-                    ? "1px solid rgba(56,189,248,0.65)"
-                    : "1px solid rgba(255,255,255,0.14)",
-                  background: showRear ? "rgba(56,189,248,0.22)" : "rgba(255,255,255,0.06)",
-                  color: "#F8FAFC",
-                  fontSize: 10.5,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  flexShrink: 0,
-                }}
-              >
-                <FlipHorizontal2 size={11} />
-                {showRear ? "Rear Paddles" : "Front 3D"}
-              </button>
-            ) : (
-              <span style={{ color: "#94A3B8" }}>No active controller</span>
-            )}
+            <span style={{ color: livePad.connected ? "#34D399" : "#94A3B8", flexShrink: 0 }}>
+              {livePad.connected ? "Live input" : "Front 3D HUD"}
+            </span>
           </div>
 
           {activeSlot ? (
             <>
-              <div style={{ opacity: config.opacity }}>
+              <div style={{ opacity: config.opacity, padding: "4px 6px" }}>
                 <Controller3DMini
                   modelId={activeSlot.model_id}
                   imagePath={activeSlot.image_path}
-                  rearImagePath={activeSlot.rear_image_path}
-                  showRear={showRear}
+                  showRear={false}
                   swatchHex={activeFinish?.swatch_hex}
-                  macroSlots={activeSlot.macro_slots}
                   finishLabel={activeFinish?.label}
                   input={{
                     lx: livePad.lx,
@@ -426,25 +354,6 @@ export function OverlaySettingsPanel({
                   })}
                 </div>
               )}
-
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  fontSize: 10.5,
-                  color: "rgba(148,163,184,0.88)",
-                }}
-              >
-                <span>
-                  {activeSlot.macro_slots.length > 0
-                    ? `Rear Paddles: ${activeSlot.macro_slots.join(" / ")}`
-                    : "Standard Layout"}
-                </span>
-                <span style={{ color: livePad.connected ? "#34D399" : "#94A3B8" }}>
-                  {livePad.connected ? "Live input active" : "Connect controller to test live"}
-                </span>
-              </div>
             </>
           ) : (
             <div
@@ -549,7 +458,7 @@ export function OverlaySettingsPanel({
         </div>
       </div>
 
-      {/* Appearance & Motion Sliders */}
+      {/* Appearance & Scale Sliders */}
       <div
         style={{
           display: "grid",
@@ -596,13 +505,13 @@ export function OverlaySettingsPanel({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 600, color: "#E2E8F0" }}>
-            <span>Widget Size</span>
+            <span>Widget Scale</span>
             <span style={{ color: "#38BDF8" }}>{Math.round(config.scale * 100)}%</span>
           </div>
           <input
             type="range"
-            min={75}
-            max={135}
+            min={65}
+            max={150}
             step={5}
             value={Math.round(config.scale * 100)}
             onChange={(e) =>

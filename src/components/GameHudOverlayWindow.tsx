@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   GripHorizontal,
-  Lock,
-  Unlock,
   Layers,
+  Minus,
+  Plus,
   X,
   Zap,
   Usb,
   Bluetooth,
   Radio,
-  FlipHorizontal2,
   Gamepad2,
 } from "lucide-react";
 import {
@@ -67,7 +66,7 @@ export function GameHudOverlayWindow() {
   const saveTimerRef = useRef<number | null>(null);
   const inFlightRef = useRef(false);
 
-  // Mark document for dedicated borderless HUD overlay styling
+  // Mark document fully transparent so ONLY the frosted macOS/console pill bar & 3D pad appear
   useEffect(() => {
     document.documentElement.classList.add("hud-overlay-doc");
     document.body.classList.add("hud-overlay-doc");
@@ -91,12 +90,11 @@ export function GameHudOverlayWindow() {
     }
   }, []);
 
-  // Load initial snapshot once on boot so hidden window knows config & active slot
   useEffect(() => {
     void refreshSnapshot();
   }, [refreshSnapshot]);
 
-  // Listen for instant config AND controller/colorway slot updates from X20CTL
+  // Listen for instant config AND controller/colorway updates from X20CTL
   useEffect(() => {
     if (!isTauriRuntime()) return;
     let unlistenConfig: (() => void) | null = null;
@@ -187,18 +185,15 @@ export function GameHudOverlayWindow() {
   const config = snapshot?.config;
   const slot = snapshot?.slot ?? null;
   const input = snapshot?.input;
-  const activeGame = snapshot?.active_game ?? null;
-  const clickThrough = Boolean(config?.click_through);
-  const opacity = config?.opacity ?? 0.94;
+  const opacity = config?.opacity ?? 0.96;
   const tilt3d = config?.tilt_3d_chassis ?? true;
-  const showRear = Boolean(config?.show_rear);
 
   const activeFinish =
     slot?.available_finishes.find((f) => f.id === slot.finish_id) ??
     slot?.available_finishes[0] ??
     null;
 
-  // Seamless dual-source input: native Rust XInput first, Web Gamepad API fallback for BT/DInput
+  // Dual-source input: native Rust XInput first, Web Gamepad API fallback for BT/DInput
   const webFallback = !input?.connected ? readWebGamepad(slot?.slot_index ?? 1) : null;
   const padInput = input?.connected
     ? {
@@ -246,7 +241,7 @@ export function GameHudOverlayWindow() {
         : "OFF";
 
   const handleStartDrag = async (e: React.MouseEvent) => {
-    if (clickThrough || e.button !== 0) return;
+    if (e.button !== 0) return;
     if (!isTauriRuntime()) return;
     try {
       const { getCurrentWindow } = await import("@tauri-apps/api/window");
@@ -264,14 +259,10 @@ export function GameHudOverlayWindow() {
     setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
   };
 
-  const handleToggleRear = async () => {
+  const handleStepScale = async (delta: number) => {
     if (!config) return;
-    const updated = await backend.setOverlayConfig({ ...config, show_rear: !config.show_rear });
-    setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
-  };
-
-  const handleLockClickThrough = async () => {
-    const updated = await backend.toggleOverlayClickThrough();
+    const nextScale = Math.max(0.65, Math.min(1.5, Math.round((config.scale + delta) * 20) / 20));
+    const updated = await backend.setOverlayConfig({ ...config, scale: nextScale });
     setSnapshot((prev) => (prev ? { ...prev, config: updated } : prev));
   };
 
@@ -279,58 +270,134 @@ export function GameHudOverlayWindow() {
     await backend.toggleOverlayWindow(false);
   };
 
-  // In Tauri desktop runtime, native Win32 WS_EX_LAYERED handles true window opacity cleanly
-  // without double-dimming or WebView2 compositor corruption.
-  const cssOpacity = isTauriRuntime() ? 1 : opacity;
+  const shortPadName = slot
+    ? slot.display_name.replace(/^EasySMX\s+/i, "").replace(/^GameSir\s+/i, "")
+    : "No Controller";
 
   return (
     <div
-      className={`hud-overlay-shell mode-${mode} ${clickThrough ? "locked" : ""}`}
-      style={{ opacity: cssOpacity }}
+      className={`hud-overlay-shell mode-${mode}`}
+      style={{ opacity }}
     >
-      {/* Hover drag handle & quick controls (automatically hidden while locked click-through) */}
-      {!clickThrough && (
+      {/* Sleek macOS / Console Frosted Pill Bar (ONLY element with glass fill; rest is transparent) */}
+      {mode !== "pad_only" ? (
         <div
-          className="hud-overlay-topbar"
+          className="hud-mac-bar"
           onMouseDown={handleStartDrag}
           title="Drag anywhere on screen. Position is saved per active game."
         >
-          <div className="hud-overlay-drag-pill">
-            <GripHorizontal size={13} />
-            <span className="hud-overlay-game-tag">
-              {activeGame ? activeGame : "Desktop HUD"}
-            </span>
+          <div className="hud-mac-bar-left">
+            <GripHorizontal size={12} className="hud-mac-grip" />
+            {activeFinish && (
+              <span
+                className="hud-overlay-variant-dot"
+                style={{ background: activeFinish.swatch_hex }}
+                title={activeFinish.label}
+              />
+            )}
+            <div className="hud-overlay-ident-copy">
+              <span className="hud-overlay-pad-name">{shortPadName}</span>
+              <span className="hud-overlay-transport-pill">
+                {transport.kind === "bt" ? (
+                  <Bluetooth size={9} />
+                ) : transport.kind === "rf" ? (
+                  <Radio size={9} />
+                ) : (
+                  <Usb size={9} />
+                )}
+                {slot ? (connected ? transport.text : activeFinish?.label ?? "Ready") : "Pick in X20CTL"}
+              </span>
+            </div>
           </div>
 
-          <div
-            className="hud-overlay-actions"
-            onMouseDown={(e) => e.stopPropagation()}
-          >
-            {mode !== "battery_only" && slot && (
+          <div className="hud-mac-bar-right">
+            <div className="hud-overlay-bat-readout" style={{ color: tone }}>
+              {charging && <Zap size={11} className="hud-overlay-bolt" />}
+              <div className="hud-overlay-bat-shell" style={{ borderColor: `${tone}99` }}>
+                <div
+                  className="hud-overlay-bat-fill"
+                  style={{
+                    width: wiredOnly ? "100%" : `${pct ?? 0}%`,
+                    background: tone,
+                  }}
+                />
+              </div>
+              <span className="hud-overlay-bat-pct">{batteryText}</span>
+            </div>
+
+            <div className="hud-mac-divider" />
+
+            <div
+              className="hud-overlay-actions"
+              onMouseDown={(e) => e.stopPropagation()}
+            >
               <button
                 type="button"
-                className={`hud-overlay-icon-btn ${showRear ? "active" : ""}`}
-                onClick={handleToggleRear}
-                title={showRear ? "Show front 3D controls" : "Flip to rear paddles"}
+                className="hud-overlay-icon-btn"
+                onClick={() => void handleStepScale(-0.1)}
+                title="Scale down"
               >
-                <FlipHorizontal2 size={12} />
+                <Minus size={11} />
               </button>
-            )}
+              <button
+                type="button"
+                className="hud-overlay-icon-btn"
+                onClick={() => void handleStepScale(0.1)}
+                title="Scale up"
+              >
+                <Plus size={11} />
+              </button>
+              <button
+                type="button"
+                className="hud-overlay-icon-btn"
+                onClick={handleCycleMode}
+                title={`Switch layout (${mode.replace("_", " ")})`}
+              >
+                <Layers size={11} />
+              </button>
+              <button
+                type="button"
+                className="hud-overlay-icon-btn danger"
+                onClick={handleClose}
+                title="Hide HUD Overlay"
+              >
+                <X size={11} />
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* In Pad-Only mode, show a sleek hover-only floating mini glass pill for drag / zoom / switch / close */
+        <div
+          className="hud-mac-mini-pill"
+          onMouseDown={handleStartDrag}
+          title="Drag anywhere on screen"
+        >
+          <GripHorizontal size={11} className="hud-mac-grip" />
+          <div className="hud-overlay-actions" onMouseDown={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="hud-overlay-icon-btn"
-              onClick={handleCycleMode}
-              title={`Switch layout (${mode.replace("_", " ")})`}
+              onClick={() => void handleStepScale(-0.1)}
+              title="Scale down"
             >
-              <Layers size={12} />
+              <Minus size={10} />
             </button>
             <button
               type="button"
               className="hud-overlay-icon-btn"
-              onClick={handleLockClickThrough}
-              title="Lock click-through for gaming (unlock anytime from X20CTL)"
+              onClick={() => void handleStepScale(0.1)}
+              title="Scale up"
             >
-              {clickThrough ? <Lock size={12} /> : <Unlock size={12} />}
+              <Plus size={10} />
+            </button>
+            <button
+              type="button"
+              className="hud-overlay-icon-btn"
+              onClick={handleCycleMode}
+              title="Switch layout"
+            >
+              <Layers size={10} />
             </button>
             <button
               type="button"
@@ -338,82 +405,21 @@ export function GameHudOverlayWindow() {
               onClick={handleClose}
               title="Hide HUD Overlay"
             >
-              <X size={12} />
+              <X size={10} />
             </button>
           </div>
         </div>
       )}
 
-      {/* Compact Battery Bar (shown in Full and Battery-Only modes) */}
-      {mode !== "pad_only" && (
-        <div
-          className="hud-overlay-battery-strip"
-          onMouseDown={handleStartDrag}
-        >
-          <div className="hud-overlay-pad-ident">
-            {mode === "battery_only" && slot?.image_path && (
-              <img
-                src={slot.image_path}
-                alt=""
-                draggable={false}
-                className="hud-overlay-mini-thumb"
-              />
-            )}
-            <div className="hud-overlay-ident-copy">
-              <span className="hud-overlay-pad-name">
-                {slot?.display_name ?? "No Controller Selected"}
-              </span>
-              <div className="hud-overlay-meta-row">
-                <span className="hud-overlay-transport-pill">
-                  {transport.kind === "bt" ? (
-                    <Bluetooth size={10} />
-                  ) : transport.kind === "rf" ? (
-                    <Radio size={10} />
-                  ) : (
-                    <Usb size={10} />
-                  )}
-                  {slot ? (connected ? transport.text : "Ready") : "Pick in X20CTL"}
-                </span>
-                {activeFinish && (
-                  <span className="hud-overlay-variant-pill">
-                    <span
-                      className="hud-overlay-variant-dot"
-                      style={{ background: activeFinish.swatch_hex }}
-                    />
-                    {activeFinish.label}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="hud-overlay-bat-readout" style={{ color: tone }}>
-            {charging && <Zap size={12} className="hud-overlay-bolt" />}
-            <div className="hud-overlay-bat-shell" style={{ borderColor: `${tone}88` }}>
-              <div
-                className="hud-overlay-bat-fill"
-                style={{
-                  width: wiredOnly ? "100%" : `${pct ?? 0}%`,
-                  background: tone,
-                }}
-              />
-            </div>
-            <span className="hud-overlay-bat-pct">{batteryText}</span>
-          </div>
-        </div>
-      )}
-
-      {/* Miniature 3D Interactive Controller (EXACT chosen model + colorway + rear paddles) */}
+      {/* Pure Transparent Floating Front-Only 3D Interactive Controller */}
       {mode !== "battery_only" && (
         <div className="hud-overlay-pad-stage" onMouseDown={handleStartDrag}>
           {slot ? (
             <Controller3DMini
               modelId={slot.model_id}
               imagePath={slot.image_path}
-              rearImagePath={slot.rear_image_path}
-              showRear={showRear}
+              showRear={false}
               swatchHex={activeFinish?.swatch_hex}
-              macroSlots={slot.macro_slots}
               finishLabel={activeFinish?.label}
               input={padInput}
               tilt3d={tilt3d}
@@ -421,10 +427,10 @@ export function GameHudOverlayWindow() {
             />
           ) : (
             <div className="hud-overlay-empty-pad">
-              <Gamepad2 size={24} style={{ color: "#38BDF8", opacity: 0.85 }} />
+              <Gamepad2 size={22} style={{ color: "#38BDF8" }} />
               <div className="hud-overlay-empty-title">No Controller Selected</div>
               <div className="hud-overlay-empty-sub">
-                Choose any EasySMX, GameSir, or Xbox model in X20CTL to display its live 3D HUD.
+                Pick any controller in X20CTL to show its live 3D HUD.
               </div>
             </div>
           )}

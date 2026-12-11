@@ -28,19 +28,18 @@
         "label": "overlay",
         "title": "X20CTL HUD Overlay",
         "url": "overlay.html",
-        "width": 332,
-        "height": 244,
+        "width": 360,
+        "height": 286,
         "x": 28,
         "y": 28,
         "visible": false,
         "decorations": false,
-        "transparent": false,
+        "transparent": true,
         "alwaysOnTop": true,
         "skipTaskbar": true,
         "resizable": false,
         "focus": false,
-        "shadow": true,
-        "backgroundColor": "#090D16"
+        "shadow": false
       }
     ],
     "security": {

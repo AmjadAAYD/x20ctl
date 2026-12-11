@@ -1035,7 +1035,7 @@ export function Controller3DMini({
         className="ctrl3d-chassis-wrap"
         style={{
           aspectRatio: geom.aspect,
-          transform: `rotateX(${chassisPitchX.toFixed(2)}deg) rotateY(${(showRear ? -chassisRollY : chassisRollY).toFixed(2)}deg)`,
+          transform: `scale(${compact ? 1.12 : 1.04}) rotateX(${chassisPitchX.toFixed(2)}deg) rotateY(${(showRear ? -chassisRollY : chassisRollY).toFixed(2)}deg)`,
         }}
       >
         <img

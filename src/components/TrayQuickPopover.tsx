@@ -92,11 +92,6 @@ export function TrayQuickPopover({
     void backend.toggleOverlayWindow().then((cfg) => setOverlayCfg(cfg)).catch(() => {});
   };
 
-  const handleToggleHudLock = () => {
-    playCue("nav");
-    void backend.toggleOverlayClickThrough().then((cfg) => setOverlayCfg(cfg)).catch(() => {});
-  };
-
   // Full Gamepad & Keyboard focus navigation for Always-On-Top Quick Blade
   // Rows: 0 = Banks (4 cols), 1 = Toggles top (3 cols), 2 = Toggles bottom (3 cols),
   // 3 = RGB slider (1 col), 4 = Vibration slider (1 col), 5 = Footer actions (3 cols)
@@ -514,36 +509,11 @@ export function TrayQuickPopover({
           </div>
           <div style={{ fontSize: 10, color: "rgba(203, 213, 225, 0.68)" }}>
             {overlayCfg?.enabled
-              ? overlayCfg.click_through
-                ? "Active · Click-Through Locked"
-                : "Active · Drag to place per game"
-              : "Floating 3D pad + battery widget"}
+              ? "Active · Drag to place per game"
+              : "Transparent 3D pad + glass battery bar"}
           </div>
         </div>
         <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-          {overlayCfg?.enabled && (
-            <button
-              type="button"
-              data-testid="tray-hud-lock-btn"
-              onClick={handleToggleHudLock}
-              style={{
-                padding: "5px 9px",
-                borderRadius: 8,
-                border: overlayCfg.click_through
-                  ? "1px solid rgba(251, 191, 36, 0.55)"
-                  : "1px solid rgba(255, 255, 255, 0.14)",
-                background: overlayCfg.click_through
-                  ? "rgba(245, 158, 11, 0.22)"
-                  : "rgba(255, 255, 255, 0.06)",
-                color: "#F8FAFC",
-                fontSize: 10.5,
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
-            >
-              {overlayCfg.click_through ? "Unlock" : "Lock"}
-            </button>
-          )}
           <button
             type="button"
             data-testid="tray-hud-toggle-btn"

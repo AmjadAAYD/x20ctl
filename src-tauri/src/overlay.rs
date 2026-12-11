@@ -100,11 +100,11 @@ fn overlay_config_path() -> PathBuf {
 }
 
 pub fn overlay_logical_dimensions(mode: OverlayDisplayMode, scale: f32) -> (f64, f64) {
-    let s = f64::from(scale.clamp(0.75, 1.35));
+    let s = f64::from(scale.clamp(0.65, 1.50));
     let (base_w, base_h) = match mode {
-        OverlayDisplayMode::Full => (332.0, 244.0),
-        OverlayDisplayMode::BatteryOnly => (240.0, 76.0),
-        OverlayDisplayMode::PadOnly => (316.0, 210.0),
+        OverlayDisplayMode::Full => (360.0, 286.0),
+        OverlayDisplayMode::BatteryOnly => (284.0, 58.0),
+        OverlayDisplayMode::PadOnly => (348.0, 238.0),
     };
     ((base_w * s).round(), (base_h * s).round())
 }
@@ -114,12 +114,10 @@ mod win_overlay_style {
     use core::ffi::c_void;
 
     const GWL_EXSTYLE: i32 = -20;
-    const WS_EX_LAYERED: isize = 0x0008_0000;
     const WS_EX_TRANSPARENT: isize = 0x0000_0020;
     const WS_EX_TOOLWINDOW: isize = 0x0000_0080;
     const WS_EX_NOACTIVATE: isize = 0x0800_0000;
     const WS_EX_TOPMOST: isize = 0x0000_0008;
-    const LWA_ALPHA: u32 = 0x0000_0002;
     const HWND_TOPMOST: *mut c_void = (-1isize) as *mut c_void;
     const SWP_NOMOVE: u32 = 0x0002;
     const SWP_NOSIZE: u32 = 0x0001;
@@ -130,7 +128,6 @@ mod win_overlay_style {
     extern "system" {
         fn GetWindowLongPtrW(hwnd: *mut c_void, n_index: i32) -> isize;
         fn SetWindowLongPtrW(hwnd: *mut c_void, n_index: i32, dw_new_long: isize) -> isize;
-        fn SetLayeredWindowAttributes(hwnd: *mut c_void, cr_key: u32, b_alpha: u8, dw_flags: u32) -> i32;
         fn SetWindowPos(
             hwnd: *mut c_void,
             hwnd_insert_after: *mut c_void,
@@ -142,41 +139,19 @@ mod win_overlay_style {
         ) -> i32;
     }
 
-    #[link(name = "dwmapi")]
-    extern "system" {
-        fn DwmSetWindowAttribute(
-            hwnd: *mut c_void,
-            dw_attribute: u32,
-            pv_attribute: *const c_void,
-            cb_attribute: u32,
-        ) -> i32;
-    }
-
-    pub fn apply(hwnd: *mut c_void, opacity: f32, click_through: bool) {
+    /// Keeps the pre-declared transparent overlay floating topmost and taskbar-free without
+    /// overriding DirectComposition per-pixel alpha via `SetLayeredWindowAttributes`.
+    pub fn apply(hwnd: *mut c_void) {
         if hwnd.is_null() {
             return;
         }
         unsafe {
             let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
-            let mut next_ex = ex | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
-            if click_through {
-                next_ex |= WS_EX_NOACTIVATE | WS_EX_TRANSPARENT;
-            } else {
-                next_ex &= !(WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
-            }
+            let next_ex = (ex | WS_EX_TOOLWINDOW | WS_EX_TOPMOST)
+                & !(WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
             if next_ex != ex {
                 SetWindowLongPtrW(hwnd, GWL_EXSTYLE, next_ex);
             }
-            let alpha = (opacity.clamp(0.45, 1.0) * 255.0).round() as u8;
-            let _ = SetLayeredWindowAttributes(hwnd, 0, alpha, LWA_ALPHA);
-            // Windows 11 crisp rounded corners: DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2
-            let round_pref: u32 = 2;
-            let _ = DwmSetWindowAttribute(
-                hwnd,
-                33,
-                (&round_pref as *const u32).cast::<c_void>(),
-                core::mem::size_of::<u32>() as u32,
-            );
             let _ = SetWindowPos(
                 hwnd,
                 HWND_TOPMOST,
@@ -197,7 +172,9 @@ impl OverlayManager {
             .and_then(|raw| serde_json::from_str::<OverlayConfig>(&raw).ok())
             .unwrap_or_default();
         cfg.opacity = cfg.opacity.clamp(0.45, 1.0);
-        cfg.scale = cfg.scale.clamp(0.75, 1.35);
+        cfg.scale = cfg.scale.clamp(0.65, 1.50);
+        cfg.click_through = false;
+        cfg.show_rear = false;
         Self {
             config: Mutex::new(cfg),
             active_game: Mutex::new(None),
@@ -223,7 +200,9 @@ impl OverlayManager {
 
     pub fn update_config(&self, app: &AppHandle, mut next: OverlayConfig) -> OverlayConfig {
         next.opacity = next.opacity.clamp(0.45, 1.0);
-        next.scale = next.scale.clamp(0.75, 1.35);
+        next.scale = next.scale.clamp(0.65, 1.50);
+        next.click_through = false;
+        next.show_rear = false;
         if let Ok(mut guard) = self.config.lock() {
             *guard = next.clone();
         }
@@ -249,7 +228,7 @@ impl OverlayManager {
 
     pub fn toggle_click_through(&self, app: &AppHandle) -> OverlayConfig {
         let mut next = self.get_config();
-        next.click_through = !next.click_through;
+        next.click_through = false;
         self.update_config(app, next)
     }
 
@@ -423,16 +402,12 @@ pub fn apply_overlay_window_state(
     let _ = win.set_size(PhysicalSize::new(phys_w, phys_h));
     let _ = win.set_position(PhysicalPosition::new(target_pos.x, target_pos.y));
     let _ = win.set_always_on_top(true);
-    let _ = win.set_ignore_cursor_events(cfg.click_through);
+    let _ = win.set_ignore_cursor_events(false);
     let _ = win.show();
 
     #[cfg(target_os = "windows")]
     if let Ok(hwnd) = win.hwnd() {
-        win_overlay_style::apply(
-            hwnd.0 as *mut core::ffi::c_void,
-            cfg.opacity,
-            cfg.click_through,
-        );
+        win_overlay_style::apply(hwnd.0 as *mut core::ffi::c_void);
     }
 }
 
@@ -448,6 +423,6 @@ mod tests {
         assert!(fw > bw && fh > bh);
         assert!(pw > bw && ph > bh);
         let (clamped_w, _) = overlay_logical_dimensions(OverlayDisplayMode::Full, 5.0);
-        assert_eq!(clamped_w, (332.0_f64 * 1.35).round());
+        assert_eq!(clamped_w, (360.0_f64 * 1.50).round());
     }
 }

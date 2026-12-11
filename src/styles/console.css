@@ -1628,7 +1628,7 @@ body.hud-overlay-doc #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #090D16 !important;
+  background: transparent !important;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1637,134 +1637,137 @@ body.hud-overlay-doc #root {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: 6px 8px 8px;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #0E1420 0%, #070B13 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 4px 6px 4px;
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
   color: #F8FAFC;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  transition: border-color 140ms ease, background 140ms ease;
 }
 
-.hud-overlay-shell.mode-pad_only {
-  background: linear-gradient(155deg, #0B101A 0%, #060910 100%);
-  border-color: rgba(255, 255, 255, 0.11);
-}
-
-.hud-overlay-shell.locked {
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.hud-overlay-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  cursor: grab;
-  padding: 1px 2px;
-  opacity: 0.72;
-  transition: opacity 120ms ease;
-}
-
-.hud-overlay-shell:hover .hud-overlay-topbar {
-  opacity: 1;
-}
-
-.hud-overlay-topbar:active {
-  cursor: grabbing;
-}
-
-.hud-overlay-drag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-  color: rgba(203, 213, 225, 0.82);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.hud-overlay-game-tag {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 170px;
-}
-
-.hud-overlay-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.hud-overlay-icon-btn {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.07);
-  color: #E2E8F0;
-  display: inline-flex;
-  align-items: center;
+.hud-overlay-shell.mode-battery_only {
   justify-content: center;
-  padding: 0;
-  cursor: pointer;
+  padding: 4px 6px;
 }
 
-.hud-overlay-icon-btn:hover,
-.hud-overlay-icon-btn.active {
-  background: rgba(56, 189, 248, 0.24);
-  border-color: rgba(56, 189, 248, 0.55);
-  color: #FFFFFF;
-}
-
-.hud-overlay-icon-btn.danger:hover {
-  background: rgba(239, 68, 68, 0.28);
-  border-color: rgba(239, 68, 68, 0.55);
-}
-
-.hud-overlay-battery-strip {
+/* Sleek macOS / Console Frosted Pill Bar (ONLY glass surface; controller area stays transparent) */
+.hud-mac-bar {
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 8px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 10px 6px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.88) 0%, rgba(11, 15, 24, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.48);
   cursor: grab;
+  flex-shrink: 0;
 }
 
-.hud-overlay-shell.locked .hud-overlay-battery-strip,
-.hud-overlay-shell.locked .hud-overlay-pad-stage {
-  cursor: default;
+.hud-mac-bar:active,
+.hud-mac-mini-pill:active,
+.hud-overlay-pad-stage:active {
+  cursor: grabbing;
 }
 
-.hud-overlay-pad-ident {
+.hud-mac-bar-left {
   display: flex;
   align-items: center;
   gap: 7px;
   min-width: 0;
 }
 
-.hud-overlay-mini-thumb {
-  width: 30px;
-  height: 22px;
-  object-fit: contain;
+.hud-mac-bar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   flex-shrink: 0;
+}
+
+.hud-mac-grip {
+  color: rgba(203, 213, 225, 0.56);
+  flex-shrink: 0;
+}
+
+.hud-mac-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+/* Hover-only floating macOS control pill in 3D-Pad-Only mode */
+.hud-mac-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.86) 0%, rgba(11, 15, 24, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  opacity: 0.18;
+  transition: opacity 160ms ease;
+  flex-shrink: 0;
+}
+
+.hud-overlay-shell:hover .hud-mac-mini-pill {
+  opacity: 1;
+}
+
+.hud-overlay-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.hud-overlay-icon-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.hud-overlay-icon-btn:hover,
+.hud-overlay-icon-btn.active {
+  background: rgba(56, 189, 248, 0.26);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #FFFFFF;
+}
+
+.hud-overlay-icon-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.34);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #FFFFFF;
 }
 
 .hud-overlay-ident-copy {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 1px;
+  gap: 0;
+  line-height: 1.15;
 }
 
 .hud-overlay-pad-name {
@@ -1774,45 +1777,29 @@ body.hud-overlay-doc #root {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 148px;
-}
-
-.hud-overlay-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
+  max-width: 122px;
 }
 
 .hud-overlay-transport-pill {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: rgba(148, 163, 184, 0.92);
-  flex-shrink: 0;
-}
-
-.hud-overlay-variant-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   font-size: 9px;
   font-weight: 600;
-  color: rgba(226, 232, 240, 0.84);
+  color: rgba(148, 163, 184, 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 96px;
+  max-width: 118px;
 }
 
 .hud-overlay-variant-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
 }
 
 .hud-overlay-empty-pad {
@@ -1822,8 +1809,12 @@ body.hud-overlay-doc #root {
   justify-content: center;
   gap: 5px;
   text-align: center;
-  padding: 12px 14px;
-  color: rgba(203, 213, 225, 0.76);
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(12, 16, 26, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  color: rgba(203, 213, 225, 0.84);
 }
 
 .hud-overlay-empty-title {
@@ -1835,7 +1826,7 @@ body.hud-overlay-doc #root {
 .hud-overlay-empty-sub {
   font-size: 10px;
   line-height: 1.35;
-  max-width: 220px;
+  max-width: 210px;
 }
 
 .hud-overlay-bat-readout {
@@ -1850,9 +1841,9 @@ body.hud-overlay-doc #root {
 }
 
 .hud-overlay-bat-shell {
-  width: 26px;
-  height: 11px;
-  border-radius: 4px;
+  width: 24px;
+  height: 10px;
+  border-radius: 3.5px;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   padding: 1.5px;
   box-sizing: border-box;
@@ -1864,7 +1855,7 @@ body.hud-overlay-doc #root {
   content: "";
   position: absolute;
   right: -3.5px;
-  top: 2.5px;
+  top: 2px;
   width: 2px;
   height: 4px;
   border-radius: 0 1px 1px 0;
@@ -1879,38 +1870,45 @@ body.hud-overlay-doc #root {
 }
 
 .hud-overlay-bat-pct {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.02em;
-  min-width: 28px;
+  min-width: 26px;
   text-align: right;
 }
 
 .hud-overlay-pad-stage {
   flex: 1;
+  width: 100%;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: grab;
+  background: transparent !important;
+  overflow: visible;
 }
 
 /* Miniature 3D Interactive Controller Widget */
 .ctrl3d-stage {
   width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  perspective: 680px;
+  justify-content: center;
+  gap: 2px;
+  perspective: 720px;
 }
 
 .ctrl3d-shoulder-rail {
-  width: 90%;
+  width: 82%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  position: relative;
+  z-index: 2;
 }
 
 .ctrl3d-shoulder-group {
@@ -1922,16 +1920,16 @@ body.hud-overlay-doc #root {
 .ctrl3d-trigger {
   position: relative;
   width: 56px;
-  height: 15px;
-  border-radius: 5px 5px 7px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, #1E293B 0%, #0B101A 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 6px rgba(0, 0, 0, 0.5);
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(24, 32, 46, 0.88) 0%, rgba(10, 14, 22, 0.9) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 10px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 5px;
+  padding: 0 6px;
   box-sizing: border-box;
   transform-origin: top center;
   transition: border-color 80ms ease;
@@ -1939,20 +1937,20 @@ body.hud-overlay-doc #root {
 
 .ctrl3d-trigger.active {
   border-color: var(--ctrl3d-accent, #38BDF8);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--ctrl3d-accent, #38BDF8) 55%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ctrl3d-accent, #38BDF8) 60%, transparent);
 }
 
 .ctrl3d-trigger-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), var(--ctrl3d-accent, #38BDF8));
-  opacity: 0.72;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), var(--ctrl3d-accent, #38BDF8));
+  opacity: 0.78;
   pointer-events: none;
 }
 
 .ctrl3d-trigger-fill.right {
   inset: 0 0 0 auto;
-  background: linear-gradient(270deg, rgba(244, 63, 94, 0.25), var(--ctrl3d-accent, #38BDF8));
+  background: linear-gradient(270deg, rgba(244, 63, 94, 0.28), var(--ctrl3d-accent, #38BDF8));
 }
 
 .ctrl3d-shoulder-label,
@@ -1963,23 +1961,23 @@ body.hud-overlay-doc #root {
   font-weight: 800;
   letter-spacing: 0.04em;
   color: #F8FAFC;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .ctrl3d-bumper {
-  height: 15px;
-  padding: 0 7px;
-  border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, #334155 0%, #111827 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 4px rgba(0, 0, 0, 0.45);
+  height: 16px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(36, 46, 64, 0.88) 0%, rgba(14, 19, 30, 0.9) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 3px 8px rgba(0, 0, 0, 0.45);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  color: #CBD5E1;
+  color: #E2E8F0;
   transition: transform 60ms ease, background 60ms ease, border-color 60ms ease;
 }
 
@@ -1993,15 +1991,16 @@ body.hud-overlay-doc #root {
 
 .ctrl3d-chassis-wrap {
   position: relative;
-  width: min(100%, 260px);
-  max-height: 156px;
+  width: min(100%, 310px);
+  max-height: 205px;
   transform-style: preserve-3d;
   transition: transform 65ms linear;
 }
 
 .ctrl3d-stage.compact .ctrl3d-chassis-wrap {
-  width: min(100%, 238px);
-  max-height: 142px;
+  width: 96%;
+  max-width: 100%;
+  max-height: calc(100% - 18px);
 }
 
 .ctrl3d-body-img {
@@ -2010,7 +2009,7 @@ body.hud-overlay-doc #root {
   width: 100%;
   height: 100%;
   object-fit: fill;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.58));
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
   pointer-events: none;
 }
 

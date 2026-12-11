@@ -317,11 +317,7 @@ export function PS5ControlCenter({
                   {
                     id: "hud",
                     label: "3D HUD Overlay",
-                    sub: hudConfig?.enabled
-                      ? hudConfig.click_through
-                        ? "Locked · On Top"
-                        : "Floating · Drag"
-                      : "Pad + Battery",
+                    sub: hudConfig?.enabled ? "Floating · Drag" : "Pad + Battery",
                     active: Boolean(hudConfig?.enabled),
                     onClick: () => {
                       playCue("enter");
