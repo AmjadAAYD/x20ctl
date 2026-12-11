@@ -14,12 +14,12 @@
 <details>
 <summary><strong>Latest V0.028 Pre-Release Highlights &amp; Build Verification</strong></summary>
 
-- **Always-On-Top 3D Controller &amp; Battery HUD Overlay:** Dedicated borderless desktop and in-game widget (`overlay.html`) with native Win32 layered opacity, saved per-game screen placement, one-click click-through lock, Bottom Dock **HUD Overlay** toggle, **Front / Rear Paddle Flip**, and real-time 3D rendering of your exact chosen controller and color edition.
+- **Always-On-Top Transparent 3D Controller &amp; Battery HUD Overlay:** Dedicated transparent desktop and in-game widget (`overlay.html`) with a frosted console glass pill bar, inline scale controls (`65%`-`150%`), saved per-game screen placement, Bottom Dock **HUD Overlay** toggle, and a zoomed-in real-time 3D rendering of your exact chosen controller and color edition.
 - **Full Color Editions, Rear Paddles &amp; Official Brand Selector:** Smooth crossfade brand picker with an official-style Xbox Sphere emblem and complete front/rear color editions across EasySMX, GameSir (`G7 Pro 8K`, `G7 Pro`, `G7 SE`, `Cyclone 2`, `Tarantula Pro 8K`), and Xbox Series X|S (`Carbon Black`, `Robot White`, `Pulse Red`, `Shock Blue`, `Electric Volt`, `Velocity Green`, `Astral Purple`, `Elite Series 2` with 4 rear paddles `P1`-`P4`).
 - **Community Profile, Live Badge Equip &amp; `#easysmx` Channel:** Pure-Rust NIST P-256 (`secp256r1`) ECDSA registration with SHA-256 proof-of-work so every new member appears live in Cloudflare D1 Members, plus a **My Profile &amp; Badges** modal for viewing owned badges, equipping/unequipping badges live, and chatting in `#easysmx` and `#gamesir`.
 - **Multi-Source Game Metadata &amp; Artwork Database:** Scans names, genres, icons, clear logos, covers, and wallpapers across **LaunchBox GamesDB** (one-click `100,000+` local metadata sync, no API key), **Steam Storefront**, **SteamGridDB**, **TheGamesDB**, **IGDB**, and **EmuMovies** (local Sync folder and API).
 - **Upgraded Controller Battery Telemetry:** Accurate multi-endpoint GameSir HID (`0x12` + G7 Pro `0x10`/`0xA2`/`0xE0`), non-RGB-safe EasySMX KeyLinker (`0x1D`) and X10 KRLY (`0x31`) polling, Bluetooth SIG GATT Battery Service (`0x180F`/`0x2A19`), and native OS Bluetooth battery (`DEVPKEY_Bluetooth_Battery` on Windows, `/sys/class/power_supply` on Linux).
-- **Verify &amp; Build From Source:** `cargo test --workspace` (147 unit tests) and `npm ci && npm run build` (`tsc && vite build`). Full source instructions in [`README.plain.md`](README.plain.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Verify &amp; Build From Source:** `cargo test --workspace` (149 unit tests) and `npm ci && npm run build` (`tsc && vite build`). Full source instructions in [`README.plain.md`](README.plain.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 </details>
 
