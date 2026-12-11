@@ -1,8 +1,8 @@
 # Changelog
 
-## [V0.028] - Unreleased (Pre-Release)
+## [V0.028] - 2026-12-11
 
-Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on one lean native codebase. Introduces native GameSir HID support (`VID 0x3537`), a draggable always-on-top 3D Controller and Battery HUD Overlay with per-game saved placement, a multi-provider Game Metadata and Artwork Database engine (LaunchBox GamesDB, SteamGridDB, TheGamesDB, IGDB, EmuMovies), accurate cross-transport battery telemetry across GameSir, EasySMX, and Xbox controllers, the Horizon Console-OS shell, global Guide-button daemon, Quick Tray Blade, Discord Rich Presence, Smart Diagnosis, Disconnect Watchdog, and Integrated-GPU Fast Mode. The legacy `.NET 10` codebase from `V0.027` remains archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
+Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on one lean native codebase. Introduces native GameSir HID support (`VID 0x3537`), a transparent always-on-top 3D Controller and Battery HUD Overlay with a frosted console glass pill bar and per-game saved placement, a multi-provider Game Metadata and Artwork Database engine (LaunchBox GamesDB, SteamGridDB, TheGamesDB, IGDB, EmuMovies) with direct game-file scanning and native Win32 `ShellExecuteW` launching, accurate cross-transport battery telemetry across GameSir, EasySMX, and Xbox controllers, full GameSir and Xbox colorway editions with rear paddles, live ECDSA P-256 Community profile registration and badge equipping, the Horizon Console-OS shell, global Guide-button daemon, Quick Tray Blade, Discord Rich Presence, Smart Diagnosis, Disconnect Watchdog, and Integrated-GPU Fast Mode. The legacy `.NET 10` codebase from `V0.027` remains archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
 
 ### Added
 
@@ -79,6 +79,10 @@ Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on o
 
 ### Fixed
 
+- **Native Game Launching & Direct Game-File Discovery (`crates/x20-protocol/src/games.rs`).**
+  - Fixed dashboard **Play** buttons passing `game.id` instead of `launch_uri` and `install_dir`, and added backend resolution so launching by game ID, URI, or executable path always resolves the real target.
+  - Replaced `cmd /C start` and raw `Command::new` spawns with native Win32 `ShellExecuteW` (handling UAC elevation for games like Genshin Impact, preserving `&` and `?` in Epic/Steam protocol URIs, passing `--launch-product=...` via `RiotClientServices.exe` for Riot Vanguard titles, and passing `--app` for Roblox Desktop Player) plus real Linux `xdg-open` and direct binary spawning.
+  - Added direct game-engine file detection (`has_game_engine_signature`: Unity, Unreal `Content/Paks`, Steamworks, EOS, Godot, RPG Maker, Ren'Py, FMOD/Wwise/Bink/DLSS) so standalone, portable, and indie titles are discovered directly from their game files without picking up launchers or desktop utilities.
 - **GameSir Battery Reporting (`0x12`, G7 Pro `0x10`/`0xA2`/`0xE0`, Dual-Endpoint HID & Wired Models).**
   - Fixed GameSir Report `0x12` byte `36` being mis-scaled (`<= 5` multiplied by 20) even though firmware already reports a direct `0`-`100` integer percentage (which previously turned `1%`-`5%` into `20%`-`100%`).
   - Added strict rejection of all-zero placeholder `0x12` frames emitted by silent secondary `0xFFF0` collections and idle wireless dongles, and updated `poll_gamesir_telemetry_fast` to enumerate and probe every `VID 0x3537` vendor HID interface (`usage_page >= 0xFF00`, prioritizing `0xFFF0`) with a fresh `0x0F 0xF2 0x00` heartbeat right before reading.

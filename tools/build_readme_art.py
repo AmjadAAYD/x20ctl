@@ -2,7 +2,7 @@
 in assets/readme/bg/ and update README.md with seamless zero-seam stitching.
 
 Usage:
-    python tools/build_readme_art.py --tag v0.028-preview.1
+    python tools/build_readme_art.py --tag v0.028
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ GAMESIR_XBOX_LINEUP = [
     ("Cyclone 2", CTRL_DIR / "gamesir_cyclone_2/front-full.webp", "TMR + RGB", GS_CRIMSON, True),
     ("Tarantula 8K", CTRL_DIR / "gamesir_tarantula_pro_8k/front-full.webp", "9-Btn 8K", GS_CRIMSON, True),
     ("G7 SE", CTRL_DIR / "gamesir_g7_se/front-full.webp", "3-Bank HID", GS_CRIMSON, True),
-    ("Xbox / Generic", None, "XInput / evdev", XBOX_GREEN, True),
+    ("Xbox / Generic", CTRL_DIR / "xbox_series_x/front-full.webp", "XInput / evdev", XBOX_GREEN, True),
 ]
 
 
@@ -1560,7 +1560,7 @@ def generate_all(tag: str) -> None:
     # Write stitched PlayStation-style README.md
     badges_bar = (
         '<p align="center">\n'
-        '  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/v/release/AmjadAAYD/x20ctl?include_prereleases&style=flat-square&color=2563EB&label=Release" alt="Latest release"></a>\n'
+        '  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/v/release/AmjadAAYD/x20ctl?style=flat-square&color=2563EB&label=Release" alt="Latest release"></a>\n'
         '  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/downloads/AmjadAAYD/x20ctl/total?style=flat-square&color=16A34A&label=Downloads" alt="Total downloads"></a>\n'
         '  <a href="https://github.com/AmjadAAYD/x20ctl/stargazers"><img src="https://img.shields.io/github/stars/AmjadAAYD/x20ctl?style=flat-square&color=F59E0B&label=Stars" alt="GitHub stars"></a>\n'
         '  <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-Rust%20%2B%20Tauri%20v2-0F172A?style=flat-square" alt="Windows and Linux Rust Tauri v2">\n'
@@ -1571,6 +1571,17 @@ def generate_all(tag: str) -> None:
         "</p>\n\n"
     )
     stitched = f'<p align="center">{"".join(html_parts)}</p>\n\n'
+    highlights_block = (
+        "<details>\n"
+        f"<summary><strong>X20CTL {ver} Release Highlights &amp; Build Verification</strong></summary>\n\n"
+        "- **Always-On-Top Transparent 3D Controller &amp; Battery HUD Overlay:** Dedicated transparent desktop and in-game widget (`overlay.html`) with a frosted console glass pill bar, inline scale controls (`65%`-`150%`), saved per-game screen placement, Bottom Dock **HUD Overlay** toggle, and a zoomed-in real-time 3D rendering of your exact chosen controller and color edition.\n"
+        "- **Full Color Editions, Rear Paddles &amp; Official Brand Selector:** Smooth crossfade brand picker with an official-style Xbox Sphere emblem and complete front/rear color editions across EasySMX, GameSir (`G7 Pro 8K`, `G7 Pro`, `G7 SE`, `Cyclone 2`, `Tarantula Pro 8K`), and Xbox Series X|S (`Carbon Black`, `Robot White`, `Pulse Red`, `Shock Blue`, `Electric Volt`, `Velocity Green`, `Astral Purple`, `Elite Series 2` with 4 rear paddles `P1`-`P4`).\n"
+        "- **Community Profile, Live Badge Equip &amp; `#easysmx` Channel:** Pure-Rust NIST P-256 (`secp256r1`) ECDSA registration with SHA-256 proof-of-work so every new member appears live in Cloudflare D1 Members, plus a **My Profile &amp; Badges** modal for viewing owned badges, equipping/unequipping badges live, and chatting in `#easysmx` and `#gamesir`.\n"
+        "- **Multi-Source Game Metadata, Game-File Discovery &amp; Native Launching:** Scans games directly by game files and manifests across **LaunchBox GamesDB** (`100,000+` local sync), **Steam**, **SteamGridDB**, **TheGamesDB**, **IGDB**, and **EmuMovies**, launching titles natively via Win32 `ShellExecuteW` (with UAC, Riot, Roblox, Epic, and Steam support) and Linux `xdg-open`.\n"
+        "- **Upgraded Controller Battery Telemetry:** Accurate multi-endpoint GameSir HID (`0x12` + G7 Pro `0x10`/`0xA2`/`0xE0`), non-RGB-safe EasySMX KeyLinker (`0x1D`) and X10 KRLY (`0x31`) polling, Bluetooth SIG GATT Battery Service (`0x180F`/`0x2A19`), and native OS Bluetooth battery (`DEVPKEY_Bluetooth_Battery` on Windows, `/sys/class/power_supply` on Linux).\n"
+        "- **Verify &amp; Build From Source:** `cargo test --workspace` (149 unit tests) and `npm ci && npm run build` (`tsc && vite build`). Full source instructions in [`README.plain.md`](README.plain.md) and [`CHANGELOG.md`](CHANGELOG.md).\n\n"
+        "</details>\n\n"
+    )
     footer_note = (
         '<p align="center"><sub>Like X20CTL? Star the repo to help other EasySMX, GameSir &amp; Xbox owners find it · '
         '<a href="docs/FAQ.md">FAQ</a> · '
@@ -1580,13 +1591,17 @@ def generate_all(tag: str) -> None:
         '<a href="https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet">Legacy V0.027 (.NET)</a> · '
         'Plain text in <a href="README.plain.md">README.plain.md</a>.</sub></p>\n'
     )
-    (ROOT / "README.md").write_text(badges_bar + stitched + footer_note, encoding="utf-8", newline="\n")
+    (ROOT / "README.md").write_text(
+        badges_bar + stitched + highlights_block + footer_note,
+        encoding="utf-8",
+        newline="\n",
+    )
     print(f"Generated {len(slices)} PlayStation 5 SVG slices (max slice: {max_kb:.1f} KB, total height: {total_h}px) and updated README.md for {tag}.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build PlayStation 5 Console-OS animated SVG README.")
-    parser.add_argument("--tag", default="v0.028-preview.1", help="Release tag (e.g. v0.028-preview.1 or v0.028)")
+    parser.add_argument("--tag", default="v0.028", help="Release tag (e.g. v0.028)")
     args = parser.parse_args()
     generate_all(args.tag)
 
