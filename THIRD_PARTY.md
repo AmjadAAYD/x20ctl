@@ -1,10 +1,10 @@
 # Third-Party Components & Acknowledgments
 
-X20CTL source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). The sections below summarize the open-source libraries, system runtimes, optional drivers, and community protocol research that power X20CTL.
+Voltgeist source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). The sections below summarize the open-source libraries, system runtimes, optional drivers, and community protocol research that power Voltgeist.
 
 ## Core Runtime & Framework
 
-| Component | License | Role in X20CTL |
+| Component | License | Role in Voltgeist |
 |---|---|---|
 | [Tauri v2](https://tauri.app/) | Apache-2.0 / MIT | Cross-platform desktop shell (WebView2 on Windows, WebKitGTK on Linux) |
 | [Rust Standard & Ecosystem Crates](https://crates.io/) (`serde`, `serde_json`, `windows`, etc.) | MIT / Apache-2.0 | Native protocols, HID/BLE/USB transport, PC Mode engine, audio haptics, offline Agent |
@@ -17,7 +17,7 @@ X20CTL source code is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICEN
 
 ## Optional External Drivers (Downloaded Only With User Consent)
 
-- **ViGEmBus (`1.22.0`, WHQL-signed)** by Nefarius Software Solutions (BSD-3-Clause): Optional virtual Xbox 360 gamepad driver on Windows for PC Mode remapping, custom curves, and macros. X20CTL pins the exact SHA-256 checksum before launching the installer and **never installs HidHide**.
+- **ViGEmBus (`1.22.0`, WHQL-signed)** by Nefarius Software Solutions (BSD-3-Clause): Optional virtual Xbox 360 gamepad driver on Windows for PC Mode remapping, custom curves, and macros. Voltgeist pins the exact SHA-256 checksum before launching the installer and **never installs HidHide**.
 
 ## Community Hardware Protocol Research & Open-Source Credits
 

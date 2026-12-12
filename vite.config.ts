@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 
 const workshopProxy = {
   "/cf-workshop": {
-    target: "https://x20ctl-workshop.aaydamjad.workers.dev",
+    target: "https://api.voltgeist.app",
     changeOrigin: true,
     rewrite: (path: string) => path.replace(/^\/cf-workshop/, ""),
   },

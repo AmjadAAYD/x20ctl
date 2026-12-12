@@ -8,7 +8,7 @@ use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager};
-use x20_transport::{
+use voltgeist_transport::{
     poll_xinput_buttons_fast, pulse_xinput_rumble, XINPUT_BTN_GUIDE, XINPUT_BTN_RB,
     XINPUT_BTN_START,
 };

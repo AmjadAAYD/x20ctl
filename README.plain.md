@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="public/brand/x20ctl-icon.png" alt="X20CTL" width="84" height="84" />
+<img src="public/brand/voltgeist-icon.png" alt="Voltgeist" width="84" height="84" />
 
-# X20CTL
+# Voltgeist
 
 **Open-source native controller studio for EasySMX, GameSir, and Xbox controllers on Windows and Linux.**
 
 <p>
-  <a href="https://github.com/AmjadAAYD/x20ctl/releases/latest"><img src="https://img.shields.io/github/v/release/AmjadAAYD/x20ctl?style=flat-square&color=1D4ED8&label=Release" alt="Latest release" /></a>
-  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/downloads/AmjadAAYD/x20ctl/total?style=flat-square&color=16A34A&label=Downloads" alt="Total downloads" /></a>
-  <a href="https://github.com/AmjadAAYD/x20ctl/stargazers"><img src="https://img.shields.io/github/stars/AmjadAAYD/x20ctl?style=flat-square&color=D97706&label=Stars" alt="GitHub stars" /></a>
+  <a href="https://github.com/AmjadAAYD/voltgeist/releases/latest"><img src="https://img.shields.io/github/v/release/AmjadAAYD/voltgeist?style=flat-square&color=1D4ED8&label=Release" alt="Latest release" /></a>
+  <a href="https://github.com/AmjadAAYD/voltgeist/releases"><img src="https://img.shields.io/github/downloads/AmjadAAYD/voltgeist/total?style=flat-square&color=16A34A&label=Downloads" alt="Total downloads" /></a>
+  <a href="https://github.com/AmjadAAYD/voltgeist/stargazers"><img src="https://img.shields.io/github/stars/AmjadAAYD/voltgeist?style=flat-square&color=D97706&label=Stars" alt="GitHub stars" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-111827?style=flat-square" alt="Windows and Linux" />
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Tauri%20v2-111827?style=flat-square" alt="Rust and Tauri v2" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-111827?style=flat-square" alt="GPL-3.0 License" /></a>
@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://ko-fi.com/x20ctl"><img src="https://img.shields.io/badge/Support-Ko--fi-E11D48?style=flat-square&logo=kofi&logoColor=white" alt="Support on Ko-fi" /></a>
-  <a href="https://www.easysmx.com/?ref=X20CTL"><img src="https://img.shields.io/badge/Shop-EasySMX%20(?ref%3DX20CTL)-059669?style=flat-square" alt="EasySMX Referral" /></a>
+  <a href="https://www.easysmx.com/?ref=X20CTL"><img src="https://img.shields.io/badge/Shop-EasySMX%20(?ref%3DVoltgeist)-059669?style=flat-square" alt="EasySMX Referral" /></a>
   <a href="https://x.com/AmjadCTL"><img src="https://img.shields.io/badge/Updates-%40AmjadCTL-09090B?style=flat-square&logo=x&logoColor=white" alt="Follow @AmjadCTL on X" /></a>
 </p>
 
@@ -34,14 +34,14 @@
 
 <br />
 
-<img src="docs/screenshots/hardware-showcase.webp" alt="X20CTL Console Hardware Showcase featuring GameSir Cyclone 2" width="100%" />
+<img src="docs/screenshots/hardware-showcase.webp" alt="Voltgeist Console Hardware Showcase featuring GameSir Cyclone 2" width="100%" />
 
 </div>
 
 <br />
 
 > [!NOTE]
-> **Independent, unofficial open-source project.** X20CTL is not affiliated with, endorsed by, or supported by EasySMX, GameSir, or Microsoft. It runs locally as a standard-user desktop app, collects zero telemetry, and **never flashes controller firmware**.
+> **Independent, unofficial open-source project.** Voltgeist is not affiliated with, endorsed by, or supported by EasySMX, GameSir, or Microsoft. It runs locally as a standard-user desktop app, collects zero telemetry, and **never flashes controller firmware**.
 
 ---
 
@@ -170,7 +170,7 @@ Built around a crisp, controller-first console interface designed for full D-pad
       <h3>Community Workshop, Offline Agent &amp; 6 Languages</h3>
       <ul>
         <li>Browse, preview, and install community curves, setups, RGB presets, and X20 Pro screen art filtered directly for your connected controller (works with both EasySMX and GameSir).</li>
-        <li><strong>100% Offline Agent XCTL</strong> built in Rust for instant local setup help and lighting suggestions without cloud AI calls.</li>
+        <li><strong>100% Offline Voltgeist</strong> built in Rust for instant local setup help and lighting suggestions without cloud AI calls.</li>
         <li>Complete translations for <strong>English, French, German, Spanish, Japanese, and Arabic</strong> (including RTL support).</li>
       </ul>
     </td>
@@ -179,24 +179,26 @@ Built around a crisp, controller-first console interface designed for full D-pad
 
 ---
 
+See the [upgrade guide](UPGRADING.md) for earlier X20CTL releases.
+
 ## Installation
 
 ### Windows (10 / 11 x64)
 
-1. Download the latest release from [**GitHub Releases**](https://github.com/AmjadAAYD/x20ctl/releases) (or build from source below):
-   - **Recommended:** `X20CTL-*-windows-x64-setup.exe` (lean LZMA installer with an optional prompt to install SHA-256-verified ViGEmBus for PC Mode).
-   - **Portable:** `X20CTL-*-windows-x64.exe` (single standalone executable; supports SHA-256-verified in-app auto-updates).
+1. Download the latest release from [**GitHub Releases**](https://github.com/AmjadAAYD/voltgeist/releases) (or build from source below):
+   - **Recommended:** `Voltgeist-*-windows-x64-setup.exe` (lean LZMA installer with an optional prompt to install SHA-256-verified ViGEmBus for PC Mode).
+   - **Portable:** `Voltgeist-*-windows-x64.exe` (single standalone executable; supports SHA-256-verified in-app auto-updates).
 2. Verify checksums against the published `SHA256SUMS.txt` if desired.
-3. Launch **X20CTL** (runs as a standard user and appears cleanly under Windows 11 Task Manager **Apps**).
+3. Launch **Voltgeist** (runs as a standard user and appears cleanly under Windows 11 Task Manager **Apps**).
 
 ### Linux (Ubuntu, Debian, Arch, Fedora, SteamOS)
 
-X20CTL ships with native Linux hardware transport (`/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput`, PulseAudio/PipeWire, MPRIS, Steam/Lutris/Heroic discovery).
+Voltgeist ships with native Linux hardware transport (`/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput`, PulseAudio/PipeWire, MPRIS, Steam/Lutris/Heroic discovery).
 
 ```bash
-# Install X20CTL launcher + optional PC Mode (uinput kernel module + udev rules for EasySMX & GameSir)
+# Install Voltgeist launcher + optional PC Mode (uinput kernel module + udev rules for EasySMX & GameSir)
 chmod +x packaging/linux/install-linux.sh
-./packaging/linux/install-linux.sh --binary ./target/release/x20ctl --with-pc-mode
+./packaging/linux/install-linux.sh --binary ./target/release/voltgeist --with-pc-mode
 ```
 
 > [!TIP]
@@ -204,7 +206,7 @@ chmod +x packaging/linux/install-linux.sh
 
 ### Archived `.NET` Release Line (`V0.027`)
 
-Looking for the previous C# / `.NET 10` codebase? The full `V0.027` source tree is permanently archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
+Looking for the previous C# / `.NET 10` codebase? The full `V0.027` source tree is permanently archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/voltgeist/tree/legacy/v0.027-dotnet).
 
 ---
 
@@ -246,15 +248,15 @@ npm run tauri build
 
 | Crate / Folder | Responsibility |
 |---|---|
-| `crates/x20-protocol` | Controller catalog, EasySMX KeyLinker/KRLY/D10 codecs, GameSir `0x3537` HID bank/battery codecs, Precision Response DSP curves, multi-provider GameDB engine (LaunchBox, SteamGridDB, TheGamesDB, IGDB, EmuMovies), artwork LRU cache, backups, SHA-256 GitHub updater |
-| `crates/x20-transport` | Cross-platform Windows &amp; Linux hardware transport (BLE GATT + SIG Battery `0x180F`, HID / `hidraw`, Win32 `DEVPKEY_Bluetooth_Battery` &amp; Linux `sysfs`, D10 WinUSB, LT165 LCD screen flashing) |
-| `crates/x20-pcmode` | Virtual gamepad engine (`ViGEmBus` / `/dev/uinput`), foreground game auto-switching, macros, keyboard/mouse injection |
-| `crates/x20-haptics` | Offline 4-motor neural audio-to-haptics classifier and 1024-pt FFT audio-reactive RGB engine |
-| `crates/x20-community` | Community Workshop &amp; Public Chat API client (`x20ctl-workshop.aaydamjad.workers.dev`) and local ECDSA identity vault |
-| `crates/x20-agent` | 100% offline Agent XCTL assistant and lighting resolver |
+| `crates/voltgeist-protocol` | Controller catalog, EasySMX KeyLinker/KRLY/D10 codecs, GameSir `0x3537` HID bank/battery codecs, Precision Response DSP curves, multi-provider GameDB engine (LaunchBox, SteamGridDB, TheGamesDB, IGDB, EmuMovies), artwork LRU cache, backups, SHA-256 GitHub updater |
+| `crates/voltgeist-transport` | Cross-platform Windows &amp; Linux hardware transport (BLE GATT + SIG Battery `0x180F`, HID / `hidraw`, Win32 `DEVPKEY_Bluetooth_Battery` &amp; Linux `sysfs`, D10 WinUSB, LT165 LCD screen flashing) |
+| `crates/voltgeist-pcmode` | Virtual gamepad engine (`ViGEmBus` / `/dev/uinput`), foreground game auto-switching, macros, keyboard/mouse injection |
+| `crates/voltgeist-haptics` | Offline 4-motor neural audio-to-haptics classifier and 1024-pt FFT audio-reactive RGB engine |
+| `crates/voltgeist-community` | Community Workshop &amp; Public Chat API client (`api.voltgeist.app`) and local ECDSA identity vault |
+| `crates/voltgeist-agent` | 100% offline Voltgeist assistant and lighting resolver |
 | `src-tauri` | Tauri v2 desktop host, async command layer, always-on-top 3D HUD overlay window manager (`overlay.rs`), Win32 Task Manager subclass, SMTC/MPRIS media integration, Discord RPC, Disconnect Watchdog, NSIS hooks |
 | `src` &amp; `public` | React 19 + TypeScript Console UI, Horizon &amp; Classic themes, miniature 3D controller renderer (`Controller3DMini`), Universal iGPU Fast Mode, Xbox Series X / EasySMX / GameSir hardware renders |
-| `packaging` | Linux `install-linux.sh` + `99-x20ctl-controllers.rules` and Windows MSIX packaging scripts |
+| `packaging` | Linux `install-linux.sh` + `99-voltgeist-controllers.rules` and Windows MSIX packaging scripts |
 
 </details>
 
@@ -263,7 +265,7 @@ npm run tauri build
 ## Security, Privacy &amp; FAQ
 
 > [!IMPORTANT]
-> **"Is X20CTL a virus?"** No. Windows SmartScreen flags almost every independent open-source Windows binary without a paid EV signing certificate. Every line of X20CTL is open source under GPL-3.0, every release ships with `SHA256SUMS.txt` built from source in GitHub Actions, and the app runs as a standard user with zero telemetry.
+> **"Is Voltgeist a virus?"** No. Windows SmartScreen flags almost every independent open-source Windows binary without a paid EV signing certificate. Every line of Voltgeist is open source under GPL-3.0, every release ships with `SHA256SUMS.txt` built from source in GitHub Actions, and the app runs as a standard user with zero telemetry.
 
 - Read the full [**FAQ**](docs/FAQ.md)
 - Review our [**Privacy Notice**](PRIVACY.md) and [**Security Policy**](SECURITY.md)
@@ -273,7 +275,7 @@ npm run tauri build
 
 ## Credits &amp; Acknowledgments
 
-- **Amjad AAYD**: Creator and maintainer of X20CTL.
+- **Amjad AAYD**: Creator and maintainer of Voltgeist.
 - **Kiin &amp; Team EasySMX**: Special thanks for providing an EasySMX X20 Pro controller for direct hardware testing ([Shop EasySMX with `?ref=X20CTL`](https://www.easysmx.com/?ref=X20CTL)).
 - **[Edgard (edgardmessias) / EasyGamepad](https://github.com/edgardmessias/easygamepad)** (GPL-3.0-or-later): EasySMX X10 KRLY / QMacro BLE GATT protocol (`0xFF00` service, live battery, firmware, paged settings, remaps, macros, motor test, factory reset).
 - **[Murphy605 / PadLab](https://github.com/Murphy605/PadLab)** &amp; **diniskss** (GPL-3.0): EasySMX D10 Direct USB and 2.4 GHz receiver WinUSB IMU/rumble protocol and Code 28 recovery research.

@@ -1,12 +1,12 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/x20-protocol",
-    "crates/x20-transport",
-    "crates/x20-pcmode",
-    "crates/x20-haptics",
-    "crates/x20-community",
-    "crates/x20-agent",
+    "crates/voltgeist-protocol",
+    "crates/voltgeist-transport",
+    "crates/voltgeist-pcmode",
+    "crates/voltgeist-haptics",
+    "crates/voltgeist-community",
+    "crates/voltgeist-agent",
     "src-tauri",
 ]
 

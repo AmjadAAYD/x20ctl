@@ -45,8 +45,8 @@ export interface AmbientEngineSettings {
   dashboardArt: boolean;
 }
 
-const STORAGE_KEY = "x20ctl_ambient_engine_v1";
-const CHANGE_EVENT = "x20ctl-ambient-settings-changed";
+const STORAGE_KEY = "voltgeist_ambient_engine_v1";
+const CHANGE_EVENT = "voltgeist-ambient-settings-changed";
 
 const FAMILY_META: {
   id: AmbientFamily;

@@ -1,21 +1,21 @@
 # Privacy Notice
 
-X20CTL is **local first**: it requires no account, collects zero background telemetry, and stores your controller setups, drafts, and diagnostic logs on your own device.
+Voltgeist is **local first**: it requires no account, collects zero background telemetry, and stores your controller setups, drafts, and diagnostic logs on your own device.
 
 ## What stays on your computer
 
-- **Setups, drafts & PC Mode profiles:** Button assignments, stick and trigger curves, macros, RGB lighting presets, keyboard/mouse bindings, vibration calibration, and preferences stay locally in `%LocalAppData%\X20Ctl` on Windows or `~/.config/x20ctl` / `~/.local/share/x20ctl` on Linux.
-- **Local game library & official artwork cache:** X20CTL scans local launcher manifests (Steam, Epic, Riot, HoYoPlay, Xbox on Windows; Steam, Lutris, Heroic on Linux) on your machine so you can launch games and attach per-game controller profiles. Your installed game list is never uploaded. Official store key art is cached locally under `%LocalAppData%\X20Ctl\wallpaper-cache` (or `~/.cache/x20ctl`) with a 500 MB automatic LRU cap.
-- **100% offline Agent XCTL:** Phrase matching, typo correction, lighting guidance, and local diagnostics run completely offline in Rust with zero external AI API calls.
+- **Setups, drafts & PC Mode profiles:** Button assignments, stick and trigger curves, macros, RGB lighting presets, keyboard/mouse bindings, vibration calibration, and preferences stay locally in `%LocalAppData%\Voltgeist` on Windows or `~/.config/voltgeist` / `~/.local/share/voltgeist` on Linux.
+- **Local game library & official artwork cache:** Voltgeist scans local launcher manifests (Steam, Epic, Riot, HoYoPlay, Xbox on Windows; Steam, Lutris, Heroic on Linux) on your machine so you can launch games and attach per-game controller profiles. Your installed game list is never uploaded. Official store key art is cached locally under `%LocalAppData%\Voltgeist\wallpaper-cache` (or `~/.cache/voltgeist`) with a 500 MB automatic LRU cap.
+- **100% offline Voltgeist:** Phrase matching, typo correction, lighting guidance, and local diagnostics run completely offline in Rust with zero external AI API calls.
 - **Smart Diagnostics & Disconnect Watchdog:** Hardware probes, stick/trigger telemetry, USB power checks, and disconnect flight-recorder reports stay local on disk unless you explicitly export or submit them.
 
 ## Optional network requests (user-controlled)
 
-X20CTL makes outbound network requests only in these opt-in or toggleable cases:
+Voltgeist makes outbound network requests only in these opt-in or toggleable cases:
 
-1. **GitHub update check (toggleable):** When **Check for Updates at Startup** is enabled in Settings, X20CTL queries the public GitHub Releases API for `AmjadAAYD/x20ctl` and verifies downloaded updates against `SHA256SUMS.txt`. You can disable automatic checks anytime in **Settings -> Updates**.
-2. **Community Workshop & Public Chat (opt-in):** Browsing community setups, claiming a handle, voting, or posting in public channels connects to the X20CTL Community Worker (`x20ctl-workshop.aaydamjad.workers.dev`). You can use X20CTL completely offline without ever claiming a handle.
-3. **Optional PC Mode driver download (user-confirmed):** On Windows, if you explicitly opt in to install the ViGEmBus driver during setup or inside Studio, X20CTL downloads the Microsoft WHQL-signed `ViGEmBus 1.22.0` release from GitHub and verifies its exact SHA-256 digest before running it.
+1. **GitHub update check (toggleable):** When **Check for Updates at Startup** is enabled in Settings, Voltgeist queries the public GitHub Releases API for `AmjadAAYD/voltgeist` and verifies downloaded updates against `SHA256SUMS.txt`. You can disable automatic checks anytime in **Settings -> Updates**.
+2. **Community Workshop & Public Chat (opt-in):** Browsing community setups, claiming a handle, voting, or posting in public channels connects to the Voltgeist Community Worker (`api.voltgeist.app`). You can use Voltgeist completely offline without ever claiming a handle.
+3. **Optional PC Mode driver download (user-confirmed):** On Windows, if you explicitly opt in to install the ViGEmBus driver during setup or inside Studio, Voltgeist downloads the Microsoft WHQL-signed `ViGEmBus 1.22.0` release from GitHub and verifies its exact SHA-256 digest before running it.
 4. **Opt-in Feedback & Controller Scan reports:** Submitting a Feedback ticket or Controller Scan report previews the sanitized summary first and sends only after your confirmation.
 5. **External links you click:** Links to GitHub, troubleshooting guides, or store pages open in your default browser only when you click them.
 
@@ -25,4 +25,4 @@ Diagnostic and Controller Scan exports strip local OS usernames, full Windows/Li
 
 ## Data removal
 
-All local X20CTL data can be deleted anytime by removing `%LocalAppData%\X20Ctl` (Windows) or `~/.config/x20ctl` and `~/.cache/x20ctl` (Linux), or by using **Settings -> Reset** inside the app.
+All local Voltgeist data can be deleted anytime by removing `%LocalAppData%\Voltgeist` (Windows) or `~/.config/voltgeist` and `~/.cache/voltgeist` (Linux), or by using **Settings -> Reset** inside the app.

@@ -82,7 +82,7 @@ export function evaluateSplineJS(rawNodes: SplinePoint[], xInput: number): numbe
 }
 
 /**
- * 1:1 mirror of Rust x20_protocol::analog_studio::process_stick_sample
+ * 1:1 mirror of Rust voltgeist_protocol::analog_studio::process_stick_sample
  * plus sniper scale and adaptive velocity smoothing preview.
  */
 export function evaluateStickDspJS(
@@ -204,7 +204,7 @@ interface AnalogStudioModalProps {
 
 /**
  * Full-screen 3-Column Analog Studio:
- * Column 1: 10-Point Fritsch-Carlson Spline Designer + 6 Archetypes + Node Chips + X20C1 Code Deck
+ * Column 1: 10-Point Fritsch-Carlson Spline Designer + 6 Archetypes + Node Chips + VGC1 Code Deck
  * Column 2: Live DSP Signal Pipeline (Radial/Axial/Hybrid DZ, Anti-DZ, Gate Morph, Rotation, Angle Snap, Smoothing, Invert, SOCD, Sniper, Auto-Sprint, Trigger Rapid-Trigger & Dual-Stage)
  * Column 3: Live Hardware + Drag Dual-Dot Vector Scope / Trigger Scope + 6-Tile Telemetry Matrix + Bypass
  */
@@ -372,9 +372,9 @@ export function AnalogStudioModal({
     setShareCode(code);
     try {
       await navigator.clipboard.writeText(code);
-      setShareNote("Copied genuine X20C1 code to clipboard.");
+      setShareNote("Copied genuine VGC1 code to clipboard.");
     } catch {
-      setShareNote("Generated genuine X20C1 code below.");
+      setShareNote("Generated genuine VGC1 code below.");
     }
   }
 
@@ -400,10 +400,10 @@ export function AnalogStudioModal({
         autoSprintThreshold: decoded.auto_sprint_threshold,
         dualStageThreshold: decoded.dual_stage_threshold,
       });
-      setShareNote("Applied X20C1 curve and DSP settings cleanly.");
+      setShareNote("Applied VGC1 curve and DSP settings cleanly.");
     } catch (err) {
       playCue("error");
-      setShareNote(err instanceof Error ? err.message : "Invalid X20C1 code.");
+      setShareNote(err instanceof Error ? err.message : "Invalid VGC1 code.");
     }
   }
 
@@ -943,17 +943,17 @@ export function AnalogStudioModal({
             </div>
           </div>
 
-          {/* X20C1 Share & Import Deck */}
+          {/* VGC1 Share & Import Deck */}
           <div className="ps5-subcell" style={{ padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ fontSize: 10.5, fontWeight: 700, color: "#9BD0FF" }}>
-              SHARE &amp; IMPORT CODE (X20C1)
+              SHARE &amp; IMPORT CODE (VGC1)
             </div>
             <input
               type="text"
-              data-testid="analog-x20c1-input"
+              data-testid="analog-vgc1-input"
               value={shareCode}
               onChange={(e) => setShareCode(e.target.value)}
-              placeholder="X20C1...."
+              placeholder="VGC1...."
               style={{
                 height: 32,
                 padding: "0 10px",

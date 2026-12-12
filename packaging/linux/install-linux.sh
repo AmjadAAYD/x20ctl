@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# X20CTL Linux Installer
+# Voltgeist Linux Installer
 # Supports AppImage, standalone binary, or .deb install + optional PC Mode (uinput + udev rules).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_NAME="X20CTL"
-BIN_NAME="x20ctl"
+APP_NAME="Voltgeist"
+BIN_NAME="voltgeist"
 INSTALL_DIR="${HOME}/.local/bin"
 DESKTOP_DIR="${HOME}/.local/share/applications"
 ICON_DIR="${HOME}/.local/share/icons/hicolor/128x128/apps"
@@ -15,13 +15,13 @@ SOURCE_BIN=""
 
 usage() {
   cat <<EOF
-X20CTL Linux Setup
+Voltgeist Linux Setup
 
 Usage:
   ./install-linux.sh [options]
 
 Options:
-  --binary <path>     Path to x20ctl binary or AppImage to install
+  --binary <path>     Path to voltgeist binary or AppImage to install
   --with-pc-mode      Install Linux PC Mode (uinput kernel module + udev controller rules)
   --no-pc-mode        Skip PC Mode udev/uinput installation
   -h, --help          Show this help message
@@ -55,14 +55,14 @@ while [[ $# -gt 0 ]]; do
 done
 
 echo "=================================================="
-echo "  X20CTL Linux Setup"
+echo "  Voltgeist Linux Setup"
 echo "=================================================="
 
 # 1. Locate binary or AppImage if not passed explicitly
 if [[ -z "${SOURCE_BIN}" ]]; then
   for cand in \
-    "${SCRIPT_DIR}/x20ctl" \
-    "${SCRIPT_DIR}/../../target/release/x20ctl" \
+    "${SCRIPT_DIR}/voltgeist" \
+    "${SCRIPT_DIR}/../../target/release/voltgeist" \
     "${SCRIPT_DIR}"/*.AppImage; do
     if [[ -f "${cand}" ]]; then
       SOURCE_BIN="${cand}"
@@ -82,23 +82,24 @@ fi
 
 # 2. Install application icon and .desktop launcher
 ICON_SRC="${SCRIPT_DIR}/../../src-tauri/icons/128x128.png"
+if [[ -f "${SCRIPT_DIR}/voltgeist.png" ]]; then ICON_SRC="${SCRIPT_DIR}/voltgeist.png"; fi
 if [[ -f "${ICON_SRC}" ]]; then
-  install -m 644 "${ICON_SRC}" "${ICON_DIR}/x20ctl.png"
+  install -m 644 "${ICON_SRC}" "${ICON_DIR}/voltgeist.png"
 fi
 
-cat > "${DESKTOP_DIR}/x20ctl.desktop" <<EOF
+cat > "${DESKTOP_DIR}/voltgeist.desktop" <<EOF
 [Desktop Entry]
-Name=X20CTL
+Name=Voltgeist
 Comment=Controller Studio for EasySMX, GameSir, and Standard Gamepads
 Exec=${INSTALL_DIR}/${BIN_NAME}
-Icon=x20ctl
+Icon=voltgeist
 Terminal=false
 Type=Application
 Categories=Game;Utility;Settings;
-Keywords=controller;gamepad;gamesir;easysmx;x20ctl;
-StartupWMClass=x20ctl
+Keywords=controller;gamepad;gamesir;easysmx;voltgeist;
+StartupWMClass=voltgeist
 EOF
-echo "[OK] Created desktop launcher at ${DESKTOP_DIR}/x20ctl.desktop"
+echo "[OK] Created desktop launcher at ${DESKTOP_DIR}/voltgeist.desktop"
 
 # 3. Optional PC Mode & Hardware Permissions (uinput + udev rules)
 if [[ -z "${INSTALL_PC_MODE}" ]]; then
@@ -116,14 +117,14 @@ if [[ -z "${INSTALL_PC_MODE}" ]]; then
 fi
 
 if [[ "${INSTALL_PC_MODE}" == "yes" ]]; then
-  RULES_SRC="${SCRIPT_DIR}/99-x20ctl-controllers.rules"
+  RULES_SRC="${SCRIPT_DIR}/99-voltgeist-controllers.rules"
   if [[ ! -f "${RULES_SRC}" ]]; then
     echo "[ERROR] Missing ${RULES_SRC}" >&2
     exit 1
   fi
   echo "[INFO] Installing udev rules and enabling kernel uinput (requires sudo)..."
-  sudo install -m 644 "${RULES_SRC}" /etc/udev/rules.d/99-x20ctl-controllers.rules
-  printf 'uinput\n' | sudo tee /etc/modules-load.d/x20ctl-uinput.conf >/dev/null
+  sudo install -m 644 "${RULES_SRC}" /etc/udev/rules.d/99-voltgeist-controllers.rules
+  printf 'uinput\n' | sudo tee /etc/modules-load.d/voltgeist-uinput.conf >/dev/null
   sudo modprobe uinput || true
   sudo usermod -aG input "${USER}" || true
   sudo udevadm control --reload-rules
@@ -135,4 +136,4 @@ else
 fi
 
 echo ""
-echo "Setup complete. Launch X20CTL from your application menu or run: ${INSTALL_DIR}/${BIN_NAME}"
+echo "Setup complete. Launch Voltgeist from your application menu or run: ${INSTALL_DIR}/${BIN_NAME}"

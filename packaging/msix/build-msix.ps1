@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $false)]
-    [string]$IdentityName = "AmjadAAYD.X20CTL",
+    [string]$IdentityName = "AmjadAAYD.Voltgeist",
 
     [Parameter(Mandatory = $false)]
     [string]$Publisher = "CN=00000000-0000-0000-0000-000000000000",
@@ -19,8 +19,8 @@ $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
-$workspaceExe = Join-Path $repoRoot "target\release\x20ctl.exe"
-$tauriExe = Join-Path $repoRoot "src-tauri\target\release\x20ctl.exe"
+$workspaceExe = Join-Path $repoRoot "target\release\voltgeist.exe"
+$tauriExe = Join-Path $repoRoot "src-tauri\target\release\voltgeist.exe"
 $releaseExe = if (Test-Path $workspaceExe) { $workspaceExe } else { $tauriExe }
 $manifestTemplate = Join-Path $scriptDir "AppxManifest.xml"
 $assetsSrc = Join-Path $scriptDir "Assets"
@@ -64,7 +64,7 @@ if (Test-Path $stageDir) {
 New-Item -ItemType Directory -Path (Join-Path $stageDir "Assets") -Force | Out-Null
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
-Copy-Item -Path $releaseExe -Destination (Join-Path $stageDir "x20ctl.exe") -Force
+Copy-Item -Path $releaseExe -Destination (Join-Path $stageDir "voltgeist.exe") -Force
 Copy-Item -Path (Join-Path $assetsSrc "*.png") -Destination (Join-Path $stageDir "Assets") -Force
 
 $manifestXml = Get-Content -Path $manifestTemplate -Raw -Encoding UTF8
@@ -74,7 +74,7 @@ $manifestXml = $manifestXml.Replace("{{PUBLISHER_DISPLAY_NAME}}", $PublisherDisp
 $manifestXml = $manifestXml.Replace("{{PACKAGE_VERSION}}", $Version)
 Set-Content -Path (Join-Path $stageDir "AppxManifest.xml") -Value $manifestXml -Encoding UTF8
 
-$msixPath = Join-Path $outDir "X20CTL-$Version-x64-unsigned.msix"
+$msixPath = Join-Path $outDir "Voltgeist-$Version-x64-unsigned.msix"
 if (Test-Path $msixPath) {
     Remove-Item -Force $msixPath
 }

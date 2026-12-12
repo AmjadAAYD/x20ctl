@@ -11,9 +11,9 @@ export interface GpuProfile {
   effectiveTier: EffectiveGpuTier;
 }
 
-const PERF_PREF_KEY = "x20ctl_perf_mode_v1";
-const GPU_CACHE_KEY = "x20ctl_gpu_detect_v1";
-const CHANGE_EVENT = "x20ctl-gpu-tier-changed";
+const PERF_PREF_KEY = "voltgeist_perf_mode_v1";
+const GPU_CACHE_KEY = "voltgeist_gpu_detect_v1";
+const CHANGE_EVENT = "voltgeist-gpu-tier-changed";
 
 const INTEGRATED_OR_LOW_POWER_RE =
   /intel|uhd|hd graphics|iris|arc\(tm\) graphics|vega|radeon\(tm\) graphics|radeon graphics|780m|760m|740m|680m|660m|610m|swiftshader|microsoft basic|basic render|llvmpipe|softpipe|mesa|vmware|virtualbox|parallels|angle \(microsoft|mali|adreno|powervr/i;

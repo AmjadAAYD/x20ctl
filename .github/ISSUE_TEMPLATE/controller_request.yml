@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        X20CTL never guesses hardware writes. To add native USB, HID, or BLE support for a controller, run **Settings -> Feedback & Support -> Controller Scan** inside X20CTL and attach the sanitized report below.
+        Voltgeist never guesses hardware writes. To add native USB, HID, or BLE support for a controller, run **Settings -> Feedback & Support -> Controller Scan** inside Voltgeist and attach the sanitized report below.
   - type: input
     id: model
     attributes:

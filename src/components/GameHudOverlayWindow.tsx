@@ -94,7 +94,7 @@ export function GameHudOverlayWindow() {
     void refreshSnapshot();
   }, [refreshSnapshot]);
 
-  // Listen for instant config AND controller/colorway updates from X20CTL
+  // Listen for instant config AND controller/colorway updates from Voltgeist
   useEffect(() => {
     if (!isTauriRuntime()) return;
     let unlistenConfig: (() => void) | null = null;
@@ -305,7 +305,7 @@ export function GameHudOverlayWindow() {
                 ) : (
                   <Usb size={9} />
                 )}
-                {slot ? (connected ? transport.text : activeFinish?.label ?? "Ready") : "Pick in X20CTL"}
+                {slot ? (connected ? transport.text : activeFinish?.label ?? "Ready") : "Pick in Voltgeist"}
               </span>
             </div>
           </div>
@@ -430,7 +430,7 @@ export function GameHudOverlayWindow() {
               <Gamepad2 size={22} style={{ color: "#38BDF8" }} />
               <div className="hud-overlay-empty-title">No Controller Selected</div>
               <div className="hud-overlay-empty-sub">
-                Pick any controller in X20CTL to show its live 3D HUD.
+                Pick any controller in Voltgeist to show its live 3D HUD.
               </div>
             </div>
           )}

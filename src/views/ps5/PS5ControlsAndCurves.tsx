@@ -393,7 +393,7 @@ export function PS5QuickProfilesView({
 }
 
 /**
- * Spatial 2-Zone Button Assignments (100% V0.027 parity, zero 3-column X20CTL copy-paste):
+ * Spatial 2-Zone Button Assignments (100% V0.027 parity, zero 3-column Voltgeist copy-paste):
  * - Left: Large interactive PhysicalControllerOverlay + Quick Swaps + Rear Paddles + Compact 16-button selector
  * - Right: YOU PRESS -> GAME GETS patch banner + Output Binding Grid + Hairline Turbo & Stick Switch rows
  */
@@ -1085,7 +1085,7 @@ export function PS5CurvesView({
       p1: [cur.p1x, cur.p1y],
       p2: [cur.p2x, cur.p2y],
     };
-    const code = `X20C1.${btoa(JSON.stringify(payload)).replace(/=+$/, "")}`;
+    const code = `VGC1.${btoa(JSON.stringify(payload)).replace(/=+$/, "")}`;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       void navigator.clipboard.writeText(code).catch(() => {});
     }
@@ -1155,7 +1155,7 @@ export function PS5CurvesView({
             className="ps5-chip"
             style={{ height: 32, padding: "0 12px", fontSize: 11.5 }}
           >
-            Share X20C1
+            Share VGC1
           </button>
           <button
             type="button"

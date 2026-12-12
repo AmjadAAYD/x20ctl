@@ -1,5 +1,5 @@
 /**
- * WebView2 Gamepad API 4-Motor Trigger Rumble driver (mirroring X20CTL BrowserTriggerRumble).
+ * WebView2 Gamepad API 4-Motor Trigger Rumble driver (mirroring Voltgeist BrowserTriggerRumble).
  * Drives independent Left Grip (strongMagnitude), Right Grip (weakMagnitude),
  * Left Trigger (leftTrigger), and Right Trigger (rightTrigger) motors via
  * `gamepad.vibrationActuator.playEffect("trigger-rumble", ...)` whenever the

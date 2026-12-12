@@ -7,24 +7,24 @@ import {
   type ResolvedGameArt,
 } from "../bridge";
 
-const CUSTOM_WALLPAPER_STORAGE_KEY = "x20ctl_custom_wallpapers_v1";
-const CUSTOM_WALLPAPER_EVENT = "x20ctl-custom-wallpapers-changed";
-const LIVE_ART_STORAGE_KEY = "x20ctl_live_game_art_v2";
-const LIVE_ART_EVENT = "x20ctl-live-game-art-updated";
-const RESOLVED_ART_STORAGE_KEY = "x20ctl_resolved_store_art_v2";
-const ART_POOL_STORAGE_KEY = "x20ctl_art_pools_official_v6";
-const WALLPAPER_ROTATION_STORAGE_KEY = "x20ctl_wallpaper_rotation_v3";
+const CUSTOM_WALLPAPER_STORAGE_KEY = "voltgeist_custom_wallpapers_v1";
+const CUSTOM_WALLPAPER_EVENT = "voltgeist-custom-wallpapers-changed";
+const LIVE_ART_STORAGE_KEY = "voltgeist_live_game_art_v2";
+const LIVE_ART_EVENT = "voltgeist-live-game-art-updated";
+const RESOLVED_ART_STORAGE_KEY = "voltgeist_resolved_store_art_v2";
+const ART_POOL_STORAGE_KEY = "voltgeist_art_pools_official_v6";
+const WALLPAPER_ROTATION_STORAGE_KEY = "voltgeist_wallpaper_rotation_v3";
 const MAX_POOL_WALLPAPERS = 24;
 
 // Purge legacy v1/v3/v4/v5 caches so pools refresh with multi-database artwork providers
 if (typeof window !== "undefined") {
   try {
-    window.localStorage.removeItem("x20ctl_art_pools_v3");
-    window.localStorage.removeItem("x20ctl_art_pools_official_v4");
-    window.localStorage.removeItem("x20ctl_art_pools_official_v5");
-    window.localStorage.removeItem("x20ctl_live_game_art_v1");
-    window.localStorage.removeItem("x20ctl_resolved_store_art_v1");
-    window.localStorage.removeItem("x20ctl_wallpaper_rotation_v2");
+    window.localStorage.removeItem("voltgeist_art_pools_v3");
+    window.localStorage.removeItem("voltgeist_art_pools_official_v4");
+    window.localStorage.removeItem("voltgeist_art_pools_official_v5");
+    window.localStorage.removeItem("voltgeist_live_game_art_v1");
+    window.localStorage.removeItem("voltgeist_resolved_store_art_v1");
+    window.localStorage.removeItem("voltgeist_wallpaper_rotation_v2");
   } catch {
     // ignore
   }
@@ -60,7 +60,7 @@ const artPoolInFlight = new Map<string, Promise<GameArtPool | null>>();
 
 let rotationMemory: Record<string, WallpaperRotationState> | null = null;
 
-// In-memory map from remote HTTP URL -> cached local data URI loaded from %LOCALAPPDATA%\X20Ctl\wallpaper-cache
+// In-memory map from remote HTTP URL -> cached local data URI loaded from %LOCALAPPDATA%\Voltgeist\wallpaper-cache
 const cachedDataUriMemory = new Map<string, string>();
 const cachedDataUriInFlight = new Set<string>();
 const prefetchedUrls = new Set<string>();
@@ -294,7 +294,7 @@ export function getGameArtPool(game: GameEntry): GameArtPool | null {
 }
 
 /**
- * Triggers the local disk cache lookup (`%LOCALAPPDATA%\X20Ctl\wallpaper-cache`) for a remote
+ * Triggers the local disk cache lookup (`%LOCALAPPDATA%\Voltgeist\wallpaper-cache`) for a remote
  * wallpaper URL and returns a cached data URI if already loaded in memory.
  */
 export function getCachedArtworkDataUri(url: string | null | undefined): string | null {

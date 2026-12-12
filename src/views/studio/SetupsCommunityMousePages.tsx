@@ -43,7 +43,7 @@ interface SavedSetupEntry {
   payloadJson: string;
 }
 
-const LOCAL_SETUPS_STORAGE_KEY = "x20ctl.local-setups.v1";
+const LOCAL_SETUPS_STORAGE_KEY = "voltgeist.local-setups.v1";
 
 const STARTER_TEMPLATES: {
   id: string;
@@ -351,7 +351,7 @@ export function SetupsPage({ slot, config, variant, onChange, onJumpTab }: Setup
               value={importJson}
               onChange={(e) => setImportJson(e.target.value)}
               rows={6}
-              placeholder='Paste x20ctl-setup v1 JSON...'
+              placeholder='Paste voltgeist-setup v1 JSON...'
               style={{ padding: 10, borderRadius: 9, border: "1px solid rgba(255,255,255,0.18)", backgroundColor: "rgba(0,0,0,0.45)", color: "#FFFFFF", fontSize: 11, fontFamily: "monospace", resize: "vertical" }}
             />
             <button type="button" onClick={() => void handleImportJson()} className={chipCls} style={{ height: 32, fontSize: 12 }}>
@@ -361,7 +361,7 @@ export function SetupsPage({ slot, config, variant, onChange, onJumpTab }: Setup
         </div>
 
         <div className={subCls} style={{ padding: "11px 14px", borderRadius: 14, fontSize: 11.5, color: "#9BB0CC", lineHeight: 1.45 }}>
-          <strong style={{ color: "#DCEBFF" }}>Local Storage:</strong> Working drafts auto-save to <code style={{ color: "#93C5FD" }}>%LocalAppData%\X20Ctl\x20ctl-studio-draft.json</code> whenever you click Apply.
+          <strong style={{ color: "#DCEBFF" }}>Local Storage:</strong> Working drafts auto-save to <code style={{ color: "#93C5FD" }}>%LocalAppData%\Voltgeist\voltgeist-studio-draft.json</code> whenever you click Apply.
           {notice && <div style={{ marginTop: 6, color: "#6EE7B7", fontWeight: 600 }}>{notice}</div>}
         </div>
       </section>
@@ -398,7 +398,7 @@ const CHAT_CHANNELS = [
   { id: "gamesir", label: "# gamesir", desc: "GameSir G7 Pro 8K, G7 Pro, Cyclone 2, Tarantula Pro & G7 SE" },
   { id: "setups-help", label: "# setups-help", desc: "Curves, deadzones & trigger help" },
   { id: "screen-art", label: "# screen-art", desc: "160x80 X20 Pro display animations" },
-  { id: "announcements", label: "# announcements", desc: "Official X20CTL updates & announcements" },
+  { id: "announcements", label: "# announcements", desc: "Official Voltgeist updates & announcements" },
 ];
 
 function badgeIdToIconKey(rawId: string): string {
@@ -486,7 +486,7 @@ export function CommunityPage({
   const [instantIdentity, setInstantIdentity] = useState<CommunityFeedResponse["identity"]>(() => {
     if (typeof window === "undefined") return null;
     try {
-      const raw = window.localStorage.getItem("x20ctl_cached_identity");
+      const raw = window.localStorage.getItem("voltgeist_cached_identity");
       return raw ? (JSON.parse(raw) as CommunityFeedResponse["identity"]) : null;
     } catch {
       return null;
@@ -539,7 +539,7 @@ export function CommunityPage({
 
   function decodeX20CurveShareCode(code: string): Record<string, unknown> | null {
     const trimmed = code.trim();
-    if (!trimmed.startsWith("X20C1.")) return null;
+    if (!trimmed.startsWith("VGC1.") && !trimmed.startsWith("X20C1.")) return null;
     const parts = trimmed.split(".");
     if (parts.length < 2) return null;
     try {
@@ -602,7 +602,7 @@ export function CommunityPage({
     if (res.identity) {
       setInstantIdentity(res.identity);
       try {
-        window.localStorage.setItem("x20ctl_cached_identity", JSON.stringify(res.identity));
+        window.localStorage.setItem("voltgeist_cached_identity", JSON.stringify(res.identity));
       } catch {
         // ignore
       }
@@ -2139,7 +2139,7 @@ export function CommunityPage({
               <div className={subCls} style={{ padding: "18px 16px", borderRadius: 14, display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#FFFFFF" }}>No open setup requests on the live server yet</div>
                 <div style={{ fontSize: 12, color: "#9BB0CC", lineHeight: 1.45 }}>
-                  Connected live to <code>{feed?.worker_url ?? "x20ctl-workshop.aaydamjad.workers.dev"}</code>. Post a request on the right for any game, stick curve, or 160x80 screen animation.
+                  Connected live to <code>{feed?.worker_url ?? "api.voltgeist.app"}</code>. Post a request on the right for any game, stick curve, or 160x80 screen animation.
                 </div>
               </div>
             ) : (
@@ -2280,7 +2280,7 @@ export function CommunityPage({
             </div>
             <div className={subCls} style={{ padding: 12, borderRadius: 12, fontSize: 11.5, color: "#9BB0CC", lineHeight: 1.45 }}>
               <div style={{ fontWeight: 700, color: "#93C5FD", marginBottom: 4 }}>Cloudflare Worker Endpoint</div>
-              <code style={{ fontSize: 10.5, wordBreak: "break-all" }}>{feed?.worker_url ?? "https://x20ctl-workshop.aaydamjad.workers.dev"}</code>
+              <code style={{ fontSize: 10.5, wordBreak: "break-all" }}>{feed?.worker_url ?? "https://api.voltgeist.app"}</code>
             </div>
           </aside>
         </div>
@@ -2378,7 +2378,7 @@ export function CommunityPage({
                   <div style={{ fontSize: 12, color: "#DCEBFF" }}>Installs: <strong>{inspectItem.installs}</strong> · Votes: <strong>{inspectItem.votes}</strong></div>
                   <div style={{ fontSize: 12, color: "#DCEBFF" }}>Verified Checks: <strong>{inspectItem.verified_count}</strong></div>
                   <div style={{ fontSize: 12, color: "#9BB0CC", lineHeight: 1.45, marginTop: 4 }}>
-                    {inspectItem.description || "Published live on the X20CTL Cloudflare Workshop."}
+                    {inspectItem.description || "Published live on the Voltgeist Cloudflare Workshop."}
                   </div>
                 </div>
                 {inspectItem.asset_url && (

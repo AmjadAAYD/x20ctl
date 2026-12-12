@@ -576,7 +576,7 @@ def _render_hero(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: 
         f"</circle>"
         f'<text x="{MARGIN + 16}" y="58" class="m" font-size="11.2" font-weight="600" fill="{TEXT_SECONDARY}" letter-spacing="2.0">OPEN-SOURCE CONSOLE STUDIO · {_esc(ver)} · UP TO 8000 HZ</text>'
         # Title with shimmer sweep
-        f'<text x="{MARGIN}" y="130" class="s" font-size="70" font-weight="800" fill="url(#h_title_sweep)" letter-spacing="-1.8">X20CTL</text>'
+        f'<text x="{MARGIN}" y="130" class="s" font-size="64" font-weight="800" fill="url(#h_title_sweep)" letter-spacing="-1.5">VOLTGEIST</text>'
         # PlayStation animated light bar
         f'<g clip-path="url(#h_bar_c)"><rect x="{MARGIN}" y="148" width="424" height="3.2" fill="url(#h_bar)">'
         f'<animateTransform attributeName="transform" type="translate" from="0 0" to="-212 0" dur="3.8s" repeatCount="indefinite"/>'
@@ -625,7 +625,7 @@ def _render_hero(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: 
         f'<image x="{round(x_cx - xw / 2, 1)}" y="{round(x_cy - xh / 2, 1)}" width="{xw}" height="{xh}" preserveAspectRatio="xMidYMid meet" href="{x20_uri}" xlink:href="{x20_uri}"/>'
         f"</g></g>"
     )
-    return _wrap_svg(W, h, f"X20CTL {ver}: PlayStation-style controller studio for EasySMX, GameSir, and Xbox", defs_extra, body, style), h
+    return _wrap_svg(W, h, f"Voltgeist {ver}: PlayStation-style controller studio for EasySMX, GameSir, and Xbox", defs_extra, body, style), h
 
 
 def _render_thanks(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: list[str]) -> tuple[str, int]:
@@ -687,7 +687,7 @@ def _render_thanks(y0: float, total_h: int, lights: list[_AmbientLight], ribbons
         f'<text x="500" y="117" text-anchor="middle" class="s" font-size="38" font-weight="800" letter-spacing="-0.9" fill="{TEXT_PRIMARY}">Thank you, EasySMX Kiin</text>'
         f'<text x="500" y="163" text-anchor="middle" class="s" font-size="38" font-weight="800" letter-spacing="-0.9" fill="{TEXT_PRIMARY}">&amp; Team EasySMX</text>'
         f'<g clip-path="url(#tk_lct)"><rect class="tkled" x="386" y="184" width="456" height="4" fill="url(#tk_led)"/></g>'
-        f'<text x="500" y="226" text-anchor="middle" class="s" font-size="15.5" font-weight="500" fill="{TEXT_SECONDARY}">for supplying an EasySMX X20 Pro to build and test X20CTL.</text>'
+        f'<text x="500" y="226" text-anchor="middle" class="s" font-size="15.5" font-weight="500" fill="{TEXT_SECONDARY}">for supplying an EasySMX X20 Pro to build and test Voltgeist.</text>'
         f'<rect x="44" y="10" width="912" height="258" rx="16" fill="none" stroke="{BORDER_GLASS}" stroke-opacity="0.24" stroke-width="1"/>'
         f'<line x1="68" y1="11" x2="932" y2="11" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>'
     )
@@ -754,7 +754,7 @@ def _render_demo(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: 
         f'<rect x="42" y="10" width="916" height="592" rx="15" fill="#070E1E" fill-opacity="0.90" stroke="{BORDER_GLASS}" stroke-opacity="0.22" stroke-width="1"/>'
         f'<line x1="62" y1="11" x2="938" y2="11" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>'
         f'<circle cx="58" cy="27" r="3.2" fill="{PS5_CYAN}"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></circle>'
-        f'<text x="69" y="31" class="m" font-size="11" font-weight="600" fill="{TEXT_SECONDARY}" letter-spacing="1.7">CONSOLE STUDIO MONITOR // X20CTL {_esc(ver)}</text>'
+        f'<text x="69" y="31" class="m" font-size="11" font-weight="600" fill="{TEXT_SECONDARY}" letter-spacing="1.7">CONSOLE STUDIO MONITOR // Voltgeist {_esc(ver)}</text>'
         f'<text x="942" y="31" text-anchor="end" class="m" font-size="11" fill="{TEXT_MUTED}">LIVE ANIMATED TOUR</text>'
         f'<g clip-path="url(#dm_clip)">{"".join(frames)}</g>'
         f'<rect x="48" y="44" width="904" height="508" rx="9" fill="none" stroke="{BORDER_GLASS}" stroke-opacity="0.22" stroke-width="1"/>'
@@ -762,7 +762,7 @@ def _render_demo(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: 
         f'<rect x="48" y="590" width="904" height="3" rx="1.5" fill="#172542"/>'
         f'<rect x="48" y="590" width="0" height="3" rx="1.5" fill="url(#dm_prog)" class="dmbar"/>'
     )
-    return _wrap_svg(W, h, f"Animated Console Studio Tour of X20CTL {ver}", defs_extra, body, style), h
+    return _wrap_svg(W, h, f"Animated Console Studio Tour of Voltgeist {ver}", defs_extra, body, style), h
 
 
 def _render_overview(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: list[str]) -> tuple[str, int]:
@@ -778,7 +778,7 @@ def _render_overview(y0: float, total_h: int, lights: list[_AmbientLight], ribbo
         ("05 // PRECISION MATH", "Curves & Profiles", "10-pt curves, anti-DZ &", "per-game profile launch", GS_CRIMSON),
         ("06 // ECO SAVER", "Real Battery Extender", "EasySMX BLE lock +", "GameSir 250 Hz 5m sleep", EASY_GOLD),
         ("07 // DIAGNOSTICS", "Smart Diagnosis", "Disconnect Watchdog,", "USB audit & Pad Scan", "#A78BFA"),
-        ("08 // GLOBAL + LOCAL", "6 Languages + Agent", "EN FR DE ES JA AR +", "100% offline Agent XCTL", "#2DD4BF"),
+        ("08 // GLOBAL + LOCAL", "6 Languages + Agent", "EN FR DE ES JA AR +", "100% offline Voltgeist", "#2DD4BF"),
     ]
     cw, ch, gx, gy = 218.5, 102, 10, 12
     cards = []
@@ -800,14 +800,14 @@ def _render_overview(y0: float, total_h: int, lights: list[_AmbientLight], ribbo
         f"{bg_g}"
         f'<rect x="{MARGIN}" y="12" width="{CONTENT_W}" height="64" rx="12" fill="{CARD_FILL}" fill-opacity="0.92" stroke="{BORDER_GLASS}" stroke-opacity="0.18" stroke-width="1"/>'
         f'<rect x="{MARGIN}" y="22" width="3.5" height="44" rx="1.75" fill="{PS5_CYAN}"/>'
-        f'<text x="{MARGIN + 18}" y="38" class="s" font-size="13" fill="{TEXT_SECONDARY}"><tspan font-weight="700" fill="{TEXT_PRIMARY}">Independent open-source project.</tspan> X20CTL is not affiliated with, endorsed by, or supported by EasySMX, GameSir,</text>'
+        f'<text x="{MARGIN + 18}" y="38" class="s" font-size="13" fill="{TEXT_SECONDARY}"><tspan font-weight="700" fill="{TEXT_PRIMARY}">Independent open-source project.</tspan> Voltgeist is not affiliated with, endorsed by, or supported by EasySMX, GameSir,</text>'
         f'<text x="{MARGIN + 18}" y="58" class="s" font-size="13" fill="{TEXT_SECONDARY}">or Microsoft. Runs as a standard user with zero telemetry and never flashes controller firmware.</text>'
-        f"{_section_heading('STUDIO // 01', 'EVERYTHING BUILT INTO X20CTL V0.028', 'WINDOWS · LINUX · OFFLINE-FIRST', y=104)}"
+        f"{_section_heading('STUDIO // 01', 'EVERYTHING BUILT INTO Voltgeist V0.028', 'WINDOWS · LINUX · OFFLINE-FIRST', y=104)}"
         f'<text x="{MARGIN}" y="168" class="s" font-size="13.8" fill="{TEXT_SECONDARY}">Rewritten from the ground up in Rust and Tauri v2 with a PlayStation-grade console interface. Configure onboard banks,</text>'
         f'<text x="{MARGIN}" y="189" class="s" font-size="13.8" fill="{TEXT_SECONDARY}">sculpt precision stick curves, run 4-motor neural haptics, diagnose disconnects, and tune pads smoothly on any GPU.</text>'
         f'{"".join(cards)}'
     )
-    return _wrap_svg(W, h, "Overview of all X20CTL V0.028 features and architecture", defs_bg, body, style), h
+    return _wrap_svg(W, h, "Overview of all Voltgeist V0.028 features and architecture", defs_bg, body, style), h
 
 
 def _render_spotlight(
@@ -974,7 +974,7 @@ def _render_models(y0: float, total_h: int, lights: list[_AmbientLight], ribbons
         f'{"".join(tbl)}'
         f'<rect x="{MARGIN}" y="{tip_y}" width="{CONTENT_W}" height="38" rx="9" fill="#0E1A33" fill-opacity="0.90" stroke="{BORDER_GLASS}" stroke-opacity="0.14" stroke-width="1"/>'
         f'<text x="{MARGIN + 16}" y="{tip_y + 23}" class="s" font-size="12.2" fill="{TEXT_SECONDARY}">'
-        f'<tspan font-weight="700" fill="{TEXT_PRIMARY}">Zero phantom detection:</tspan> X20CTL only marks hardware live when verified by USB VID:PID, HID, or BLE, and disconnects PC Mode when removed.'
+        f'<tspan font-weight="700" fill="{TEXT_PRIMARY}">Zero phantom detection:</tspan> Voltgeist only marks hardware live when verified by USB VID:PID, HID, or BLE, and disconnects PC Mode when removed.'
         f"</text>"
     )
     return _wrap_svg(W, h, "Supported EasySMX, GameSir, and Xbox controllers showroom", defs_bg, body, style), h
@@ -987,11 +987,11 @@ def _render_download_head(y0: float, total_h: int, lights: list[_AmbientLight], 
     style = f".s{{font-family:{FONT_SANS}}}.m{{font-family:{FONT_MONO}}}"
     body = (
         f"{bg_g}"
-        f"{_section_heading('RELEASES // 03', f'DOWNLOAD X20CTL {ver}', 'WINDOWS 10/11 & LINUX X64', y=34)}"
+        f"{_section_heading('RELEASES // 03', f'DOWNLOAD Voltgeist {ver}', 'WINDOWS 10/11 & LINUX X64', y=34)}"
         f'<text x="{MARGIN}" y="102" class="s" font-size="13.5" fill="{TEXT_SECONDARY}">Lean LZMA Windows setup (with optional SHA-256 ViGEmBus PC Mode prompt), standalone portable EXE, and native Linux bundles.</text>'
         f'<text x="{MARGIN}" y="122" class="m" font-size="11.2" fill="{PS5_CYAN}">Every build is compiled cleanly from source in GitHub Actions with SHA256SUMS.txt verification.</text>'
     )
-    return _wrap_svg(W, h, f"Download X20CTL {ver} for Windows and Linux", defs_bg, body, style), h
+    return _wrap_svg(W, h, f"Download Voltgeist {ver} for Windows and Linux", defs_bg, body, style), h
 
 
 def _render_download_foot(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: list[str]) -> tuple[str, int]:
@@ -1013,15 +1013,15 @@ def _render_safety(y0: float, total_h: int, lights: list[_AmbientLight], ribbons
     style = f".s{{font-family:{FONT_SANS}}}.m{{font-family:{FONT_MONO}}}"
     body = (
         f"{bg_g}"
-        f"{_section_heading('TRUST & PRIVACY // 04', 'IS X20CTL A VIRUS? · LOCAL-FIRST SECURITY', '100% OPEN SOURCE · ZERO TELEMETRY', y=34, accent=XBOX_GREEN)}"
+        f"{_section_heading('TRUST & PRIVACY // 04', 'IS Voltgeist A VIRUS? · LOCAL-FIRST SECURITY', '100% OPEN SOURCE · ZERO TELEMETRY', y=34, accent=XBOX_GREEN)}"
         f'<rect x="{MARGIN}" y="94" width="{CONTENT_W}" height="118" rx="12" fill="{CARD_FILL}" fill-opacity="0.92" stroke="{XBOX_GREEN}" stroke-opacity="0.28" stroke-width="1"/>'
         f'<rect x="{MARGIN}" y="106" width="3.5" height="94" rx="1.75" fill="{XBOX_GREEN}"/>'
         f'<text x="{MARGIN + 20}" y="122" class="s" font-size="14" font-weight="700" fill="{TEXT_PRIMARY}">No. Windows SmartScreen flags almost every unsigned open-source EXE.</text>'
-        f'<text x="{MARGIN + 20}" y="146" class="s" font-size="13" fill="{TEXT_SECONDARY}">Every line of X20CTL is public under GPL-3.0, releases compile transparently in GitHub Actions with SHA256SUMS.txt,</text>'
+        f'<text x="{MARGIN + 20}" y="146" class="s" font-size="13" fill="{TEXT_SECONDARY}">Every line of Voltgeist is public under GPL-3.0, releases compile transparently in GitHub Actions with SHA256SUMS.txt,</text>'
         f'<text x="{MARGIN + 20}" y="167" class="s" font-size="13" fill="{TEXT_SECONDARY}">and you can build it yourself with cargo test --workspace &amp; npm run tauri build. Profiles stay on your machine,</text>'
-        f'<text x="{MARGIN + 20}" y="188" class="s" font-size="13" fill="{TEXT_SECONDARY}">Agent XCTL is 100% offline, and optional PC Mode verifies ViGEmBus SHA-256 while never installing HidHide.</text>'
+        f'<text x="{MARGIN + 20}" y="188" class="s" font-size="13" fill="{TEXT_SECONDARY}">Voltgeist is 100% offline, and optional PC Mode verifies ViGEmBus SHA-256 while never installing HidHide.</text>'
     )
-    return _wrap_svg(W, h, "Security, Privacy, and SmartScreen FAQ for X20CTL", defs_bg, body, style), h
+    return _wrap_svg(W, h, "Security, Privacy, and SmartScreen FAQ for Voltgeist", defs_bg, body, style), h
 
 
 def _render_credits(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: list[str]) -> tuple[str, int]:
@@ -1029,7 +1029,7 @@ def _render_credits(y0: float, total_h: int, lights: list[_AmbientLight], ribbon
     defs_bg, bg_g = _ps5_bg(0, y0, W, h, total_h, lights, ribbons, "c_credits")
     style = f".s{{font-family:{FONT_SANS}}}.m{{font-family:{FONT_MONO}}}"
     lines = [
-        ("Amjad AAYD", "Creator & maintainer of X20CTL · Special thanks to Kiin & Team EasySMX for hardware testing."),
+        ("Amjad AAYD", "Creator & maintainer of Voltgeist · Special thanks to Kiin & Team EasySMX for hardware testing."),
         ("EasyGamepad (Edgard)", "GPL-3.0 EasySMX X10 KRLY / QMacro BLE GATT protocol (0xFF00 battery, remaps, macros)."),
         ("PadLab (Murphy605 & diniskss)", "GPL-3.0 EasySMX D10 Direct USB & 2.4 GHz WinUSB IMU/rumble protocol research."),
         ("GameSir OSS Community", "ucon, gamesir-linux-tools, gamesir-reverse-engineering & gamesir-connect-codec (MIT) + Gopher360."),
@@ -1077,10 +1077,10 @@ def _render_end(y0: float, total_h: int, lights: list[_AmbientLight], ribbons: l
         f'<circle cx="{MARGIN + 4}" cy="44" r="3" fill="{PS5_CYAN}">'
         f'<animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>'
         f"</circle>"
-        f'<text x="{MARGIN + 15}" y="48" class="m" font-size="11.5" font-weight="600" fill="{TEXT_SECONDARY}" letter-spacing="1.8">X20CTL {_esc(ver)} · RUST + TAURI V2 · WINDOWS &amp; LINUX</text>'
+        f'<text x="{MARGIN + 15}" y="48" class="m" font-size="11.5" font-weight="600" fill="{TEXT_SECONDARY}" letter-spacing="1.8">Voltgeist {_esc(ver)} · RUST + TAURI V2 · WINDOWS &amp; LINUX</text>'
         f'<text x="{W - MARGIN}" y="48" text-anchor="end" class="m" font-size="11" fill="{TEXT_MUTED}">EASYSMX · GAMESIR · XBOX · GPL-3.0</text>'
     )
-    return _wrap_svg(W, h, f"X20CTL {ver} footer", defs_bg, body, style), h
+    return _wrap_svg(W, h, f"Voltgeist {ver} footer", defs_bg, body, style), h
 
 
 def _img_tag(fname: str, alt: str, pct: float, vq: str, href: str | None = None) -> str:
@@ -1155,10 +1155,10 @@ def generate_all(tag: str) -> None:
 
     # 1. Hero
     svg, _ = _render_hero(y_offsets["hero"], total_h, lights, ribbons, tag)
-    add_full("hero.svg", svg, f"X20CTL {ver}: PlayStation-style controller studio for EasySMX, GameSir, and Xbox")
+    add_full("hero.svg", svg, f"Voltgeist {ver}: PlayStation-style controller studio for EasySMX, GameSir, and Xbox")
 
     # 2. Top console navigation strip
-    rel_url = f"https://github.com/AmjadAAYD/x20ctl/releases/tag/{tag}"
+    rel_url = f"https://github.com/AmjadAAYD/voltgeist/releases/tag/{tag}"
     s_nav, m_nav, _ = _emit_button_row(
         "nav",
         y_offsets["nav"],
@@ -1167,7 +1167,7 @@ def generate_all(tag: str) -> None:
         lights,
         ribbons,
         [
-            (f"Download {ver}", f"Download X20CTL {ver}", True),
+            (f"Download {ver}", f"Download Voltgeist {ver}", True),
             ("FAQ & Virus Check", "Open FAQ and open-source safety guide", False),
             ("Changelog", "Open Changelog", False),
             ("Controller Not Working?", "Open Troubleshooting guide", False),
@@ -1180,7 +1180,7 @@ def generate_all(tag: str) -> None:
         s_nav,
         m_nav,
         [
-            (rel_url, f"Download X20CTL {ver}"),
+            (rel_url, f"Download Voltgeist {ver}"),
             ("docs/FAQ.md", "FAQ and open-source safety"),
             ("CHANGELOG.md", "Changelog"),
             ("IF-YOUR-CONTROLLER-ISNT-WORKING.md", "Troubleshooting guide"),
@@ -1199,8 +1199,8 @@ def generate_all(tag: str) -> None:
         lights,
         ribbons,
         [
-            ("Shop EasySMX Controllers (?ref=X20CTL)", "Buy EasySMX Controllers with referral link", True),
-            ("Support X20CTL on Ko-fi", "Support X20CTL on Ko-fi", False),
+            ("Shop EasySMX Controllers (10% Off)", "Buy EasySMX Controllers with referral link", True),
+            ("Support Voltgeist on Ko-fi", "Support Voltgeist on Ko-fi", False),
         ],
         btn_widths=[447, 447],
         gap=10,
@@ -1217,11 +1217,11 @@ def generate_all(tag: str) -> None:
 
     # 4. Animated 6-frame Console Studio Tour
     svg, _ = _render_demo(y_offsets["demo"], total_h, lights, ribbons, tag)
-    add_full("demo.svg", svg, f"Animated live studio tour of X20CTL {ver}")
+    add_full("demo.svg", svg, f"Animated live studio tour of Voltgeist {ver}")
 
     # 5. Overview & 8 Bento capabilities
     svg, _ = _render_overview(y_offsets["overview"], total_h, lights, ribbons)
-    add_full("overview.svg", svg, "Overview of all X20CTL V0.028 features")
+    add_full("overview.svg", svg, "Overview of all Voltgeist V0.028 features")
 
     # 6. Four full-width clickable Spotlights
     spotlights = [
@@ -1347,7 +1347,7 @@ def generate_all(tag: str) -> None:
         ribbons,
         [
             ("Request New Controller Support", "Open controller support request issue template", False),
-            ("Support Development on Ko-fi", "Support X20CTL on Ko-fi", False),
+            ("Support Development on Ko-fi", "Support Voltgeist on Ko-fi", False),
         ],
         btn_widths=[447, 447],
         gap=10,
@@ -1357,16 +1357,17 @@ def generate_all(tag: str) -> None:
         s_mdl,
         m_mdl,
         [
-            ("https://github.com/AmjadAAYD/x20ctl/issues/new?template=controller_request.yml", "Request Controller Support"),
+            ("https://github.com/AmjadAAYD/voltgeist/issues/new?template=controller_request.yml", "Request Controller Support"),
             ("https://ko-fi.com/x20ctl", "Support on Ko-fi"),
         ],
     )
 
     # 9. Downloads section (Windows + Linux + Metadata)
     svg, _ = _render_download_head(y_offsets["download_head"], total_h, lights, ribbons, tag)
-    add_full("download_head.svg", svg, f"Download X20CTL {ver}")
+    add_full("download_head.svg", svg, f"Download Voltgeist {ver}")
 
-    dl_base = f"https://github.com/AmjadAAYD/x20ctl/releases/download/{tag}"
+    dl_base = f"https://github.com/AmjadAAYD/voltgeist/releases/download/{tag}"
+    site_dl = "https://voltgeist.app/#download"
     s_win, m_win, _ = _emit_button_row(
         "dl_win",
         y_offsets["dl_win"],
@@ -1375,9 +1376,9 @@ def generate_all(tag: str) -> None:
         lights,
         ribbons,
         [
-            (f"Windows Setup ({ver} LZMA .exe)", f"Download X20CTL-{ver}-windows-x64-setup.exe", True),
-            ("Windows Portable (.exe)", f"Download X20CTL-{ver}-windows-x64.exe", False),
-            ("Windows MSI (.msi)", f"Download X20CTL-{ver}-windows-x64.msi", False),
+            (f"Windows Setup ({ver} LZMA .exe)", f"Download Voltgeist-{ver}-windows-x64-setup.exe", True),
+            ("Windows Portable (.exe)", f"Download Voltgeist-{ver}-windows-x64.exe", False),
+            ("Windows MSI (.msi)", f"Download Voltgeist-{ver}-windows-x64.msi", False),
         ],
         btn_widths=[364, 270, 250],
         gap=10,
@@ -1387,9 +1388,9 @@ def generate_all(tag: str) -> None:
         s_win,
         m_win,
         [
-            (f"{dl_base}/X20CTL-{ver}-windows-x64-setup.exe", "Windows NSIS Setup"),
-            (f"{dl_base}/X20CTL-{ver}-windows-x64.exe", "Windows Portable EXE"),
-            (f"{dl_base}/X20CTL-{ver}-windows-x64.msi", "Windows MSI Installer"),
+            (site_dl, "Windows NSIS Setup"),
+            (site_dl, "Windows Portable EXE"),
+            (site_dl, "Windows MSI Installer"),
         ],
     )
 
@@ -1401,9 +1402,9 @@ def generate_all(tag: str) -> None:
         lights,
         ribbons,
         [
-            ("Linux AppImage (.AppImage)", f"Download X20CTL-{ver}-linux-x86_64.AppImage", False),
-            ("Linux Debian / Ubuntu (.deb)", f"Download X20CTL-{ver}-linux-amd64.deb", False),
-            ("Linux Setup + udev (.tar.gz)", f"Download X20CTL-{ver}-linux-x64-setup.tar.gz", False),
+            ("Linux AppImage (.AppImage)", f"Download Voltgeist-{ver}-linux-x86_64.AppImage", False),
+            ("Linux Debian / Ubuntu (.deb)", f"Download Voltgeist-{ver}-linux-amd64.deb", False),
+            ("Linux Setup + udev (.tar.gz)", f"Download Voltgeist-{ver}-linux-x64-setup.tar.gz", False),
         ],
         btn_widths=[294, 294, 296],
         gap=10,
@@ -1413,9 +1414,9 @@ def generate_all(tag: str) -> None:
         s_lin,
         m_lin,
         [
-            (f"{dl_base}/X20CTL-{ver}-linux-x86_64.AppImage", "Linux AppImage"),
-            (f"{dl_base}/X20CTL-{ver}-linux-amd64.deb", "Linux Debian Package"),
-            (f"{dl_base}/X20CTL-{ver}-linux-x64-setup.tar.gz", "Linux Setup Tarball"),
+            (site_dl, "Linux AppImage"),
+            (site_dl, "Linux Debian Package"),
+            (site_dl, "Linux Setup Tarball"),
         ],
     )
 
@@ -1444,8 +1445,8 @@ def generate_all(tag: str) -> None:
         m_dmeta,
         [
             (f"{dl_base}/SHA256SUMS.txt", "SHA256SUMS.txt"),
-            ("https://github.com/AmjadAAYD/x20ctl/releases", "All Releases"),
-            ("https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet", "Legacy V0.027 Branch"),
+            ("https://github.com/AmjadAAYD/voltgeist/releases", "All Releases"),
+            ("https://github.com/AmjadAAYD/voltgeist/tree/legacy/v0.027-dotnet", "Legacy V0.027 Branch"),
             ("CONTRIBUTING.md", "Build From Source"),
         ],
     )
@@ -1497,7 +1498,7 @@ def generate_all(tag: str) -> None:
             ("EasyGamepad (X10)", "Visit EasyGamepad repository", False),
             ("PadLab (D10)", "Visit PadLab repository", False),
             ("ucon (GameSir)", "Visit ucon repository", False),
-            ("Support on Ko-fi", "Support X20CTL on Ko-fi", False),
+            ("Support on Ko-fi", "Support Voltgeist on Ko-fi", False),
         ],
         btn_widths=[220, 210, 218, 226],
         gap=10,
@@ -1547,7 +1548,7 @@ def generate_all(tag: str) -> None:
     )
 
     svg, _ = _render_end(y_offsets["end"], total_h, lights, ribbons, tag)
-    add_full("end.svg", svg, f"X20CTL {ver} footer")
+    add_full("end.svg", svg, f"Voltgeist {ver} footer")
 
     # Validate XML strictly and write every SVG slice
     max_kb = 0.0
@@ -1560,9 +1561,10 @@ def generate_all(tag: str) -> None:
     # Write stitched PlayStation-style README.md
     badges_bar = (
         '<p align="center">\n'
-        '  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/v/release/AmjadAAYD/x20ctl?style=flat-square&color=2563EB&label=Release" alt="Latest release"></a>\n'
-        '  <a href="https://github.com/AmjadAAYD/x20ctl/releases"><img src="https://img.shields.io/github/downloads/AmjadAAYD/x20ctl/total?style=flat-square&color=16A34A&label=Downloads" alt="Total downloads"></a>\n'
-        '  <a href="https://github.com/AmjadAAYD/x20ctl/stargazers"><img src="https://img.shields.io/github/stars/AmjadAAYD/x20ctl?style=flat-square&color=F59E0B&label=Stars" alt="GitHub stars"></a>\n'
+        '  <a href="https://voltgeist.app"><img src="https://img.shields.io/badge/Website-voltgeist.app-0B0F1A?style=flat-square" alt="voltgeist.app"></a> '
+'  <a href="https://github.com/AmjadAAYD/voltgeist/releases"><img src="https://img.shields.io/github/v/release/AmjadAAYD/voltgeist?style=flat-square&color=2563EB&label=Release" alt="Latest release"></a>\n'
+        '  <a href="https://github.com/AmjadAAYD/voltgeist/releases"><img src="https://img.shields.io/github/downloads/AmjadAAYD/voltgeist/total?style=flat-square&color=16A34A&label=Downloads" alt="Total downloads"></a>\n'
+        '  <a href="https://github.com/AmjadAAYD/voltgeist/stargazers"><img src="https://img.shields.io/github/stars/AmjadAAYD/voltgeist?style=flat-square&color=F59E0B&label=Stars" alt="GitHub stars"></a>\n'
         '  <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-Rust%20%2B%20Tauri%20v2-0F172A?style=flat-square" alt="Windows and Linux Rust Tauri v2">\n'
         '  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0F172A?style=flat-square" alt="GPL-3.0 License"></a>\n'
         '  <a href="https://ko-fi.com/x20ctl"><img src="https://img.shields.io/badge/Ko--fi-Support-E11D48?style=flat-square&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>\n'
@@ -1573,7 +1575,7 @@ def generate_all(tag: str) -> None:
     stitched = f'<p align="center">{"".join(html_parts)}</p>\n\n'
     highlights_block = (
         "<details>\n"
-        f"<summary><strong>X20CTL {ver} Release Highlights &amp; Build Verification</strong></summary>\n\n"
+        f"<summary><strong>Voltgeist {ver} Release Highlights &amp; Build Verification</strong></summary>\n\n"
         "- **Always-On-Top Transparent 3D Controller &amp; Battery HUD Overlay:** Dedicated transparent desktop and in-game widget (`overlay.html`) with a frosted console glass pill bar, inline scale controls (`65%`-`150%`), saved per-game screen placement, Bottom Dock **HUD Overlay** toggle, and a zoomed-in real-time 3D rendering of your exact chosen controller and color edition.\n"
         "- **Full Color Editions, Rear Paddles &amp; Official Brand Selector:** Smooth crossfade brand picker with an official-style Xbox Sphere emblem and complete front/rear color editions across EasySMX, GameSir (`G7 Pro 8K`, `G7 Pro`, `G7 SE`, `Cyclone 2`, `Tarantula Pro 8K`), and Xbox Series X|S (`Carbon Black`, `Robot White`, `Pulse Red`, `Shock Blue`, `Electric Volt`, `Velocity Green`, `Astral Purple`, `Elite Series 2` with 4 rear paddles `P1`-`P4`).\n"
         "- **Community Profile, Live Badge Equip &amp; `#easysmx` Channel:** Pure-Rust NIST P-256 (`secp256r1`) ECDSA registration with SHA-256 proof-of-work so every new member appears live in Cloudflare D1 Members, plus a **My Profile &amp; Badges** modal for viewing owned badges, equipping/unequipping badges live, and chatting in `#easysmx` and `#gamesir`.\n"
@@ -1583,16 +1585,16 @@ def generate_all(tag: str) -> None:
         "</details>\n\n"
     )
     footer_note = (
-        '<p align="center"><sub>Like X20CTL? Star the repo to help other EasySMX, GameSir &amp; Xbox owners find it · '
+        '<p align="center"><sub>Like Voltgeist? Star the repo to help other EasySMX, GameSir &amp; Xbox owners find it · '
         '<a href="docs/FAQ.md">FAQ</a> · '
         '<a href="IF-YOUR-CONTROLLER-ISNT-WORKING.md">Troubleshooting</a> · '
         '<a href="https://x.com/AmjadCTL">Updates on X (@AmjadCTL)</a> · '
-        '<a href="https://github.com/AmjadAAYD/x20ctl/discussions">Discussions</a> · '
-        '<a href="https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet">Legacy V0.027 (.NET)</a> · '
+        '<a href="https://voltgeist.app">voltgeist.app</a> · <a href="https://github.com/AmjadAAYD/voltgeist/discussions">Discussions</a> · '
+        '<a href="https://github.com/AmjadAAYD/voltgeist/tree/legacy/v0.027-dotnet">Legacy V0.027 (.NET)</a> · '
         'Plain text in <a href="README.plain.md">README.plain.md</a>.</sub></p>\n'
     )
     (ROOT / "README.md").write_text(
-        badges_bar + stitched + highlights_block + footer_note,
+        "[![Voltgeist controller studio for Windows and Linux](assets/readme/signal.png)](https://voltgeist.app)\n\n# Voltgeist\n\nTune sticks and triggers, remap buttons and save per-game profiles for EasySMX, GameSir and Xbox controllers. Available for Windows and Linux.\n\n[Download Voltgeist](https://voltgeist.app/#download) · [Supported hardware](https://voltgeist.app/#controllers) · [Installation and usage](README.plain.md) · [Upgrade guide](UPGRADING.md)\n\nEarlier builds carry the X20CTL name. Your sharing codes and backups still work.\n\n" + highlights_block.replace("Voltgeist V", "V", 1) + footer_note,
         encoding="utf-8",
         newline="\n",
     )

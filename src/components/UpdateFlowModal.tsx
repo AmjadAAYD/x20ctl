@@ -126,7 +126,7 @@ export function UpdateFlowModal({
                 textTransform: "uppercase",
               }}
             >
-              GITHUB IN-APP UPDATE · AMJADAAYD/X20CTL
+              GITHUB IN-APP UPDATE · AMJADAAYD/VOLTGEIST
             </div>
             <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700, marginTop: 3 }}>
               {release.title}

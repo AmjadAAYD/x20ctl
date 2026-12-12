@@ -1,3 +1,4 @@
+import "./lib/storageMigration";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/console.css";

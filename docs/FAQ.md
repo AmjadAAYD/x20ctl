@@ -1,16 +1,16 @@
 # Frequently Asked Questions (FAQ)
 
-## Is X20CTL a virus? Why did Windows SmartScreen warn me?
+## Is Voltgeist a virus? Why did Windows SmartScreen warn me?
 
-**No. X20CTL is 100% open-source, local-first software licensed under GPL-3.0.**
+**No. Voltgeist is 100% open-source, local-first software licensed under GPL-3.0.**
 
 Windows Defender SmartScreen shows an *"Unknown publisher"* warning on almost every independent open-source Windows executable that does not pay annually for an Extended Validation (EV) code-signing certificate. That prompt means *"this binary is new or unsigned"*, not that malware was detected.
 
-You can verify X20CTL yourself:
+You can verify Voltgeist yourself:
 
-1. **Full source code is public** right here in [`AmjadAAYD/x20ctl`](https://github.com/AmjadAAYD/x20ctl) (Rust backend + React/TypeScript UI).
+1. **Full source code is public** right here in [`AmjadAAYD/voltgeist`](https://github.com/AmjadAAYD/voltgeist) (Rust backend + React/TypeScript UI).
 2. **Reproducible CI builds & checksums:** Every official release is built from source by GitHub Actions (`.github/workflows/release.yml`) and published with `SHA256SUMS.txt`.
-3. **Standard-user app:** X20CTL does not require permanent administrator privileges, never injects into game processes, never flashes firmware, and never installs HidHide.
+3. **Standard-user app:** Voltgeist does not require permanent administrator privileges, never injects into game processes, never flashes firmware, and never installs HidHide.
 4. **Build it yourself:** Anyone can clone the repo and run `cargo test --workspace` and `npm run tauri build` locally.
 
 ## Which controllers are supported?
@@ -19,13 +19,13 @@ You can verify X20CTL yourself:
 - **GameSir (Native VID `0x3537` HID + PC Mode):** G7 Pro 8K, G7 Pro, Cyclone 2, Tarantula Pro 8K, and G7 SE (onboard memory banks, Precision Response curves, RGB/Home Ring, Eco Mode, `GAMESIR:...` share codes, and fast battery reader).
 - **Xbox & Generic Controllers:** Standard Xbox Series/One/360 and XInput/evdev gamepads work with live battery/input telemetry, Smart Diagnostics, and PC Mode remapping/curves/macros.
 
-## Is X20CTL official EasySMX or GameSir software?
+## Is Voltgeist official EasySMX or GameSir software?
 
-No. X20CTL is an independent, community-built open-source alternative and is **not affiliated with EasySMX, GameSir, or Microsoft**. No manufacturer firmware or proprietary binaries are bundled.
+No. Voltgeist is an independent, community-built open-source alternative and is **not affiliated with EasySMX, GameSir, or Microsoft**. No manufacturer firmware or proprietary binaries are bundled.
 
-## Does X20CTL run on Linux?
+## Does Voltgeist run on Linux?
 
-Yes. X20CTL provides first-class Linux support with native `/dev/hidraw*` and sysfs controller detection, `evdev` telemetry, `/dev/uinput` virtual PC Mode, PulseAudio/PipeWire audio haptics, MPRIS media controls, XDG Discord Rich Presence, Steam/Lutris/Heroic game discovery, and a one-command setup script (`packaging/linux/install-linux.sh`) for udev rules and PC Mode.
+Yes. Voltgeist provides first-class Linux support with native `/dev/hidraw*` and sysfs controller detection, `evdev` telemetry, `/dev/uinput` virtual PC Mode, PulseAudio/PipeWire audio haptics, MPRIS media controls, XDG Discord Rich Presence, Steam/Lutris/Heroic game discovery, and a one-command setup script (`packaging/linux/install-linux.sh`) for udev rules and PC Mode.
 
 ## What does Eco Battery Saver actually do?
 
@@ -34,7 +34,7 @@ Yes. X20CTL provides first-class Linux support with native `/dev/hidraw*` and sy
 
 ## Why is there an iGPU Fast Mode?
 
-Many laptops and budget desktops run on Intel UHD/HD/Iris or AMD Radeon/Vega integrated graphics, where heavy glass blur (`backdrop-filter`) and WebGL background shaders cause lag. X20CTL automatically detects integrated GPUs on launch and switches to **Fast (iGPU)** mode so clicking games, switching tabs, and editing curves stays instant. You can override this anytime in **Settings -> Appearance & Motion**.
+Many laptops and budget desktops run on Intel UHD/HD/Iris or AMD Radeon/Vega integrated graphics, where heavy glass blur (`backdrop-filter`) and WebGL background shaders cause lag. Voltgeist automatically detects integrated GPUs on launch and switches to **Fast (iGPU)** mode so clicking games, switching tabs, and editing curves stays instant. You can override this anytime in **Settings -> Appearance & Motion**.
 
 ## What is PC Mode and why is ViGEmBus optional?
 
@@ -42,4 +42,4 @@ Native hardware configuration writes directly to onboard controller memory on su
 
 ## Where did the older `.NET` (`V0.027`) version go?
 
-The legacy C#/.NET codebase is preserved permanently on the [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet) branch and in the historical GitHub Releases (`v0.017` through `v0.027`).
+The legacy C#/.NET codebase is preserved permanently on the [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/voltgeist/tree/legacy/v0.027-dotnet) branch and in the historical GitHub Releases (`v0.017` through `v0.027`).

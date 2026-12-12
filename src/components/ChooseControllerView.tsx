@@ -319,8 +319,8 @@ export function ChooseControllerView({
       >
         <div className="x20-no-drag" style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <img
-            src="/brand/x20ctl-icon.png"
-            alt="X20CTL"
+            src="/brand/voltgeist-icon.png"
+            alt="Voltgeist"
             style={{ width: 32, height: 32, borderRadius: 8 }}
           />
           <span
@@ -332,7 +332,7 @@ export function ChooseControllerView({
               letterSpacing: "-0.02em",
             }}
           >
-            X20CTL
+            Voltgeist
           </span>
           <span style={{ fontSize: 14.5, color: "rgba(182, 200, 228, 0.8)" }}>
             Choose a controller

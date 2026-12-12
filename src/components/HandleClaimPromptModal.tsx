@@ -6,8 +6,8 @@ import { playCue } from "../audio";
 import { tr } from "../i18n";
 import { useEscapeLayer } from "../lib/escapeStack";
 
-export const HANDLE_PROMPT_NEVER_KEY = "x20ctl_handle_prompt_never_v1";
-export const HANDLE_PROMPT_SNOOZE_UNTIL_KEY = "x20ctl_handle_prompt_snooze_until_v1";
+export const HANDLE_PROMPT_NEVER_KEY = "voltgeist_handle_prompt_never_v1";
+export const HANDLE_PROMPT_SNOOZE_UNTIL_KEY = "voltgeist_handle_prompt_snooze_until_v1";
 export const HANDLE_PROMPT_SNOOZE_MS = 2 * 24 * 60 * 60 * 1000; // 2 days
 
 export function shouldShowHandleClaimPrompt(): boolean {
@@ -133,7 +133,7 @@ export function HandleClaimPromptModal({
                 boxShadow: "0 0 8px rgba(96, 165, 250, 0.85)",
               }}
             />
-            X20CTL Identity
+            Voltgeist Identity
           </span>
         </div>
 

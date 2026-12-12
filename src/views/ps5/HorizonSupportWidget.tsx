@@ -7,7 +7,7 @@ import { SUPPORT_KOFI_URL, SUPPORT_REFERRAL_URL } from "../../components/Support
 import { useEscapeLayer } from "../../lib/escapeStack";
 
 /**
- * Standalone X20CTL-styled Heart Support pill positioned up top right beside Community.
+ * Standalone Voltgeist-styled Heart Support pill positioned up top right beside Community.
  * Clicking smoothly blurs the screen and presents the Ko-fi & EasySMX Referral modal.
  */
 export function HorizonSupportWidget() {
@@ -90,7 +90,7 @@ export function HorizonSupportWidget() {
                 </div>
                 <div>
                   <h2 style={{ fontFamily: "var(--font-display)", fontSize: 23, fontWeight: 700, color: "#FFFFFF" }}>
-                    Support X20CTL
+                    Support Voltgeist
                   </h2>
                   <p style={{ fontSize: 13.5, color: "rgba(210, 220, 234, 0.72)", marginTop: 3 }}>
                     100% free and open-source. Help fund EasySMX protocol captures and testing.
@@ -149,7 +149,7 @@ export function HorizonSupportWidget() {
                   <span style={{ fontSize: 13, color: "#FDA4AF" }}>&#x2197;</span>
                 </div>
                 <div style={{ fontSize: 13, color: "rgba(226, 232, 240, 0.8)", lineHeight: 1.48 }}>
-                  Buy me a coffee on ko-fi.com/x20ctl to support hardware captures and new features.
+                  Buy me a coffee on Ko-fi to support hardware captures and new features.
                 </div>
                 <span style={{ fontSize: 12, fontWeight: 600, color: "#FECDD3" }}>
                   Open Ko-fi
@@ -192,7 +192,7 @@ export function HorizonSupportWidget() {
                   </span>
                 </div>
                 <div style={{ fontSize: 13, color: "rgba(226, 232, 240, 0.8)", lineHeight: 1.48 }}>
-                  Get 10% off official EasySMX controllers at easysmx.com while supporting X20CTL.
+                  Get 10% off official EasySMX controllers at easysmx.com while supporting Voltgeist.
                 </div>
                 <span style={{ fontSize: 12, fontWeight: 600, color: "#A7F3D0" }}>
                   Open EasySMX Store
@@ -217,7 +217,7 @@ export function HorizonSupportWidget() {
           playCue(open ? "back" : "enter");
           setOpen((v) => !v);
         }}
-        title="Support X20CTL (Ko-fi & EasySMX 10% Off Referral)"
+        title="Support Voltgeist (Ko-fi & EasySMX 10% Off Referral)"
         style={{
           height: 42,
           padding: "0 16px",

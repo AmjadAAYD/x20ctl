@@ -8,8 +8,8 @@ Quick troubleshooting guide for **EasySMX**, **GameSir**, and **Xbox / Generic**
 
 - **Power & mode check:** Confirm the controller is powered on and visible in Windows (`joy.cpl` or **Settings -> Bluetooth & devices**) or Linux (`ls /dev/input/event*` and `ls /dev/hidraw*`).
 - **GameSir controllers (VID `0x3537`):** Make sure the controller is in PC / XInput or native HID mode (not Switch or Android mode) when flashing onboard banks. Over 2.4 GHz or wired USB, close GameSir Nexus before applying changes so both apps do not contend for the `0xFFF0` HID interface.
-- **EasySMX X20 / X20 Pro over 2.4 GHz + BLE:** You can play over the 2.4 GHz receiver while X20CTL configures lighting and native settings over BLE. Keep your PC's Bluetooth radio turned on (no manual Windows pairing is required for KeyLinker BLE discovery).
-- **Linux permissions:** Run `./packaging/linux/install-linux.sh --with-pc-mode` (or install `packaging/linux/99-x20ctl-controllers.rules` to `/etc/udev/rules.d/` and add your user to the `input` group), then **unplug and replug** the controller (or log out and back in once).
+- **EasySMX X20 / X20 Pro over 2.4 GHz + BLE:** You can play over the 2.4 GHz receiver while Voltgeist configures lighting and native settings over BLE. Keep your PC's Bluetooth radio turned on (no manual Windows pairing is required for KeyLinker BLE discovery).
+- **Linux permissions:** Run `./packaging/linux/install-linux.sh --with-pc-mode` (or install `packaging/linux/99-voltgeist-controllers.rules` to `/etc/udev/rules.d/` and add your user to the `input` group), then **unplug and replug** the controller (or log out and back in once).
 
 ## Random mid-game disconnects (G7 Pro 8K, 2.4 GHz dongles, USB)
 
@@ -19,23 +19,23 @@ Quick troubleshooting guide for **EasySMX**, **GameSir**, and **Xbox / Generic**
 
 ## Battery level takes time or shows unavailable
 
-- **GameSir (`0x3537`):** X20CTL polls battery status within ~450 ms of connection and refreshes every 12 seconds. Wired-only pads (such as G7 SE) do not carry an internal battery.
+- **GameSir (`0x3537`):** Voltgeist polls battery status within ~450 ms of connection and refreshes every 12 seconds. Wired-only pads (such as G7 SE) do not carry an internal battery.
 - **EasySMX BLE:** KeyLinker reports 4-level battery brackets over BLE. Make sure Bluetooth is enabled if you are connected via 2.4 GHz dongle.
 - **Xbox / Generic XInput:** Windows XInput reports 4-step battery levels for wireless Xbox pads; wired third-party XInput controllers may report wired/full status only.
 
 ## PC Mode is not working or games see double inputs
 
-- **Windows:** Open **Studio -> PC Mode** to verify that **ViGEmBus 1.22.0** is installed. X20CTL never installs HidHide (to keep Bluetooth stable); if a game reads both the physical pad and virtual pad simultaneously, enable Steam Input exclusion or switch to native onboard hardware banks where supported (EasySMX X20/X20 Pro/X10/D10 and GameSir models).
+- **Windows:** Open **Studio -> PC Mode** to verify that **ViGEmBus 1.22.0** is installed. Voltgeist never installs HidHide (to keep Bluetooth stable); if a game reads both the physical pad and virtual pad simultaneously, enable Steam Input exclusion or switch to native onboard hardware banks where supported (EasySMX X20/X20 Pro/X10/D10 and GameSir models).
 - **Linux:** Confirm `/dev/uinput` exists and is writable (`ls -l /dev/uinput`) and that the `uinput` kernel module is loaded (`lsmod | grep uinput`).
-- **Auto-disconnect safety:** Removing your controller from your active list or quitting X20CTL immediately tears down the virtual PC Mode gamepad so no phantom controller stays attached.
+- **Auto-disconnect safety:** Removing your controller from your active list or quitting Voltgeist immediately tears down the virtual PC Mode gamepad so no phantom controller stays attached.
 
 ## App feels slow on integrated graphics or an older laptop
 
-- X20CTL automatically enables **Fast (iGPU)** mode on Intel UHD/HD/Iris, AMD Radeon/Vega integrated graphics, and low-core systems.
+- Voltgeist automatically enables **Fast (iGPU)** mode on Intel UHD/HD/Iris, AMD Radeon/Vega integrated graphics, and low-core systems.
 - You can manually switch between **Auto**, **Fast (iGPU)**, **Balanced**, and **Full Visuals** anytime under **Settings -> Appearance & Motion -> Graphics & Performance Mode**.
 
 ## Hardware factory reset & firmware notes
 
-- **X20CTL never flashes firmware.** If you need to upgrade or downgrade manufacturer firmware, open **Settings -> Feedback & Support -> Controller Scan** and select the firmware option for direct, model-specific official instructions.
+- **Voltgeist never flashes firmware.** If you need to upgrade or downgrade manufacturer firmware, open **Settings -> Feedback & Support -> Controller Scan** and select the firmware option for direct, model-specific official instructions.
 - **EasySMX X20 / X20 Pro hardware reset:** Hold **C** on the controller for 5 seconds to restore factory onboard defaults.
-- **App reset:** Delete `%LocalAppData%\X20Ctl` (Windows) or `~/.config/x20ctl` (Linux), or use **Settings -> Reset** inside X20CTL.
+- **App reset:** Delete `%LocalAppData%\Voltgeist` (Windows) or `~/.config/voltgeist` (Linux), or use **Settings -> Reset** inside Voltgeist.

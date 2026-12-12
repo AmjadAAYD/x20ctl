@@ -383,7 +383,7 @@ export function DisconnectDiagnosticsPanel() {
             }}
           >
             {armed
-              ? "Watching live USB PnP & XInput packets in the background. Leave X20CTL open or minimized to tray while playing; any disconnect/reconnect will be captured with exact cause."
+              ? "Watching live USB PnP & XInput packets in the background. Leave Voltgeist open or minimized to tray while playing; any disconnect/reconnect will be captured with exact cause."
               : "Click 'Start Watchdog' before launching a game to capture mid-game disconnects, offline duration, and whether the USB receiver reset or stayed online."}
           </div>
         ) : (

@@ -2,15 +2,15 @@
 
 ## [V0.028] - 2026-12-11
 
-Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on one lean native codebase. Introduces native GameSir HID support (`VID 0x3537`), a transparent always-on-top 3D Controller and Battery HUD Overlay with a frosted console glass pill bar and per-game saved placement, a multi-provider Game Metadata and Artwork Database engine (LaunchBox GamesDB, SteamGridDB, TheGamesDB, IGDB, EmuMovies) with direct game-file scanning and native Win32 `ShellExecuteW` launching, accurate cross-transport battery telemetry across GameSir, EasySMX, and Xbox controllers, full GameSir and Xbox colorway editions with rear paddles, live ECDSA P-256 Community profile registration and badge equipping, the Horizon Console-OS shell, global Guide-button daemon, Quick Tray Blade, Discord Rich Presence, Smart Diagnosis, Disconnect Watchdog, and Integrated-GPU Fast Mode. The legacy `.NET 10` codebase from `V0.027` remains archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/x20ctl/tree/legacy/v0.027-dotnet).
+Full Rust + Tauri v2 + React 19 rewrite of Voltgeist uniting Windows and Linux on one lean native codebase. Introduces native GameSir HID support (`VID 0x3537`), a transparent always-on-top 3D Controller and Battery HUD Overlay with a frosted console glass pill bar and per-game saved placement, a multi-provider Game Metadata and Artwork Database engine (LaunchBox GamesDB, SteamGridDB, TheGamesDB, IGDB, EmuMovies) with direct game-file scanning and native Win32 `ShellExecuteW` launching, accurate cross-transport battery telemetry across GameSir, EasySMX, and Xbox controllers, full GameSir and Xbox colorway editions with rear paddles, live ECDSA P-256 Community profile registration and badge equipping, the Horizon Console-OS shell, global Guide-button daemon, Quick Tray Blade, Discord Rich Presence, Smart Diagnosis, Disconnect Watchdog, and Integrated-GPU Fast Mode. The legacy `.NET 10` codebase from `V0.027` remains archived on branch [`legacy/v0.027-dotnet`](https://github.com/AmjadAAYD/voltgeist/tree/legacy/v0.027-dotnet).
 
 ### Added
 
 - **Always-On-Top Draggable Transparent 3D Controller & Battery HUD Overlay (`overlay.html`).**
   - Dedicated pre-declared transparent, frameless, taskbar-free overlay window (`overlay.html`) where ONLY the sleek macOS/console-style frosted pill bar has glass fill while the zoomed-in 3D controller floats cleanly over borderless games and the desktop with zero idle CPU/GPU overhead when hidden. Switchable between **3D Pad + Glass Bar**, **Glass Battery Bar**, and **3D Pad Only**.
   - **Per-Controller & Per-Colorway Front 3D Renderer (`Controller3DMini`):** Mirrors the exact active controller and chosen color edition (every EasySMX, GameSir, and Xbox variant) inside a zoomed 3D perspective stage with colorway-matched accent lighting, optional 3D chassis lean, translucent macOS-style hinged 3D analog triggers (`LT` / `RT`), depressing 3D bumpers (`LB` / `RB`), high-DPI 3D sculpted concave thumbsticks, glossy face button glow, directional D-pad tilt, and dual-source native XInput + Web Gamepad live input.
-  - **Per-Game Saved Placements, Inline Scaling & Bottom Dock Switch:** Automatically detects the foreground game via `x20-pcmode` and saves/restores an independent `(x, y)` screen position per game in `%LOCALAPPDATA%\X20Ctl\overlay-config.json` (or `$XDG_CONFIG_HOME/x20ctl/overlay-config.json` on Linux). Includes live opacity (`45%`-`100%`), smooth widget scaling (`65%`-`150%` via Settings or inline `-` / `+` buttons), live color variant pills in Settings, and an instant **HUD Overlay (ON / OFF)** toggle tile in the Bottom Controller Dock and System-Tray Quick Blade.
-- **Multi-Source Game Metadata & Artwork Database Engine (`crates/x20-protocol/src/gamedb.rs`).**
+  - **Per-Game Saved Placements, Inline Scaling & Bottom Dock Switch:** Automatically detects the foreground game via `voltgeist-pcmode` and saves/restores an independent `(x, y)` screen position per game in `%LOCALAPPDATA%\Voltgeist\overlay-config.json` (or `$XDG_CONFIG_HOME/voltgeist/overlay-config.json` on Linux). Includes live opacity (`45%`-`100%`), smooth widget scaling (`65%`-`150%` via Settings or inline `-` / `+` buttons), live color variant pills in Settings, and an instant **HUD Overlay (ON / OFF)** toggle tile in the Bottom Controller Dock and System-Tray Quick Blade.
+- **Multi-Source Game Metadata & Artwork Database Engine (`crates/voltgeist-protocol/src/gamedb.rs`).**
   - Expands game title recognition, genres, icons, clear logos, box covers, and hero wallpapers far beyond the built-in 800-game catalog across five external game databases plus Steam Storefront:
     - **LaunchBox GamesDB (`gamesdb.launchbox-app.com`):** One-click local sync streaming `Metadata.zip` (`Metadata.xml`) directly with zero DOM allocation into an O(1) indexed local JSON database (`100,000+` titles) paired with `images.launchbox-app.com` fanart, clear logos, icons, and box fronts (no API key required).
     - **SteamGridDB (`steamgriddb.com` API v2):** Optional API key lookup by Steam AppID or autocomplete search fetching heroes, grids, transparent logos, and icons.
@@ -19,7 +19,7 @@ Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on o
     - **EmuMovies (`emumovies.com`):** Local **EmuMovies Sync** media folder scanner (matching `Fanart`, `Background`, `Clear Logo`, `Box`, `Icon`, and `Snap` directories via `file:///` caching) plus optional `api3.emumovies.com` bearer search.
   - Integrated directly into automatic game enrichment, manual game matching, the expanded **Game Wallpaper Modal** (raised from 6 to 24 deduplicated slots per game with provider source badges and inline live database search), and **Settings -> Game Databases**.
 - **Native GameSir Protocol & Hardware Suite (`VID 0x3537`, Vendor HID Usage Page `0xFFF0`).**
-  - Full binary packet codecs (`crates/x20-protocol/src/gamesir.rs`) and cross-platform HID transport (`crates/x20-transport/src/gamesir_hid.rs`, Win32 `hid.dll` + Linux `/dev/hidraw*`) supporting **GameSir G7 Pro 8K**, **GameSir G7 Pro**, **GameSir Cyclone 2**, **GameSir Tarantula Pro 8K**, and **GameSir G7 SE**.
+  - Full binary packet codecs (`crates/voltgeist-protocol/src/gamesir.rs`) and cross-platform HID transport (`crates/voltgeist-transport/src/gamesir_hid.rs`, Win32 `hid.dll` + Linux `/dev/hidraw*`) supporting **GameSir G7 Pro 8K**, **GameSir G7 Pro**, **GameSir Cyclone 2**, **GameSir Tarantula Pro 8K**, and **GameSir G7 SE**.
   - Onboard memory bank read/write sync (Banks 1-4 plus Bank 5 Shift Layer where supported) and portable `GAMESIR:` share-code import/export.
   - Hardware tuning controls: selectable polling rates up to **8000 Hz**, 10/11/12-bit stick resolution and Raw Mode toggle, 0.1% 16-bit stick/trigger deadzones and anti-deadzones, Shift Layer and 3-key button chords, **Tarantula Pro 8K** 9-extra-button matrix + motorized ABXY swap and NFC flags, **G7 Pro** impulse trigger force/sync flags, dual-block Aim & Tilt 6-axis gyro configuration, 3.5 mm headset audio routing, and per-game auto-switching profiles with playtime counters.
   - Per-model hardware lighting: **Cyclone 2** 4-zone keyframe animation editor (`Bank 0x20`, up to 8 frames, speed/brightness, Home/Profile LED swap) and **G7 Pro 8K** 4-quadrant circular Home Ring (HSB `0`-`359`) + charging dock LED mode, brightness, auto-on/off, and sleep timers.
@@ -62,13 +62,13 @@ Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on o
 ### Changed
 
 - **Complete Rust + Tauri v2 + React 19 Rewrite & 76%-91% Smaller Binaries.**
-  - Replaced the separate Windows `.NET 10` WPF, Linux Avalonia, and C++ `native-core` codebases with a unified 6-crate Rust workspace (`x20-protocol`, `x20-transport`, `x20-pcmode`, `x20-haptics`, `x20-community`, `x20-agent`) hosted by Tauri v2.
+  - Replaced the separate Windows `.NET 10` WPF, Linux Avalonia, and C++ `native-core` codebases with a unified 6-crate Rust workspace (`voltgeist-protocol`, `voltgeist-transport`, `voltgeist-pcmode`, `voltgeist-haptics`, `voltgeist-community`, `voltgeist-agent`) hosted by Tauri v2.
   - Cut build footprints drastically compared to `V0.027`: Windows portable `.exe` dropped from `214.53 MB` to `18.45 MB` (`-91.4%`), Linux `.AppImage` from `65.93 MB` to `15.76 MB` (`-76.1%`), and Linux setup tarball from `68.98 MB` to `12.79 MB` (`-81.5%`), alongside new Windows LZMA NSIS (`12.14 MB`), `.msi` (`13.28 MB`), and Linux `.deb` (`13.05 MB`) packages.
 - **Unprivileged Launch & Windows 11 Task Manager `Apps` Grouping.**
-  - Removed forced startup UAC elevation; X20CTL runs as a standard desktop process and requests elevation only when explicitly invoking ViGEmBus setup or Bluetooth/HidHide repair.
+  - Removed forced startup UAC elevation; Voltgeist runs as a standard desktop process and requests elevation only when explicitly invoking ViGEmBus setup or Bluetooth/HidHide repair.
   - Added native `WS_CAPTION` + `WM_NCCALCSIZE` window subclassing so the frameless window groups under **Apps** in Windows 11 Task Manager instead of Background Processes.
 - **Native Rust Linux Hardware Parity.**
-  - Replaced Avalonia and Python helper scripts with native Rust Linux backends: `/dev/hidraw*` (GameSir), `/sys/bus/usb` and `/sys/bus/hid` PnP enumeration, `/dev/input/js*` polling, `/dev/uinput` virtual gamepads, PipeWire/PulseAudio `parec` audio loopback, MPRIS media transport, XDG Discord IPC, native Steam/Lutris/Heroic game scanning, and `packaging/linux/install-linux.sh` with `99-x20ctl-controllers.rules`.
+  - Replaced Avalonia and Python helper scripts with native Rust Linux backends: `/dev/hidraw*` (GameSir), `/sys/bus/usb` and `/sys/bus/hid` PnP enumeration, `/dev/input/js*` polling, `/dev/uinput` virtual gamepads, PipeWire/PulseAudio `parec` audio loopback, MPRIS media transport, XDG Discord IPC, native Steam/Lutris/Heroic game scanning, and `packaging/linux/install-linux.sh` with `99-voltgeist-controllers.rules`.
 - **PC Mode Virtual Targets & Safer Hot-Swap Lifecycle.**
   - Updated virtual controller targets to `Xbox 360`, `DualSense` (Standard HID), and `XInput Standard`.
   - Eliminated spurious startup connect chimes and unintended PC Mode activation; removing a controller tears down PC Mode cleanly, and hardware hot-swaps reconcile slots without overwriting manual selections.
@@ -79,7 +79,7 @@ Full Rust + Tauri v2 + React 19 rewrite of X20CTL uniting Windows and Linux on o
 
 ### Fixed
 
-- **Native Game Launching & Direct Game-File Discovery (`crates/x20-protocol/src/games.rs`).**
+- **Native Game Launching & Direct Game-File Discovery (`crates/voltgeist-protocol/src/games.rs`).**
   - Fixed dashboard **Play** buttons passing `game.id` instead of `launch_uri` and `install_dir`, and added backend resolution so launching by game ID, URI, or executable path always resolves the real target.
   - Replaced `cmd /C start` and raw `Command::new` spawns with native Win32 `ShellExecuteW` (handling UAC elevation for games like Genshin Impact, preserving `&` and `?` in Epic/Steam protocol URIs, passing `--launch-product=...` via `RiotClientServices.exe` for Riot Vanguard titles, and passing `--app` for Roblox Desktop Player) plus real Linux `xdg-open` and direct binary spawning.
   - Added direct game-engine file detection (`has_game_engine_signature`: Unity, Unreal `Content/Paks`, Steamworks, EOS, Godot, RPG Maker, Ren'Py, FMOD/Wwise/Bink/DLSS) so standalone, portable, and indie titles are discovered directly from their game files without picking up launchers or desktop utilities.
@@ -111,14 +111,14 @@ This major release introduces the in-app **Community Browser & Workshop Hub**, c
 
 ### Added
 
-- **Community Browser & Workshop Hub.** Full in-app Community Hub across both Native Mode (`X20`, `X20 Pro`) and PC Mode (`X20 Pro`, `X20`, `X05 Pro`, `X10`, `X15`, `D10`, `Dune 8K`, `Generic XInput`) with strict per-device capability filtering and a read-only web showcase at `x20ctl-workshop.aaydamjad.workers.dev`. Includes 27 achievement emblems (including time-limited mythic `OG V0.026` and first-100 `Founding 100` badges) with rarity filters and animated unlock toasts, **Watchers / Watching** scope filter, 1-click game tags, upvotes, install counters, **Works Great** hardware verification, Setup Requests, Owner Notes, Polls & Challenges, Alerts Bell drawer, Top-3 podium Leaderboard (`Karma`, `Most Installed`, `Most Watched`), and offline pause via **Tools -> Offline mode**.
+- **Community Browser & Workshop Hub.** Full in-app Community Hub across both Native Mode (`X20`, `X20 Pro`) and PC Mode (`X20 Pro`, `X20`, `X05 Pro`, `X10`, `X15`, `D10`, `Dune 8K`, `Generic XInput`) with strict per-device capability filtering and a read-only web showcase at `api.voltgeist.app`. Includes 27 achievement emblems (including time-limited mythic `OG V0.026` and first-100 `Founding 100` badges) with rarity filters and animated unlock toasts, **Watchers / Watching** scope filter, 1-click game tags, upvotes, install counters, **Works Great** hardware verification, Setup Requests, Owner Notes, Polls & Challenges, Alerts Bell drawer, Top-3 podium Leaderboard (`Karma`, `Most Installed`, `Most Watched`), and offline pause via **Tools -> Offline mode**.
 - **Rich Visual Inspect & Compare Previews.** Clicking **Inspect** (or **Compare & 5s Live Test**) renders category-specific interactive breakdowns instead of plain summaries: **Screen Art** mounts the `160x80` PNG/GIF inside interactive **Black X20 Pro** and **White X20 Pro** hardware frames with a `2x` pixel-accurate view; **RGB Lighting** shows animated dual moving grip LED strips with mode and brightness readouts; **Analog Curves** plots the response curve, inner deadzone band, outer limit, control points, and stick deadzone ring; **Full Setups / Packs** break down all 4 stick and trigger channels, button remaps, vibration motors, and macro slots; and **Vibration** and **Macros** show motor envelopes and step timelines.
 - **Discord-Style Chat Tab, 1-on-1 DMs & Live Claimed Roster.** 3-column **Chat** workspace featuring public channels (`#general`, `#setups-help`, `#screen-art`, `#announcements`), 1-on-1 Direct Messages, inline replies, emoji reactions, role-colored handles, pinned announcements, and a live right-hand **Online / Offline** claimed member roster. Clicking the top-bar online counter opens the member browser to inspect profiles or start a DM.
-- **3-Layer Permanent Handle & Identity Vault.** Claimed handles and ECDSA P-256 keys (`X20-XXXX-XXXX` UIDs and `X20K1.` recovery keys) persist across `LocalAppData`, `Roaming\X20CTL-Vault`, and `HKCU\Software\X20CTL\IdentityVault`, and uninstallers preserve the vault so updating, uninstalling, or redownloading keeps your handle intact.
+- **3-Layer Permanent Handle & Identity Vault.** Claimed handles and ECDSA P-256 keys (`X20-XXXX-XXXX` UIDs and `X20K1.` recovery keys) persist across `LocalAppData`, `Roaming\Voltgeist-Vault`, and `HKCU\Software\Voltgeist\IdentityVault`, and uninstallers preserve the vault so updating, uninstalling, or redownloading keeps your handle intact.
 - **Supporter & Badge Perks.** Verified Owners and Supporters unlock animated `64x64` GIF avatars, instant catalog publishing with zero cooldown, extended chat messages with zero slowmode, and distinct role colors; earned achievement badges (`Legend Maker`, `Master Maker`, `Pro Contributor`, `OG Maker`) unlock shorter upload cooldowns, higher chat limits, and custom handle colors.
-- **EasySMX D10 Direct USB & 6-Axis Motion Support (`D10 Motion`).** Built on the [Murphy605/PadLab](https://github.com/Murphy605/PadLab) (GPL-3.0) protocol: built-in WinUSB driver switching/recovery (`EP81`/`EP83`/`EP02` wired and `C0/5A` + `C0/5C` 2.4 GHz; note that 2.4 GHz wireless motion requires PadLab's modified receiver firmware, as X20CTL itself does not flash firmware), native Buttons/Curves/Macros/Vibration editing, complementary 6-axis steering/aim/gyro-mouse fusion with trajectory gating, 18-45 Hz motor harmonic cancellation, mid-range boost, resting + 15-pose 3-axis ellipsoid calibration, direct `M1`/`M2` macro & keyboard/mouse routing, `M + D-Pad` quick slots with haptic confirmation pulses, stuck-rumble/disconnect watchdogs, and per-game auto-switching profiles.
+- **EasySMX D10 Direct USB & 6-Axis Motion Support (`D10 Motion`).** Built on the [Murphy605/PadLab](https://github.com/Murphy605/PadLab) (GPL-3.0) protocol: built-in WinUSB driver switching/recovery (`EP81`/`EP83`/`EP02` wired and `C0/5A` + `C0/5C` 2.4 GHz; note that 2.4 GHz wireless motion requires PadLab's modified receiver firmware, as Voltgeist itself does not flash firmware), native Buttons/Curves/Macros/Vibration editing, complementary 6-axis steering/aim/gyro-mouse fusion with trajectory gating, 18-45 Hz motor harmonic cancellation, mid-range boost, resting + 15-pose 3-axis ellipsoid calibration, direct `M1`/`M2` macro & keyboard/mouse routing, `M + D-Pad` quick slots with haptic confirmation pulses, stuck-rumble/disconnect watchdogs, and per-game auto-switching profiles.
 - **Full Native EasySMX X10 Bluetooth LE Support (`X10 Native`).** Bidirectional KRLY BLE GATT configuration for Buttons, Curves (deadzones, outer limits, X/Y axis inversion), Macros (`0x3A` rear paddles, passthrough remapping, or explicit disable), Dual Motor intensity + live 500 ms pulse testing (`0x45`), Hardware Turbo (`0x37`), stick/trigger/self-calibration (`0x78` / `0x41`), factory reset (`0x05`), and post-write read-back verification (`0x77` / `0x50` / `0x79`).
-- **Analog Studio & Native Hardware Curve Flags (`X20C1`).** Full-screen PS5-inspired **Analog Studio** with Fritsch-Carlson monotonic cubic splines, Curve Archetypes, Radial/Axial/Hybrid deadzones, anti-deadzones, gate morphing (`Circular <-> Square`), axis rotation, 4/8-way angle snapping, adaptive smoothing, trigger splines, snapback detector, native hardware curve flags, and `X20C1.` share codes.
+- **Analog Studio & Native Hardware Curve Flags (`VGC1`).** Full-screen PS5-inspired **Analog Studio** with Fritsch-Carlson monotonic cubic splines, Curve Archetypes, Radial/Axial/Hybrid deadzones, anti-deadzones, gate morphing (`Circular <-> Square`), axis rotation, 4/8-way angle snapping, adaptive smoothing, trigger splines, snapback detector, native hardware curve flags, and `VGC1.` share codes.
 - **Hardware Lab, Deep Telemetry & Competitive PC Mode Suite.** Read-only **Hardware Lab** (Raw HID byte sniffer & descriptors, 12-bucket packet timing jitter histogram, 10s resting noise floor zoom with 1-click deadzone apply, wired/2.4G/BT transport benchmarks, live `16x16` stick dwell heatmaps + APM stats, BLE RSSI chart, battery drain graph, and KeyLinker config diff snapshot explorer), plus D-Pad/Left Stick **SOCD Cleaning**, **Rapid-Trigger**, force-curve & **Dual-Stage** triggers, **Hold-to-Aim Sniper Curve**, **A/B Curve Blind Test**, **Aim Trainer**, **Tournament / Clean Mode** (`Ctrl+Alt+T`), **OBS Input Overlay** (`Ctrl+Alt+O`), 8-slice **Radial Shortcut Wheel** (`View + LB`), per-game auto-switching rules, `X20B1.` full share bundles, rolling 10-snapshot auto-backups, and collapsible **Controller Firmware & Hardware Quirk Guide**.
 
 ### Changed
@@ -126,11 +126,11 @@ This major release introduces the in-app **Community Browser & Workshop Hub**, c
 - **Reworked Screen Tab (`160x80`, X20 Pro).** Pure `#000000` `160x80` hardware preview embedded in the X20 Pro frame with image, animated GIF, and offline **Animated Templates** (`Gamertag`, `Retro Grid`, `Acoustic Wave`, `Minimal Emblem`, `Starfield Warp`, `Plasma Ring`), brightness/contrast/rotation, `.bin` export, and **Browse Community** / **Share to Community** shortcuts.
 - **Reworked Inline Curves Tab.** 3-zone workspace combining the 10-point response curve editor and deadzone controls with live Stick & Trigger Telemetry and quick tuning / **Go Advanced** Analog Studio entry.
 - **Dashboard & Header Polish.** Added live **Community Pulse & Alerts** bar (online user count + unread notifications) and collapsible Eco mode breakdown details.
-- **Cloudflare Workers + D1 Backend.** Migrated Community Workshop, Chat, presence, and feedback report routes to `x20ctl-workshop.aaydamjad.workers.dev` with throttled minimized heartbeat sync.
+- **Cloudflare Workers + D1 Backend.** Migrated Community Workshop, Chat, presence, and feedback report routes to `api.voltgeist.app` with throttled minimized heartbeat sync.
 
 ### Fixed
 
-- **Windows 11 21H2 (`Build 22000.194`) single-file CET startup crash (`0x80131506`, `#87`).** Disabled `/CETCOMPAT` in `X20Ctl.Product.csproj` so .NET 10 `singlefilehost` does not abort on unpatched 21H2 installs lacking `QueueUserAPC2`.
+- **Windows 11 21H2 (`Build 22000.194`) single-file CET startup crash (`0x80131506`, `#87`).** Disabled `/CETCOMPAT` in `Voltgeist.Product.csproj` so .NET 10 `singlefilehost` does not abort on unpatched 21H2 installs lacking `QueueUserAPC2`.
 - **Instant Community & Studio Tab Switching.** Eliminated visual-tree teardown and synchronous UI-thread image decoding by keeping persistent cached panes and top navigation tabs, running parallel throttled network sync, decoding GIF frames off the UI thread with SHA-256 caching, pausing hidden animations, skipping collapsed UI skin passes, and caching top-bar layout keys.
 - **Accurate Online Presence & Fixed Screen Art Catalog.** Deduplicated online presence heartbeats by hardware hash on `X20ADMIN` so desktop + web sessions do not inflate counts, and repaired head/face cropping and blob integrity for `Purple Night`, `Sasha`, and `Lucy`.
 - **Identity & Stability Fixes.** Fixed custom save-path overwrite in `CommunityIdentity`, fixed Analog Studio return button and live pulse disconnect handling, and hardened Community/Eco modals.
@@ -168,13 +168,13 @@ The Windows release still requests administrator permission on launch for option
 
 ## [V0.025] - 2026-11-19
 
-This release brings the redesigned RGB Studio, simultaneous 2.4 GHz dongle + BLE lighting and configuration support, offline Agent XCTL upgrades, theme and motion polish, Linux Flatpak packaging, and critical Controller Check fixes for EasySMX X20 Pro owners.
+This release brings the redesigned RGB Studio, simultaneous 2.4 GHz dongle + BLE lighting and configuration support, offline Voltgeist upgrades, theme and motion polish, Linux Flatpak packaging, and critical Controller Check fixes for EasySMX X20 Pro owners.
 
 ### Added
 
 - **Redesigned native RGB Studio.** Theme-aware Lighting Studio across all six themes (Default, Channel, Undertow, Alert, Slate, Multiverse) with an interactive 4-zone X20 Pro preview, custom effects (Rainbow, Wave, Pulse, Audio/Ambient, Battery lighting, and custom palettes), saved presets, Screen Ambient color sampling, and hardware-safe BLE transactions.
 - **Dongle + simultaneous BLE lighting and configuration.** When gaming over the 2.4 GHz receiver (`413D:2131`), X20 Pro lighting effects and supported settings send over simultaneous unpaired BLE whenever PC Bluetooth is on (no Windows pairing required). Agent Check-up now reports this setup clearly.
-- **Offline Agent XCTL upgrades.** Adds Tab-autocomplete, `+ New chat` cancellation for in-flight requests, interactive RGB lighting cards and effects commands, and improved undo/replay and spelling/NLU handling while staying 100% offline with no downloaded chat model.
+- **Offline Voltgeist upgrades.** Adds Tab-autocomplete, `+ New chat` cancellation for in-flight requests, interactive RGB lighting cards and effects commands, and improved undo/replay and spelling/NLU handling while staying 100% offline with no downloaded chat model.
 - **Linux Flatpak packaging and input ownership.** Adds Flatpak packaging/updater support and Linux input-ownership improvements, plus `413D:2131` receiver recognition in Linux Controller Check.
 
 ### Changed
@@ -194,8 +194,8 @@ The Windows release still requests administrator permission when opened. RGB Stu
 
 ### Added
 
-- **Handheld Agent XCTL.** The Agent uses the selected controller's body and finish around its screen. Its sidebar gives you access to Chat, Ideas, Setups, History, Live, Check-up and Look. The phrasebook and help search run on your PC without a downloaded chat model.
-- **Controller check-up in the Agent.** Follow the steps to check stick drift and range, trigger travel and button input. The report shows what X20CTL measured.
+- **Handheld Voltgeist.** The Agent uses the selected controller's body and finish around its screen. Its sidebar gives you access to Chat, Ideas, Setups, History, Live, Check-up and Look. The phrasebook and help search run on your PC without a downloaded chat model.
+- **Controller check-up in the Agent.** Follow the steps to check stick drift and range, trigger travel and button input. The report shows what Voltgeist measured.
 - **Save and undo supported X20 Pro edits from the Agent.** With PC Mode off, the Agent can offer to save supported remaps and curve settings to the controller. It reads back the settings after writing. Undo stops if the affected controller record has changed since the save.
 
 ### Changed
@@ -214,7 +214,7 @@ The Windows release still requests administrator permission when opened. Agent c
 
 ### Added
 
-- **Read an X10's own settings.** On the X10, the Device tab has Read from controller. Over Bluetooth it reads the battery, firmware, trigger ranges, stick ranges and inversion, vibration, turbo and button mappings, and lists them under On the controller. It only reads: nothing on the X10 is changed. The protocol (KRLY) was decoded by Edgard in EasyGamepad, and X20CTL's version is ported from his. He is credited in About and the README. It has not yet been tried on a real X10.
+- **Read an X10's own settings.** On the X10, the Device tab has Read from controller. Over Bluetooth it reads the battery, firmware, trigger ranges, stick ranges and inversion, vibration, turbo and button mappings, and lists them under On the controller. It only reads: nothing on the X10 is changed. The protocol (KRLY) was decoded by Edgard in EasyGamepad, and Voltgeist's version is ported from his. He is credited in About and the README. It has not yet been tried on a real X10.
 - **Game vibration up to 200%.** In PC mode, the Vibration tab boosts games' rumble to as much as 200%, so weak effects can be felt. Each grip motor has its own share of the game's rumble, a minimum lifts very faint effects so they still register, and a live Game vibration readout shows what the game asks for and what the controller gets.
 - **A vibration zone for every motor.** Vibration shows one zone per motor, each with its own slider and test: left and right grip on every controller, plus left and right trigger on the X20 Pro and the Dune. Test all four (Test both grips on other controllers) buzzes them together, each at its own strength. Trigger rumble uses a small built-in WebView2 and turns on after one button press on the controller; if the WebView2 runtime is missing, the tab says so.
 - **Vietnamese.** Tiếng Việt is in the language menu.
@@ -228,8 +228,8 @@ The Windows release still requests administrator permission when opened. Agent c
 - **The Read scan is slower and clearer.** You must choose your controller (or type its name) before it starts, so every report says what it is. A five-second countdown comes before each step, each hold is five seconds, and the last three seconds say "Release in 3, 2, 1" with a pulse. The control being asked for lights up on a plain layout (triggers 0 to 100 on top, bumpers under them, left stick and D-pad on the left, the four buttons and right stick on the right, Back and Start in the middle). The four-step bar reads Choose your controller, Press A to find it, Follow the prompts, Results. The M1 to M6 paddle steps are gone: no tested pad reports them to Windows.
 - **Connected over Bluetooth alone.** When a controller answers only over its Bluetooth configuration link, the Studio's status and the Device tab read Connected over Bluetooth instead of not connected.
 - **The X20 Pro can use PC mode again.** With PC mode off, its buttons, curves, macros and vibration still save to the controller itself.
-- **No pop-ups from the tray.** X20CTL no longer shows Windows notification balloons.
-- **Tooltips only while X20CTL is in front.** They no longer open while another window is active, and any open one closes when you switch away.
+- **No pop-ups from the tray.** Voltgeist no longer shows Windows notification balloons.
+- **Tooltips only while Voltgeist is in front.** They no longer open while another window is active, and any open one closes when you switch away.
 - **Diagnostics finds your controller on any slot.** With only one real controller connected, Diagnostics uses it even when Windows puts it on another player slot, as an X20 Pro on Bluetooth can be. It still never takes another player's controller.
 - **The Bluetooth manager stays.** It opens from Tools and the no-controller screen, as before; the Write scan's old Bluetooth check screen is gone.
 - **Licences.** NOTICE now carries the Microsoft WebView2 SDK licence, and THIRD_PARTY.md lists every package the apps use.
@@ -239,7 +239,7 @@ The Windows release still requests administrator permission when opened. Agent c
 - **An old Bluetooth reading no longer counts as connected.** A battery reading remembered from earlier kept a controller marked connected over Bluetooth and reset its own age when it was shown again. Only a fresh reading counts now.
 - **X20 Pro PC mode setups above 100% open.** A setup saved with vibration above 100% failed to load. It loads now, and on the controller itself the value is held at 100%. The Studio's memory of the last session is held the same way.
 - **Trigger rumble starts only when used.** Its WebView2 started at every launch; now it starts the first time a trigger is tested. The Vibration tab no longer keeps old handlers after it closes, and a grip-only controller never sends a trigger pulse.
-- **An X10 read can't close X20CTL.** An unexpected Bluetooth error during a read is shown as a message.
+- **An X10 read can't close Voltgeist.** An unexpected Bluetooth error during a read is shown as a message.
 
 ## [V0.022.1] - 2026-11-07
 
@@ -250,10 +250,10 @@ The Windows release still requests administrator permission when opened. Agent c
 - **A clearer Mouse page.** The controller sits beside a drawn mouse with M1 to M7, and nothing is folded away. A mapped mouse button lights green and says which controller button clicks it. The D-pad moves the pointer, and M6 and M7 tilt the wheel left and right, because Windows has only five real mouse buttons.
 - **Mouse turbo.** A button can repeat its click or key 2 to 30 times a second while held, set per button.
 - **Mouse mode works with PC mode on.** The Mouse tab stays next to Keyboard while PC mode runs, and switching the mouse on from the tab, the tray or its controller shortcut works as before.
-- **Choosing a controller scans for it.** X20CTL looks for the pad over USB, a 2.4 GHz receiver or Bluetooth, says what it found and how it is connected, then shows Enter Studio. A pad that names itself as another model is offered as that model instead, never as the one you picked.
-- **The Studio remembers.** Go back into a controller, even after closing X20CTL, and its buttons, curves, macros, vibration and last tab are as you left them, for each player and model. PC mode changes not yet applied come back with Apply still lit.
+- **Choosing a controller scans for it.** Voltgeist looks for the pad over USB, a 2.4 GHz receiver or Bluetooth, says what it found and how it is connected, then shows Enter Studio. A pad that names itself as another model is offered as that model instead, never as the one you picked.
+- **The Studio remembers.** Go back into a controller, even after closing Voltgeist, and its buttons, curves, macros, vibration and last tab are as you left them, for each player and model. PC mode changes not yet applied come back with Apply still lit.
 - **Pair and connect Bluetooth controllers from the app.** Scan, pair, connect and disconnect from Tools, the Bluetooth check and the no-controller screen. Re-pairing asks first and says the old pairing is removed.
-- **Find nearby Bluetooth controllers by listening.** X20CTL reads what controllers broadcast and, when asked, lists the services they offer. Nothing is sent to them, and only a pad whose identity checks out is shown as configurable.
+- **Find nearby Bluetooth controllers by listening.** Voltgeist reads what controllers broadcast and, when asked, lists the services they offer. Nothing is sent to them, and only a pad whose identity checks out is shown as configurable.
 - **Vibration strength in PC mode.** On the Dune, X05 Pro, X10, D10 and X15, the Vibration tab now sets how strongly games make the pad vibrate, from 0 to 100% of the game's own rumble. Press Apply to PC mode to save it; it is kept for each player and each game profile, and 100% leaves the rumble as the game sends it.
 - **Setups for every PC mode controller.** The Dune, X05 Pro, X10, D10 and X15 can now save, open, rename, duplicate and export setups, as the X20 could. A setup holds the button remaps, stick and trigger curves, macros with the button that plays each one, and the vibration strength.
 - **A PlayStation 4 virtual controller in PC mode.** Pick it instead of Xbox 360 for games that prefer a PlayStation pad. It takes effect the next time the virtual controller is created, and the choice is kept across restarts.
@@ -271,7 +271,7 @@ The Windows release still requests administrator permission when opened. Agent c
 - **Every EasySMX controller can be set up in PC mode.** The Dune, X05 Pro, X10, D10 and X15 said "Remapping is not verified for this model yet" on Buttons, and "Switch PC mode on to use the Keyboard tab" on Keyboard, even with PC mode on. Buttons, Curves, Macros, Keyboard, Mouse, Vibration and Setups now open ready to edit for these controllers. If PC mode is off, the settings are still saved, and the status bar says to switch it on in the Status tab to use them in games.
 - **Macro paddles are named in PC mode.** A rear paddle reads Rear paddle · Macro slot instead of Configuration role unverified. In Macros, pick the button that plays its sequence, since Windows sees the paddles as A, B, L3 or R3.
 - **PC mode switches on after a Reset.** With every setting back to default, the switch looked on but nothing ran. It now says it is on and waiting, and starts by itself once a setting changes or PlayStation 4 is picked.
-- **A pad on a wireless receiver is fully hidden in PC mode.** X20CTL now hides the receiver's XInput device as well as its gamepad, so games no longer see the real pad next to the virtual one.
+- **A pad on a wireless receiver is fully hidden in PC mode.** Voltgeist now hides the receiver's XInput device as well as its gamepad, so games no longer see the real pad next to the virtual one.
 
 ## [V0.021] - 2026-11-05
 
@@ -281,7 +281,7 @@ The Windows release still requests administrator permission when opened. Agent c
 
 ### Fixed
 
-- **A pad is scanned once per session.** After a controller passes the check, going back to the Controller Zone and in again no longer asks for a new scan. It is remembered until X20CTL is closed.
+- **A pad is scanned once per session.** After a controller passes the check, going back to the Controller Zone and in again no longer asks for a new scan. It is remembered until Voltgeist is closed.
 - **The Controller Zone shows a checked pad as Connected.** It said "Not connected" even while the pad was working.
 - **Selected buttons stay readable in every theme.** Highlighted choices such as "L Stick" and "Default" on Curves no longer lose their label.
 
@@ -309,7 +309,7 @@ The Windows release still requests administrator permission when opened. Agent c
 - **Check over Bluetooth, no phone.** The Write scan's first screen can now ask an X20 or X20 Pro what it is, its firmware and which settings it exposes, over Bluetooth. Three read-only questions: nothing is written and no mode is entered. The phone recording is still there for anything the check can't answer.
 - **Write test: vibration.** After the check, an X20 (firmware 1.23) or X20 Pro (firmware 1.44) in its recorded mode can run one write test: both motors to a value you pick, read back, then put back and read back again. It needs a tick before it runs, and any other controller or firmware is refused before anything is sent.
 - **Artwork for the X20 Pro screen.** Preview a wallpaper or GIF, edit its crop and colors, save a project or binary, and try uploads in Simulate. A first-run check guides the owner through an explicit COM port, flash identity, dry run, test image and restore. Physical sends stay off until the owner enables them.
-- **One-click update.** The top-bar notice reads "Update to version V0.019" (the newest release). Clicking it asks first, inside X20CTL (Yes or No; Esc or B means No). Yes downloads the new exe from GitHub's latest release with a progress screen and a Cancel button, checks its size and checksum, installs it and restarts by itself. If anything fails, or this copy runs from a folder, X20CTL says why in its own window and your current version is untouched; it never sends you to a web page. After the restart, a What's new screen shows that version's notes once, with OK or Never remind me again.
+- **One-click update.** The top-bar notice reads "Update to version V0.019" (the newest release). Clicking it asks first, inside Voltgeist (Yes or No; Esc or B means No). Yes downloads the new exe from GitHub's latest release with a progress screen and a Cancel button, checks its size and checksum, installs it and restarts by itself. If anything fails, or this copy runs from a folder, Voltgeist says why in its own window and your current version is untouched; it never sends you to a web page. After the restart, a What's new screen shows that version's notes once, with OK or Never remind me again.
 - **Interface sounds.** Switching tabs, clicking, choosing a controller, going back and typing each make a quiet, soft sound, and each kind has several variants so repeating an action does not repeat the sound. Hover is silent. The sounds follow the Sound switch and stay off in the background. Every theme uses the same sounds.
 - **EasySMX X20 Pro in the command line and library.** The X20 Pro (firmware 1.44) is recognised, its 2.4 GHz receiver is identified, and its six macro slots (M1 to M6) are read and saved. Settings are changed over Bluetooth only, each one read back and restored in the logs: remaps, stick and trigger curves, vibration, idle timeout, macros and turbo. Calibrate and factory reset stay locked. (added by [Monratis](https://github.com/Monratis), tested on an X20 Pro)
 - **Each Tools card tells its own little story** on its own while the page is open: the wrench fixing, feedback travelling to its inbox, pause turning into play, a link between phone and controller, a beating heart, and the star shining and filling. They are bolder and in colour, they spring as they move. They stop when you leave the page, and stay still with reduced motion.
@@ -319,7 +319,7 @@ The Windows release still requests administrator permission when opened. Agent c
 
 - **A new sound for the opening film.** The old one was loud, went silent before the strike and had a harsh high note. The new one is strings in E that build with the animation and a low piano chord on the strike, much quieter (-19 instead of -16 LUFS). The picture is unchanged.
 - **The agent is steadier.** Browsing the topic pills no longer makes it talk, dragging it is lighter and the eyes wobble as it moves, and its lights and eyes share one colour: green when ready, purple when thinking, blue when it answers, red when unsure.
-- **The agent's controller has the X20CTL mark** on both sides, printed into the metal in pale silver, and the bumpers follow the controller's own outline, lit in silver instead of blue.
+- **The agent's controller has the Voltgeist mark** on both sides, printed into the metal in pale silver, and the bumpers follow the controller's own outline, lit in silver instead of blue.
 - **The agent's buttons each do their own thing.** LB undoes the agent's last change, RB puts the agent away, and the bulb on the rail opens the ideas. The gear that opened the same settings page as the sliders is gone.
 - **A new outline for the selected game.** The white box is gone. The chosen game's cover now has a slim blue frame with a thin dark line inside it and a soft glow that fades in, and hovering a cover shows a faint version of it.
 - **Controller cards glide together.** The picture and the card move as one when you swap the big card, even if you swap again halfway.
@@ -343,18 +343,18 @@ Tagged `v0.018`. Everything in V0.017.1 is included.
 - **Undo goes further back than the last change.**
   - "undo" takes back the last change.
   - "undo everything" goes back to before the first change.
-  - The agent settings page lists every change made since X20CTL opened, newest first. Each one can be taken back to how things were before it.
+  - The agent settings page lists every change made since Voltgeist opened, newest first. Each one can be taken back to how things were before it.
   - An answer whose change was undone says "Undone".
 - **Try a new curve with your real stick.** When an answer changes a stick curve, a dot on the Current and Proposed cards follows your stick. It shows what the game gets before and after the change.
 
 ### Changed
 
 - **The opening no longer lurches, and its strike hits harder.** About two seconds in, while the outline was being drawn, the camera swung down and back up in a fraction of a second. It now zooms out gradually while the bird draws, so the whole route stays in view. The strike's impact frame has bolder speed lines. The sound and the logo's flight to the header are unchanged.
-- **X20CTL opens faster.**
-  - The intro film starts loading the moment X20CTL starts, so it plays as soon as the window appears instead of up to a second later.
+- **Voltgeist opens faster.**
+  - The intro film starts loading the moment Voltgeist starts, so it plays as soon as the window appears instead of up to a second later.
   - After an update installs itself, the new version unpacks in the background, so its first open is about 2 s quicker.
   - The tray icon is set up just after the window appears, not before.
-- **Agent XCTL has a new look.** The agent is now a large handheld-style controller, with its screen filling the middle. The drawn controls work:
+- **Voltgeist has a new look.** The agent is now a large handheld-style controller, with its screen filling the middle. The drawn controls work:
   - LB opens the ideas.
   - RB opens the settings.
   - The D-pad scrolls the conversation and steps through the ideas.
@@ -380,7 +380,7 @@ Tagged `v0.018`. Everything in V0.017.1 is included.
 
 ### Fixed
 
-- **A Write scan report is never bigger than X20CTLADMIN can take.** The report site refuses anything over 4.5 MB, so the limit is now 4 MB, down from 8.
+- **A Write scan report is never bigger than VoltgeistADMIN can take.** The report site refuses anything over 4.5 MB, so the limit is now 4 MB, down from 8.
 
 - **Sending from the ideas returns to the conversation**, so you see the answer.
 - **When the agent can't do something, it says why in plain words.** For example: "Left stick dead zone: 0 to 40 only; 260 is outside." Before, it showed internal names.
@@ -401,7 +401,7 @@ Tagged `v0.018`. Everything in V0.017.1 is included.
 ### Not tested yet
 
 - The Linux opening, motion and layout on a Linux desktop. They were checked by drawing every screen and clicking through them without a display, on Windows. The Flatpak has no sound permission, so its opening is silent.
-- The faster start, timed with X20CTL on screen.
+- The faster start, timed with Voltgeist on screen.
 
 ## [V0.017.1] - 2026-10-19
 
@@ -409,32 +409,32 @@ Tagged `v0.017.1`. Everything in V0.017 is included.
 
 ### Changed
 
-- **The setup is a small download.** `X20CTL-<version>-windows-x64-setup.exe` is now a small downloader (about 0.3 MB) instead of a copy of the whole app. The controller artwork inside the exe is recompressed without any change to the pictures, which takes about 13 MB off the download. It fetches the release exe, checks it against the release's `SHA256SUMS.txt`, runs the install wizard from it and removes the download afterwards. If the checksum is missing or wrong, nothing is run. The plain exe is still the no-install download.
+- **The setup is a small download.** `Voltgeist-<version>-windows-x64-setup.exe` is now a small downloader (about 0.3 MB) instead of a copy of the whole app. The controller artwork inside the exe is recompressed without any change to the pictures, which takes about 13 MB off the download. It fetches the release exe, checks it against the release's `SHA256SUMS.txt`, runs the install wizard from it and removes the download afterwards. If the checksum is missing or wrong, nothing is run. The plain exe is still the no-install download.
 
 ## [V0.017] - 2026-10-19
 
-Tagged `v0.017`. Everything in [V0.016](https://github.com/AmjadAAYD/x20ctl/blob/main/CHANGELOG.md#v0016---2026-10-18) is included.
+Tagged `v0.017`. Everything in [V0.016](https://github.com/AmjadAAYD/voltgeist/blob/main/CHANGELOG.md#v0016---2026-10-18) is included.
 
 ### Changed
 
 - **A new logo and app icon.** The blue winged controller with the orange spark replaces the hooked X everywhere: the app icon, the header, the setup, the tray, the Linux packages and the README. Every size is scaled from one master image (`tools/build_brand_mark.py`).
 - **A new opening.** A bird draws the controller's outline in one line, the camera pulls back, the bird charges on the top edge and strikes, and the logo forms; then it flies to the header as the Zone appears. It is a 7-second film with its own sound, played by the app. Mute and Skip work as before, and reduced motion skips it with a short fade. The Linux app keeps its drawn opening for now.
 - **The Tools page matches the rest of the app.** Flat navy tiles with a coloured icon chip each, a thin border that brightens on hover, and no glow. The layout and every button are unchanged.
-- **PC mode installs its drivers by itself.** Switching PC mode on (in its tab, or by asking Agent XCTL) installs the virtual controller driver (ViGEmBus) and the controller hider (HidHide) from the copies carried inside the exe, checked against pinned hashes, with no Set up step first. It names both drivers and asks first, and Windows then asks for permission once; a refusal or a failure is reported and never retried in a loop. Setup has a *Set up PC mode drivers now* option that installs them during setup (silent installs: `--drivers`). A driver Windows has only marked for removal no longer counts as installed. Drivers already installed are left alone. *Set up PC mode* stays as the fallback if an install fails.
+- **PC mode installs its drivers by itself.** Switching PC mode on (in its tab, or by asking Voltgeist) installs the virtual controller driver (ViGEmBus) and the controller hider (HidHide) from the copies carried inside the exe, checked against pinned hashes, with no Set up step first. It names both drivers and asks first, and Windows then asks for permission once; a refusal or a failure is reported and never retried in a loop. Setup has a *Set up PC mode drivers now* option that installs them during setup (silent installs: `--drivers`). A driver Windows has only marked for removal no longer counts as installed. Drivers already installed are left alone. *Set up PC mode* stays as the fallback if an install fails.
 
 ## [V0.016] - 2026-10-18
 
-Tagged `v4.1.0-preview.7`, so copies up to V0.015 find it. Everything in [V0.015](https://github.com/AmjadAAYD/x20ctl/blob/main/CHANGELOG.md#v0015---2026-10-17) is included.
+Tagged `v4.1.0-preview.7`, so copies up to V0.015 find it. Everything in [V0.015](https://github.com/AmjadAAYD/voltgeist/blob/main/CHANGELOG.md#v0015---2026-10-17) is included.
 
 ### Added
 
-- **A setup wizard for Windows.** Each release carries `X20CTL-<version>-windows-x64-setup.exe` next to the plain exe. It is the same file: a copy with that name opens a wizard in the app's own look (welcome, license, options, install, finish) instead of the app. It installs for your account only, in `%LOCALAPPDATA%\Programs\X20CTL`, with a Start menu entry, an optional desktop shortcut and an entry in Windows Apps. The plain exe still runs from anywhere, with no install.
-- **An uninstaller.** The entry in Windows Apps (or `X20Ctl.exe --uninstall`) removes the app, its shortcuts and its entry, and keeps your settings unless you tick *Also delete my settings*. The PC mode drivers stay installed. `--silent` skips the wizard for both setup and removal.
+- **A setup wizard for Windows.** Each release carries `Voltgeist-<version>-windows-x64-setup.exe` next to the plain exe. It is the same file: a copy with that name opens a wizard in the app's own look (welcome, license, options, install, finish) instead of the app. It installs for your account only, in `%LOCALAPPDATA%\Programs\Voltgeist`, with a Start menu entry, an optional desktop shortcut and an entry in Windows Apps. The plain exe still runs from anywhere, with no install.
+- **An uninstaller.** The entry in Windows Apps (or `Voltgeist.exe --uninstall`) removes the app, its shortcuts and its entry, and keeps your settings unless you tick *Also delete my settings*. The PC mode drivers stay installed. `--silent` skips the wizard for both setup and removal.
 
 ### Changed
 
 - **New version names.** Releases are now numbered V0.016, V0.017 and so on, with fixes as V0.016.1. The first number turns to 1 at the first release that supports every controller. Earlier releases are renamed in the same way (4.1.0-preview.6 is V0.015) and keep their tags and downloads. There are no more previews. See [docs/versions.md](docs/versions.md).
-- **Keep X20CTL up to date is on by default.** Anyone who switched it off keeps it off. The setup asks about it, and Tools still turns it off.
+- **Keep Voltgeist up to date is on by default.** Anyone who switched it off keeps it off. The setup asks about it, and Tools still turns it off.
 
 ### Fixed
 
@@ -448,7 +448,7 @@ A pre-release. Everything in [V0.014](#v0014---2026-10-12) is included.
 
 ### Added
 
-- **Agent XCTL**, a small assistant drawn as a controller, in the Studio title bar. Tell it in your own words how you play and it sets PC mode for you: stick and trigger curves (custom points, not just presets), dead zones, anti-dead zone, max output, hair triggers, turbo, remaps, mouse mode, and it measures stick drift before it picks a dead zone. Every request is checked against fixed rules first; each change is walked through on the page it lives on, with Undo. It answers questions about the app from these docs, and *Say HELP* lists what it can do. It runs on your PC with nothing to install and nothing you type leaves it. Spelling and grammar don't matter: it works out what you meant and shows *I read that as* when it rewrote your words.
+- **Voltgeist**, a small assistant drawn as a controller, in the Studio title bar. Tell it in your own words how you play and it sets PC mode for you: stick and trigger curves (custom points, not just presets), dead zones, anti-dead zone, max output, hair triggers, turbo, remaps, mouse mode, and it measures stick drift before it picks a dead zone. Every request is checked against fixed rules first; each change is walked through on the page it lives on, with Undo. It answers questions about the app from these docs, and *Say HELP* lists what it can do. It runs on your PC with nothing to install and nothing you type leaves it. Spelling and grammar don't matter: it works out what you meant and shows *I read that as* when it rewrote your words.
 - **Opening a controller scans it first**: a radar popup and a verdict, and a pad that names another model is not opened as this one.
 - **Battery in the middle of the Studio title bar**: the level the controller reports (full, medium, low, empty or wired), a dash when it reports nothing. Click it for Device.
 - **B resets the Buttons card**: with a control picked, B (or Esc) clears it back to *Select a control*; a second B leaves.
@@ -473,7 +473,7 @@ A pre-release. Everything in [V0.014](#v0014---2026-10-12) is included.
 ### Linux
 
 - **Scanning and connecting retry** instead of giving up after one pass, a paired pad is found through BlueZ when the scan can't see it, and `x20 scan --all` lists every Bluetooth device it hears. Not yet proven on a real pad: reports welcome.
-- The Linux Controller Check and PC mode scripts ship with this release as before (`X20CTL-4.1.0-preview.6-linux-check.zip`).
+- The Linux Controller Check and PC mode scripts ship with this release as before (`Voltgeist-4.1.0-preview.6-linux-check.zip`).
 
 ### Removed
 
@@ -488,32 +488,32 @@ A pre-release. Everything in [V0.013](#v0013---2026-10-10) is included.
 ### Added
 
 - **The intro now hands you to the Controller Zone.** After the X's heartbeat, the slogan *Keep it easy, Keep it 20* comes into focus under it (in squared, slanted capitals, white to silver like the mark, with its glow and a run of light). Then the X flies from the middle into the logo tile at the top left, shrinking as it goes, and lands there with one small pulse while the Zone grows in around it: the header, then Players, the four cards one after another, the footer. It no longer fades to black first, and it is a little shorter (about 6 seconds). The dark behind it is no longer empty: a faint navy glow and slow drifting dust are there from the first moment.
-- **Mute the intro, or skip it at launch.** A Mute button beside Skip (or M on the keyboard, Y on the controller) fades the sound out and is remembered. Tools has a new *Opening intro* bar: *At launch* (off opens X20CTL straight to your controllers; Replay Intro still plays it) and *Sound*.
+- **Mute the intro, or skip it at launch.** A Mute button beside Skip (or M on the keyboard, Y on the controller) fades the sound out and is remembered. Tools has a new *Opening intro* bar: *At launch* (off opens Voltgeist straight to your controllers; Replay Intro still plays it) and *Sound*.
 - **PC mode** (Tools). Remaps, turbo, stick and trigger curves and macros for any controller, applied on the PC and handed to games as a virtual Xbox controller while the real one is hidden. Nothing is written to the controller. On by default but inert until a setting is changed; a one-time notice covers closing the app, online-game bans and the two drivers (ViGEmBus 1.22.0 and HidHide 1.5.230 by Nefarius, carried in the exe and checked against pinned SHA-256).
 - **PC mode lives on every controller's tabs.** A new PC mode tab in each controller's Studio holds the switch, the per-game choice, turbo and sharing. While PC mode is on, that controller's own Buttons, Curves (with Advanced) and Macros tabs are PC mode's editor, for any model (the X05, X05 Pro and Dune included), and each change applies right away. Settings the tabs can't show (turbo, a remap of View, Menu or Home, a fifth macro) are kept. The editor that used to sit in Tools → PC mode is gone; Tools keeps the same compact page.
 - **Macros in PC mode are played by a button you pick.** PC mode can't see a back paddle (EasySMX paddles only ever send ordinary buttons), so each Macros slot gets "In PC mode, played by", and that button plays the macro instead of its usual job.
 - **PC mode for up to four controllers at once, each with its own settings**, and each with its own virtual Xbox controller, in the same order. Player N's settings (every-game and per-game) go to the Nth controller Windows sees, and each controller's Studio edits its own; Tools → PC mode has a Controller list. Settings saved before this are Player 1's. A controller plugged in later joins within a second.
-- **PC mode settings per game.** *Settings for* picks *Every game* or a game; *Give a game its own settings* lists what's running and starts from your usual settings. X20CTL follows the window in front and switches within half a second, without dropping the virtual controllers.
+- **PC mode settings per game.** *Settings for* picks *Every game* or a game; *Give a game its own settings* lists what's running and starts from your usual settings. Voltgeist follows the window in front and switches within half a second, without dropping the virtual controllers.
 - **Hold View + Menu for a second** to switch PC mode's settings off mid-game and back on, with a notification each time.
 - **Share PC mode settings** as a `.x20pc` file or a code (`X20PC1.…`, compressed, safe to paste in a chat). Only the settings go in; the game name and anything about the PC stay out. Imports are size-capped and checked before anything is used. The Linux script has `export` and `import` with the same codes and files.
-- **Mouse tab: the controller as a mouse.** Pointer on one stick, scrolling (both ways) on the other, every button free to pick: clicks, back/forward, Enter, Escape, Tab, arrows, Windows key, Task view, volume, on-screen keyboard, or a slow pointer while held. Speed, acceleration, dead zone and scroll speed are adjustable; held arrows repeat. Switch it from the tab, the tray, or by holding View + Y. While it's on, PC mode gives games a resting controller and X20CTL's own controller navigation pauses. Default layout after [Gopher360](https://github.com/Tylemagne/Gopher360) (GPL-3.0); written fresh. The Linux script has `mouse` too.
+- **Mouse tab: the controller as a mouse.** Pointer on one stick, scrolling (both ways) on the other, every button free to pick: clicks, back/forward, Enter, Escape, Tab, arrows, Windows key, Task view, volume, on-screen keyboard, or a slow pointer while held. Speed, acceleration, dead zone and scroll speed are adjustable; held arrows repeat. Switch it from the tab, the tray, or by holding View + Y. While it's on, PC mode gives games a resting controller and Voltgeist's own controller navigation pauses. Default layout after [Gopher360](https://github.com/Tylemagne/Gopher360) (GPL-3.0); written fresh. The Linux script has `mouse` too.
 - **Use as dead zone** in Diagnostics: one click puts a stick's measured drift into PC mode's inner dead zone.
 - **Battery in the tray:** the tooltip shows the controller's battery, and a notification warns once when it runs low.
 - **Button chatter in the Controller Check**: presses shorter than 15 ms, which a finger can't make, are reported as a measured finding.
 - **Curves → Advanced:** fine stick tools for PC mode, for any controller. Dead zones in 0.1% steps, anti-deadzone (an output floor so small moves register), max output, a square gate, up/down speed, and pure raw 1:1. Also one-click presets, copy to the other stick, a number table of what the game gets, and **Measure drift**, which sets each inner dead zone just past how far the stick wanders when left alone. The Linux script has the same settings (`set stick ... --anti --max --raw`).
 - **Diagnostics tab** in the Studio, for every model. It reads the controller live and never writes to it. Each stick gets a range trace, roundness, resting drift (with the dead zone that would hide it) and step size. Triggers get travel and resolution; every button gets a press count, with chatter flagged for presses under 15 ms. The real report rate per controller comes from Raw Input, up to 8000 a second. **Copy report** puts the readings on the clipboard. While it is open it owns the controller's input, like the old Tester: hold B to leave.
 - **Administrator permission at launch** for release builds, so PC mode can install its drivers.
-- **Send feedback** (Tools): a bug, an idea or a note about your controller, straight to the X20CTL inbox, with a receipt.
-- **Keep X20CTL up to date** (Tools, off by default): checks GitHub releases at launch, and the one-file exe downloads, verifies and swaps in the new version.
+- **Send feedback** (Tools): a bug, an idea or a note about your controller, straight to the Voltgeist inbox, with a receipt.
+- **Keep Voltgeist up to date** (Tools, off by default): checks GitHub releases at launch, and the one-file exe downloads, verifies and swaps in the new version.
 - **Controller Check 2.2:** Home, an M button step and a measured turbo test; the battery read every read-only way Windows offers (XInput, Bluetooth, Windows.Gaming.Input) plus a listen on the vendor channels; "Got instead" when a different button arrives, and "Start and Back look swapped".
 - **The X05 has no back paddles**, confirmed by an owner; its scans no longer ask for M1 to M4.
 - [PRIVACY.md](PRIVACY.md), and a release workflow that builds Windows and Linux together.
-- **Controllers are only changed where that's been proven.** Every request is checked against a table of what has been measured on real hardware, per product, operating mode and firmware (`x20ctl/validation.py`), before it is sent. The X20 on firmware 1.23 keeps everything it had. An X20 on other firmware keeps the proven features, each still checked by reading it back. An X20 in an untested operating mode can be read but not changed. A controller that isn't in the table connects and is identified, nothing else is sent to it, and what it reports is saved to `unknown-controllers.json` so it can be validated. Lighting, turbo and mode switches are refused on every pad: none is proven.
+- **Controllers are only changed where that's been proven.** Every request is checked against a table of what has been measured on real hardware, per product, operating mode and firmware (`voltgeist/validation.py`), before it is sent. The X20 on firmware 1.23 keeps everything it had. An X20 on other firmware keeps the proven features, each still checked by reading it back. An X20 in an untested operating mode can be read but not changed. A controller that isn't in the table connects and is identified, nothing else is sent to it, and what it reports is saved to `unknown-controllers.json` so it can be validated. Lighting, turbo and mode switches are refused on every pad: none is proven.
 - **The capability descriptor is kept whole.** Scans, status and reports carry the raw bytes and name every set bit nobody has traced, and the remap select-list bit (D6 bit 1) is decoded. Captures also keep the turbo, macro and per-slot macro-limit lists.
 - **Macro slot limits are read and shown.** On a pad whose descriptor asks for it, each slot's limit comes from its own query (a list of 16-bit numbers, matched to slots by position). The X20 reports 42 for M1-M4. `status` prints it next to each slot and the desktop service returns it. It does not size writes: its relation to the 47-entry cap is unmeasured.
-- **Write scan** (Tools), the partner of the Controller Check, which is now called the Read scan. The Read scan watches what a controller reports; the Write scan learns what KeyLinker writes to one. You change one setting in the official app on an Android phone while the phone's Bluetooth HCI snoop log records, then open the log or the bug report ZIP here. X20CTL never talks to the controller during it. It decodes KeyLinker frames when they're there and shows the controller's identity, what its capability descriptor offers (and any bits nobody has traced), how it compares with the recorded X20, and each byte the app changed, against the last value the controller reported. Recordings that aren't KeyLinker get their writes grouped by place and size, with the bytes that vary. A second recording can be compared message by message. A warning up front says it can take 20 to 40 minutes. The findings are saved to `Documents\X20CTLWriteScans` only when you press Save, and the raw log only if you tick the box.
-- **The Write scan works with an iPhone too.** Apple's Bluetooth logging profile plus a sysdiagnose records the same traffic; X20CTL takes the PacketLogger log (`.pklg`) out of the sysdiagnose (`.tar.gz`) without unpacking anything else, and reads either byte order. The phone page asks which phone you have and gives that phone's steps.
-- **Send to X20CTL** on the Write scan results: the summary, findings, timeline and decoded messages go to X20CTLADMIN as a research report (schema 2, with a manifest of every file and its SHA-256), only after you tick that you've read the summary. The Bluetooth packets go only if you tick that too, re-packed without the HCI events where device names and addresses travel. X20CTL asks the inbox first and sends nothing until it accepts Write scans.
+- **Write scan** (Tools), the partner of the Controller Check, which is now called the Read scan. The Read scan watches what a controller reports; the Write scan learns what KeyLinker writes to one. You change one setting in the official app on an Android phone while the phone's Bluetooth HCI snoop log records, then open the log or the bug report ZIP here. Voltgeist never talks to the controller during it. It decodes KeyLinker frames when they're there and shows the controller's identity, what its capability descriptor offers (and any bits nobody has traced), how it compares with the recorded X20, and each byte the app changed, against the last value the controller reported. Recordings that aren't KeyLinker get their writes grouped by place and size, with the bytes that vary. A second recording can be compared message by message. A warning up front says it can take 20 to 40 minutes. The findings are saved to `Documents\VoltgeistWriteScans` only when you press Save, and the raw log only if you tick the box.
+- **The Write scan works with an iPhone too.** Apple's Bluetooth logging profile plus a sysdiagnose records the same traffic; Voltgeist takes the PacketLogger log (`.pklg`) out of the sysdiagnose (`.tar.gz`) without unpacking anything else, and reads either byte order. The phone page asks which phone you have and gives that phone's steps.
+- **Send to Voltgeist** on the Write scan results: the summary, findings, timeline and decoded messages go to VoltgeistADMIN as a research report (schema 2, with a manifest of every file and its SHA-256), only after you tick that you've read the summary. The Bluetooth packets go only if you tick that too, re-packed without the HCI events where device names and addresses travel. Voltgeist asks the inbox first and sends nothing until it accepts Write scans.
 - **Fixed:** the Write scan's guided test, and a second visit to its recording or results page, failed after the first step because a reused label was still attached to the old page.
 - **The Write scan walks you through it, one step at a time.** Pick Samsung, Other Android or iPhone, and each step says what to do in a sentence or two, next to a drawing of the phone with the thing to tap marked ("Tap 7 times" on Build number, the snoop-log switch, the Bluetooth tile, the bug report notification). Samsung has its own steps, with One UI's menu names. Every step, and the test itself, has an "I'm stuck" button listing what usually goes wrong and what to do, with a Discord hand-off if none of it fits. The results page reminds you to turn the snoop log off, or remove Apple's profile.
 - **A write is a request, not a stored setting.** The Write scan compared each write with the app's previous write as if the controller had taken it; it now compares with the last value the controller reported when read. Each write says whether the controller replied, and whether a later read in the recording held what was written ("read back as stored"), didn't, or wasn't read back.
@@ -525,9 +525,9 @@ A pre-release. Everything in [V0.013](#v0013---2026-10-10) is included.
 
 ### Fixed
 
-- **Fullscreen no longer hides the bottom bar under the taskbar.** X20CTL covers the whole screen only while it is the window you are using, and tells Windows so, which makes the taskbar step back for certain. Click another window or screen and it fits above the taskbar instead, so the footer hints are never left underneath it.
+- **Fullscreen no longer hides the bottom bar under the taskbar.** Voltgeist covers the whole screen only while it is the window you are using, and tells Windows so, which makes the taskbar step back for certain. Click another window or screen and it fits above the taskbar instead, so the footer hints are never left underneath it.
 - **A softer intro sound.** The three bright "ting" pings as the LEDs blink are now soft, rounded notes (D, F#, A, in the key of the swell), about a third as bright and a little quieter. The noisy "fwoosh" while the outline draws is now a short, soft warm pad, and the noise riser while the line becomes the X is a low, warm chord that only grows in volume (no rising pitch). The heartbeat has a small "lub-dub" you can hear on laptop speakers (the old one sat at 45 Hz). The deep "vmmm" drone as the X lands is gone: the X now has a heartbeat of its own, a "dug dug" you hear as the mark swells twice on screen.
-- **Tools tiles cut off their words.** *Support X20CTL* and *Star our GitHub repo* wrapped their titles and lost the end of their description; the titles are a touch smaller and the star tile reads *Star on GitHub*.
+- **Tools tiles cut off their words.** *Support Voltgeist* and *Star our GitHub repo* wrapped their titles and lost the end of their description; the titles are a touch smaller and the star tile reads *Star on GitHub*.
 - **The Controller Zone swap stutters less.** The hero card's glow was redrawn on every frame of the move; it now waits until the card lands and fades in (slow frames during a swap down by about 40%). The photos also scale more cheaply while moving.
 - **The Tools hero's light sweep** ran at the full display rate forever; it is capped like every other endless animation.
 - **The X20 Pro's M5 and M6** on the Macros photo could be clicked, and threw, since a macro draft holds M1 to M4.
@@ -539,7 +539,7 @@ A pre-release. Everything in [V0.013](#v0013---2026-10-10) is included.
 - **Redo offered paddles a pad doesn't have.** When every paddle step comes back empty, Redo leaves them out.
 - **The Controller Check could stay on "Finishing up" forever** after a redo. A failure now shows a message and leaves the screen usable.
 - Tools tiles no longer let their icons overlap the titles.
-- **A crash, or Windows shutting down, could leave the controller hidden from games** until X20CTL was opened again (HidHide's list survives a reboot). Every way out now gives it back.
+- **A crash, or Windows shutting down, could leave the controller hidden from games** until Voltgeist was opened again (HidHide's list survives a reboot). Every way out now gives it back.
 - **PC mode could read its own virtual controller** as the real one after a reconnect. It now only reads the controller it started with.
 - **A broken PC mode settings file stopped PC mode** until the app restarted. It's now refused with a message, and the rest keeps working.
 - **Turning PC mode off and quickly on again could leave it stopped.**
@@ -562,7 +562,7 @@ A pre-release. Everything in [V0.013](#v0013---2026-10-10) is included.
 ### Not tested yet
 
 - PC mode on a real controller: the virtual pad, the hiding, and whether a game sees one controller. A tester runs it next.
-- PC mode on Linux (`x20ctl-pcmode.py`) on a real distro.
+- PC mode on Linux (`voltgeist-pcmode.py`) on a real distro.
 - Diagnostics and Measure drift on a real controller: the report-rate counter and the bounce flags have only run without a pad.
 - The controller as a mouse, two or more controllers in PC mode, per-game switching and the View + Menu switch: all built and unit-tested, none run with a real controller yet. The Linux `mouse` command and View + Menu in `run` have not run on a real distro.
 
@@ -590,16 +590,16 @@ A pre-release test build, made for the first owner scans of the EasySMX Dune 8K.
 ### Not tested yet
 
 - The countdown screens with a controller pressing through them, and the Bluetooth battery read on a real controller. This build is how they get tested.
-- Listening to the vendor channels for battery data is not built yet, and the Linux scanner (`x20ctl-check.py`) doesn't have these changes.
+- Listening to the vendor channels for battery data is not built yet, and the Linux scanner (`voltgeist-check.py`) doesn't have these changes.
 ## [V0.012] - 2026-10-10
 
 Tagged `v4.1.0-preview.3`.
 
-A pre-release. X20CTL is now a native Windows app, and everything below is new since Preview 2. The EasySMX X20 is the only verified controller; every other model is a read-only preview.
+A pre-release. Voltgeist is now a native Windows app, and everything below is new since Preview 2. The EasySMX X20 is the only verified controller; every other model is a read-only preview.
 
 ### Added
 
-- **Native app.** The whole interface is rebuilt in WPF on .NET 10, and WebView2 is no longer needed. It ships as one self-contained `X20Ctl.exe`, beside the native input engine.
+- **Native app.** The whole interface is rebuilt in WPF on .NET 10, and WebView2 is no longer needed. It ships as one self-contained `Voltgeist.exe`, beside the native input engine.
 - **Brand and intro.** A new hooked-X mark, and a console-style opening that plays on every launch with its own original sound. You can replay it from Tools.
 - **Controller Zone.** Four player cards. The selected card is the hero on the left and the other three wait on the right; swapping is animated. Press **+** on an empty card to choose a controller.
 - **Eight controllers.** X20, X20 Pro, X15, X10, X05, X05 Pro, D10, and the new **Dune**, drawn from photos. The Dune's M1/M2 sit on the top and M3/M4 on the back.
@@ -608,11 +608,11 @@ A pre-release. X20CTL is now a native Windows app, and everything below is new s
 - **Live controller art.** Sticks move and LT/RT press on every model, on the front and the back.
 - **Clean controller outlines.** Each model has an outline traced from its own picture. The art is clipped to it, so the pixelated cut-out edges no longer show.
 - **Vibration preview.** Each motor's outline pulses like a heartbeat, from 72 bpm at low strength to 180 bpm at full. Only the X20 Pro and the Dune have trigger motors; every other model has two grip motors.
-- **Device page.** Battery card (four levels on the X20), plus firmware, hardware revision and transport. Gameplay and configuration are shown as separate connections, along with what X20CTL supports on the model.
-- **Tools hub.** It replaces Settings and gathers the Controller Check, Replay Intro, About, Support X20CTL and Star on GitHub.
-- **Controller Check.** A guided, read-only scan of every button, stick and trigger, with held times. It also reports stick resolution and report rate, battery, and what the controller reports to Windows. The report is a ZIP in `Documents\X20CTLInputReports`. Sending it is optional and chosen before the scan starts. The first step, **Confirm it's your controller** (press A, then pull LT and RT), proves the scan is reading the pad in your hands.
+- **Device page.** Battery card (four levels on the X20), plus firmware, hardware revision and transport. Gameplay and configuration are shown as separate connections, along with what Voltgeist supports on the model.
+- **Tools hub.** It replaces Settings and gathers the Controller Check, Replay Intro, About, Support Voltgeist and Star on GitHub.
+- **Controller Check.** A guided, read-only scan of every button, stick and trigger, with held times. It also reports stick resolution and report rate, battery, and what the controller reports to Windows. The report is a ZIP in `Documents\VoltgeistInputReports`. Sending it is optional and chosen before the scan starts. The first step, **Confirm it's your controller** (press A, then pull LT and RT), proves the scan is reading the pad in your hands.
 - **New receivers recognised.** The X15 (1A34:F517) and D10 (2345:E062) receivers, reported by owners, are known to the check and to the Linux script.
-- **Linux Controller Check.** `x20ctl-check.py`, a standalone Python 3 script.
+- **Linux Controller Check.** `voltgeist-check.py`, a standalone Python 3 script.
 - **Gamepad navigation** throughout: LB/RB for tabs, A/B, and footer hints.
 - **"Not affiliated with EasySMX"** notice in the About page, README and NOTICE.
 
@@ -653,7 +653,7 @@ Tagged `v4.0.1`.
 ### Fixed
 
 - The orange vibration strength track now follows the selected value.
-- Support X20ctl has a visible entry below the X20 studio navigation; the Ko-fi action is left aligned in its optional dialog.
+- Support Voltgeist has a visible entry below the X20 studio navigation; the Ko-fi action is left aligned in its optional dialog.
 - Removed the unfinished X20 Pro discovery footer link from the Controllers page. The Pro backend remains read-only, but its workspace is no longer offered in the visible navigation.
 - Updated the desktop screenshots to reflect the current interface.
 
@@ -667,10 +667,10 @@ Tagged `v4.0.0`.
 
 - A fixed navy desktop interface with controller imagery, left navigation, and a compact status header.
 - Keyboard and pointer controller preview for visual testing. Preview input does not change controller settings.
-- Compatibility reports for a selected Bluetooth LE device. A separate scanner writes standard GATT diagnostics locally; X20ctl validates and previews the report, then uploads it to X20ADMIN only after explicit consent. Failed uploads retain the same ZIP and submission UUID for retry.
+- Compatibility reports for a selected Bluetooth LE device. A separate scanner writes standard GATT diagnostics locally; Voltgeist validates and previews the report, then uploads it to X20ADMIN only after explicit consent. Failed uploads retain the same ZIP and submission UUID for retry.
 - SHA-256 verification of the release-paired scanner. A missing or modified helper fails closed.
-- Optional Support X20ctl dialog opening the official Ko-fi page in the default browser.
-- One Windows archive containing `x20ctl.exe` and `x20ctl-scanner.exe`, with their hash pairing verified after packaging.
+- Optional Support Voltgeist dialog opening the official Ko-fi page in the default browser.
+- One Windows archive containing `voltgeist.exe` and `voltgeist-scanner.exe`, with their hash pairing verified after packaging.
 
 ### What's removed
 
@@ -859,7 +859,7 @@ Tagged `v1.2.0`.
 Adds a quiet update check at launch, and rules out the EasySMX X05 as a
 KeyLinker device.
 
-Download **x20ctl.exe** and run it. No install, no Python needed.
+Download **voltgeist.exe** and run it. No install, no Python needed.
 
 ### Investigated
 
@@ -890,7 +890,7 @@ Tagged `v1.1.2`.
 
 A read-everything bug hunt over the whole codebase.
 
-Download **x20ctl.exe** and run it. No install, no Python needed.
+Download **voltgeist.exe** and run it. No install, no Python needed.
 
 ### Fixed
 
@@ -920,7 +920,7 @@ Download **x20ctl.exe** and run it. No install, no Python needed.
 
 Tagged `v1.1.1`.
 
-Download **x20ctl.exe** and run it. No install, no Python needed.
+Download **voltgeist.exe** and run it. No install, no Python needed.
 
 ### Fixed
 
@@ -935,7 +935,7 @@ Tagged `v1.1.0`.
 
 Acts on the first round of user feedback against 1.0.1.
 
-Download **x20ctl.exe** and run it. No install, no Python needed.
+Download **voltgeist.exe** and run it. No install, no Python needed.
 
 ### Added
 
@@ -985,7 +985,7 @@ Tagged `v1.0.1`.
 
 First stable release. Verified on two EasySMX X20 controllers.
 
-Download **x20ctl.exe** and run it. No install, no Python needed.
+Download **voltgeist.exe** and run it. No install, no Python needed.
 
 ### Added
 
@@ -1040,7 +1040,7 @@ Decoded and verified on hardware:
 - Factory reset is `RECOVER 03 DF A9 02`; the wrong generation byte is ignored
   silently
 - Macros read back via `HOST_MACRO`, not `READ_MACRO`
-  (found by [chriss80](https://github.com/chriss80/x20ctl))
+  (found by [chriss80](https://github.com/chriss80/voltgeist))
 - Select and Start are key codes 93 and 94, not 9 and 10
 
 ### Known limitations

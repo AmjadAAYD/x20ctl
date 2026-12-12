@@ -51,7 +51,7 @@ function lerpRgb(
 }
 
 /**
- * Direct port of X20CTL V0.027 RgbStripsVisual.cs:
+ * Direct port of Voltgeist V0.027 RgbStripsVisual.cs:
  * Dual 18-segment optical LED diffuser strips (LEFT LED STRIP & RIGHT LED STRIP)
  * with radial ambient glow, aluminum housing channel, and frosted acrylic diffuser core.
  */

@@ -65,20 +65,20 @@ jobs:
           New-Item -ItemType Directory -Force release-dist | Out-Null
 
           $exe = @(
-            "target/release/x20ctl.exe",
-            "src-tauri/target/release/x20ctl.exe"
+            "target/release/voltgeist.exe",
+            "src-tauri/target/release/voltgeist.exe"
           ) | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $exe) { throw "Portable x20ctl.exe not found" }
-          Copy-Item $exe "release-dist/X20CTL-$name-windows-x64.exe" -Force
+          if (-not $exe) { throw "Portable voltgeist.exe not found" }
+          Copy-Item $exe "release-dist/Voltgeist-$name-windows-x64.exe" -Force
 
           $nsis = Get-ChildItem -Path target/release/bundle/nsis, src-tauri/target/release/bundle/nsis -Filter "*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($nsis) {
-            Copy-Item $nsis.FullName "release-dist/X20CTL-$name-windows-x64-setup.exe" -Force
+            Copy-Item $nsis.FullName "release-dist/Voltgeist-$name-windows-x64-setup.exe" -Force
           }
 
           $msi = Get-ChildItem -Path target/release/bundle/msi, src-tauri/target/release/bundle/msi -Filter "*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($msi) {
-            Copy-Item $msi.FullName "release-dist/X20CTL-$name-windows-x64.msi" -Force
+            Copy-Item $msi.FullName "release-dist/Voltgeist-$name-windows-x64.msi" -Force
           }
 
           Get-ChildItem release-dist
@@ -144,25 +144,27 @@ jobs:
           NAME="V${TAG_CLEAN}"
           mkdir -p release-dist linux-stage
 
-          BIN=$(find target/release src-tauri/target/release -maxdepth 1 -type f -name "x20ctl" 2>/dev/null | head -n 1)
+          BIN=$(find target/release src-tauri/target/release -maxdepth 1 -type f -name "voltgeist" 2>/dev/null | head -n 1 || true)
           if [ -n "$BIN" ]; then
-            cp "$BIN" linux-stage/x20ctl
+            cp "$BIN" linux-stage/voltgeist
             cp packaging/linux/install-linux.sh linux-stage/
-            cp packaging/linux/99-x20ctl-controllers.rules linux-stage/
-            chmod +x linux-stage/x20ctl linux-stage/install-linux.sh
-            tar -czf "release-dist/X20CTL-${NAME}-linux-x64-setup.tar.gz" -C linux-stage .
+            cp src-tauri/icons/128x128.png linux-stage/voltgeist.png
+            cp packaging/linux/99-voltgeist-controllers.rules linux-stage/
+            chmod +x linux-stage/voltgeist linux-stage/install-linux.sh
+            tar -czf "release-dist/Voltgeist-${NAME}-linux-x64-setup.tar.gz" -C linux-stage .
           fi
 
-          DEB=$(find target/release/bundle/deb src-tauri/target/release/bundle/deb -type f -name "*.deb" 2>/dev/null | head -n 1)
+          DEB=$(find target/release/bundle/deb src-tauri/target/release/bundle/deb -type f -name "*.deb" 2>/dev/null | head -n 1 || true)
           if [ -n "$DEB" ]; then
-            cp "$DEB" "release-dist/X20CTL-${NAME}-linux-amd64.deb"
+            cp "$DEB" "release-dist/Voltgeist-${NAME}-linux-amd64.deb"
           fi
 
-          APPIMG=$(find target/release/bundle/appimage src-tauri/target/release/bundle/appimage -type f -name "*.AppImage" 2>/dev/null | head -n 1)
+          APPIMG=$(find target/release/bundle/appimage src-tauri/target/release/bundle/appimage -type f -name "*.AppImage" 2>/dev/null | head -n 1 || true)
           if [ -n "$APPIMG" ]; then
-            cp "$APPIMG" "release-dist/X20CTL-${NAME}-linux-x86_64.AppImage"
+            cp "$APPIMG" "release-dist/Voltgeist-${NAME}-linux-x86_64.AppImage"
           fi
 
+          test "$(find release-dist -type f | wc -l)" -eq 3
           ls -lh release-dist
 
       - name: Upload Linux artifacts
@@ -190,17 +192,18 @@ jobs:
       - name: Generate SHA256SUMS.txt
         working-directory: dist
         run: |
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 6
           sha256sum * | sort -k2 > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Create or update GitHub Release with full changelog
+      - name: Create new GitHub Release with full changelog
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           TAG_CLEAN="${TAG#v}"
           TAG_CLEAN="${TAG_CLEAN#V}"
-          TITLE="X20CTL V${TAG_CLEAN}"
+          TITLE="Voltgeist V${TAG_CLEAN}"
           IS_PRE=false
           case "${TAG,,}" in
             *-preview*|*-beta*|*-alpha*|*-rc*) IS_PRE=true ;;
@@ -216,14 +219,7 @@ jobs:
           is_pre = any(k in tag.lower() for k in ("-preview", "-beta", "-alpha", "-rc"))
 
           header = (
-              f"## X20CTL V{clean} {'Pre-Release' if is_pre else 'Release'} (Rust + Tauri v2)\n\n"
-              f"This {'pre-release' if is_pre else 'release'} packages the full Rust + Tauri v2 cross-platform rewrite of **X20CTL** for Windows and Linux.\n\n"
-              "### Highlights\n"
-              "- **Native Multi-Brand Support & Official Color Editions:** EasySMX (KeyLinker BLE, X10 KRLY, D10 WinUSB, X20 Pro 160x80 LCD), GameSir (native VID `0x3537` HID up to 8000 Hz, onboard banks, Home Ring & 4-zone RGB, `GAMESIR:...` share codes, fast battery reader, real Eco Mode, plus G7 Pro 8K / G7 Pro / G7 SE / Cyclone 2 / Tarantula Pro 8K colorways), and Xbox / Generic controllers (8 Xbox Series X|S editions including Elite Series 2 with 4 rear paddles).\n"
-              "- **Transparent Always-On-Top 3D Controller & Battery HUD Overlay:** Dedicated transparent desktop and in-game widget with a frosted console glass battery bar, inline scale controls (`65%`-`150%`), saved per-game placement, Bottom Dock **HUD Overlay** switch, and live 3D rendering of your exact chosen controller and color edition.\n"
-              "- **Multi-Source Game Databases, Game-File Discovery & Native Launching:** Scans games directly by game files and across LaunchBox GamesDB (`100,000+` local metadata sync), Steam, SteamGridDB, TheGamesDB, IGDB, and EmuMovies, launching titles natively via Win32 `ShellExecuteW` (with UAC, Riot Vanguard, Roblox, Epic, and Steam support) and Linux `xdg-open`.\n"
-              "- **Accurate Cross-Transport Battery Telemetry & Community Profile:** Multi-endpoint GameSir HID (`0x12` + G7 Pro `0x10`/`0xA2`/`0xE0`), EasySMX KeyLinker (`0x1D`) and X10 KRLY (`0x31`), Bluetooth SIG GATT (`0x180F`/`0x2A19`), OS Bluetooth battery (`DEVPKEY_Bluetooth_Battery` / Linux `sysfs`), plus pure-Rust P-256 Community registration, **My Profile & Badges** live equipping, and `#easysmx`.\n"
-              "- **Full Linux Parity & Universal Integrated-GPU Fast Mode:** `/dev/hidraw*`, sysfs PnP, `evdev`, `/dev/uinput` virtual PC Mode, PipeWire/PulseAudio audio haptics, MPRIS media controls, XDG Discord RPC, `install-linux.sh` udev setup, zero-flash pure-black console wake intro, vivid iGPU-safe Living Atmosphere, Guided Smart Diagnosis, Disconnect Watchdog, Controller Scan, and lean LZMA Windows setup.\n\n"
+              f"## Voltgeist V{clean} {'Pre-Release' if is_pre else 'Release'} (Rust + Tauri v2)\n\n"
           )
 
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
@@ -243,16 +239,16 @@ jobs:
           PY_EOF
 
           if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
-            gh release edit "$TAG" --repo "$GH_REPO" --title "$TITLE" --notes-file /tmp/release-notes.md
-            gh release upload "$TAG" dist/* --repo "$GH_REPO" --clobber
+            echo "::error::This release already exists. Use a new version tag."
+            exit 1
           elif [ "$IS_PRE" = "true" ]; then
-            gh release create "$TAG" dist/* \
+            gh release create "$TAG" --verify-tag dist/* \
               --repo "$GH_REPO" \
               --title "$TITLE" \
               --notes-file /tmp/release-notes.md \
               --prerelease
           else
-            gh release create "$TAG" dist/* \
+            gh release create "$TAG" --verify-tag dist/* \
               --repo "$GH_REPO" \
               --title "$TITLE" \
               --notes-file /tmp/release-notes.md \

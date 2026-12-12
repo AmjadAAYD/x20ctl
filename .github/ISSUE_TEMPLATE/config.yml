@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: FAQ & Quick Answers
-    url: https://github.com/AmjadAAYD/x20ctl/blob/main/docs/FAQ.md
+    url: https://github.com/AmjadAAYD/voltgeist/blob/main/docs/FAQ.md
     about: Answers on open-source safety, SmartScreen, EasySMX, GameSir, Xbox, PC Mode, and Linux
   - name: Troubleshooting Guide
-    url: https://github.com/AmjadAAYD/x20ctl/blob/main/IF-YOUR-CONTROLLER-ISNT-WORKING.md
+    url: https://github.com/AmjadAAYD/voltgeist/blob/main/IF-YOUR-CONTROLLER-ISNT-WORKING.md
     about: Fixes for controller detection, 2.4 GHz disconnects, battery telemetry, iGPU mode, and Linux udev rules
   - name: GitHub Discussions
-    url: https://github.com/AmjadAAYD/x20ctl/discussions
+    url: https://github.com/AmjadAAYD/voltgeist/discussions
     about: Ask questions, share controller setups, or discuss hardware compatibility

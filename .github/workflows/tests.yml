@@ -62,4 +62,13 @@ jobs:
         run: cargo test --workspace
 
       - name: Check Tauri desktop binary
-        run: cargo check --manifest-path src-tauri/Cargo.toml
+        run: cargo build --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: Verify Linux launcher installation in a temporary home
+        if: runner.os == 'Linux'
+        run: |
+          export HOME="$(mktemp -d)"
+          bash packaging/linux/install-linux.sh --binary target/debug/voltgeist --no-pc-mode
+          test -x "$HOME/.local/bin/voltgeist"
+          test -s "$HOME/.local/share/applications/voltgeist.desktop"
+          test -s "$HOME/.local/share/icons/hicolor/128x128/apps/voltgeist.png"

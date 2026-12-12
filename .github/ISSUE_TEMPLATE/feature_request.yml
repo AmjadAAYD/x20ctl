@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new capability or Studio improvement for X20CTL
+description: Suggest a new capability or Studio improvement for Voltgeist
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -7,7 +7,7 @@ body:
     id: summary
     attributes:
       label: Feature Description
-      description: What would you like X20CTL to do, and how would it improve your workflow?
+      description: What would you like Voltgeist to do, and how would it improve your workflow?
     validations:
       required: true
   - type: input

@@ -33,8 +33,8 @@ const POOLS: Record<CueName, string[]> = {
   keyDelete: ["/sounds/ui/key-delete.wav"],
 };
 
-const MUTE_KEY = "x20ctl_audio_muted";
-const VOL_KEY = "x20ctl_audio_volume";
+const MUTE_KEY = "voltgeist_audio_muted";
+const VOL_KEY = "voltgeist_audio_volume";
 
 function readInitialMuted(): boolean {
   if (typeof window === "undefined") return false;

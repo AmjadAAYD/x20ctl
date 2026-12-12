@@ -33,7 +33,7 @@ const SYMPTOMS: SymptomOption[] = [
   },
   {
     id: "not_detected",
-    title: "Controller not detected in X20CTL",
+    title: "Controller not detected in Voltgeist",
     desc: "Plugged in or paired via Bluetooth, but status stays Offline or missing.",
   },
   {
@@ -143,7 +143,7 @@ function evaluateDiagnosis(
       severity = "warning";
       headline = "Controller is currently offline during scan";
       rootCause =
-        "No live USB or XInput link responded right now. Leave Disconnect Watchdog running while gaming so X20CTL logs the exact millisecond a drop occurs.";
+        "No live USB or XInput link responded right now. Leave Disconnect Watchdog running while gaming so Voltgeist logs the exact millisecond a drop occurs.";
       actions.push(
         "Connect the controller via wired USB or 2.4 GHz dongle and keep Disconnect Watchdog armed.",
         "Try a different shielded USB-C data cable to eliminate loose port micro-disconnects."
@@ -180,7 +180,7 @@ function evaluateDiagnosis(
       );
     } else {
       severity = "clean";
-      headline = "Controller hardware IS detected by X20CTL";
+      headline = "Controller hardware IS detected by Voltgeist";
       rootCause = `Live hardware responded cleanly (${bundle.hw?.active_transport_summary || "Active"}).`;
       actions.push(
         "Open Player Docks (Controller icon in top bar) and click 'Scan Hardware' to bind this live pad to Player 1."
@@ -193,8 +193,8 @@ function evaluateDiagnosis(
       rootCause =
         "PC Mode requires the signed ViGEmBus driver on Windows (or /dev/uinput permissions on Linux) to emit a virtual Xbox 360 controller.";
       actions.push(
-        "Open Studio -> PC Mode and click 'Install ViGEmBus Driver', or re-run the X20CTL Setup with the PC Mode option enabled.",
-        "Restart X20CTL once ViGEmBus installation completes."
+        "Open Studio -> PC Mode and click 'Install ViGEmBus Driver', or re-run the Voltgeist Setup with the PC Mode option enabled.",
+        "Restart Voltgeist once ViGEmBus installation completes."
       );
     } else {
       severity = "clean";
@@ -233,9 +233,9 @@ function evaluateDiagnosis(
         ? "Analog path verified; check deadzone floor and in-game response curve"
         : "Controller is offline; curves are currently saved as a local draft";
     rootCause =
-      "Stacking an aggressive in-game response curve (such as Dual-Zone or Classic) on top of a custom X20CTL stick curve causes unpredictable aim feel, and 0% deadzone can expose natural stick center tolerances.";
+      "Stacking an aggressive in-game response curve (such as Dual-Zone or Classic) on top of a custom Voltgeist stick curve causes unpredictable aim feel, and 0% deadzone can expose natural stick center tolerances.";
     actions.push(
-      "Set your in-game response curve to Linear when using X20CTL's Precision Response Builder.",
+      "Set your in-game response curve to Linear when using Voltgeist's Precision Response Builder.",
       "Keep a 2% to 4% inner deadzone floor if you notice slight resting drift, and click Apply Changes."
     );
   } else {
@@ -366,7 +366,7 @@ export function SmartDiagnosisWizard({ activeSlot }: { activeSlot: PlayerSlot | 
             Find the Real Cause of Your Controller Issue
           </h3>
           <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "rgba(205, 220, 240, 0.76)", lineHeight: 1.5 }}>
-            Pick what you are experiencing. X20CTL runs real system and hardware probes and explains the exact root cause.
+            Pick what you are experiencing. Voltgeist runs real system and hardware probes and explains the exact root cause.
           </p>
         </div>
         {step !== "choose" && (
@@ -451,7 +451,7 @@ export function SmartDiagnosisWizard({ activeSlot }: { activeSlot: PlayerSlot | 
             Internal System Scan Notice - 100% Read-Only &amp; Safe
           </div>
           <p style={{ margin: 0, fontSize: 13.5, color: "rgba(214, 228, 244, 0.84)", lineHeight: 1.55 }}>
-            To diagnose <strong style={{ color: "#FFFFFF" }}>{selectedSymptom.title}</strong>, X20CTL will inspect:
+            To diagnose <strong style={{ color: "#FFFFFF" }}>{selectedSymptom.title}</strong>, Voltgeist will inspect:
           </p>
           <ul
             style={{
@@ -468,7 +468,7 @@ export function SmartDiagnosisWizard({ activeSlot }: { activeSlot: PlayerSlot | 
             <li>ViGEmBus PC Mode driver status and KeyLinker CRC-8 packet safety guard (no controller writes).</li>
           </ul>
           <p style={{ margin: 0, fontSize: 13, color: "#A7F3D0", lineHeight: 1.5 }}>
-            Completely safe: X20CTL was built with strict security verification, never accesses personal files, never sends data off your PC, and permanently blocks firmware flashing.
+            Completely safe: Voltgeist was built with strict security verification, never accesses personal files, never sends data off your PC, and permanently blocks firmware flashing.
           </p>
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 4 }}>
             <button

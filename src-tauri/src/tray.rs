@@ -14,7 +14,7 @@ use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WindowE
 
 use crate::taskbar::{apply_taskbar_progress, primary_work_area};
 
-const TRAY_ID: &str = "x20ctl-tray";
+const TRAY_ID: &str = "voltgeist-tray";
 
 static ICON_ACTIVE_PNG: &[u8] = include_bytes!("../icons/tray-active.png");
 static DECODED_BASE_ICON: OnceLock<Option<(Vec<u8>, u32, u32)>> = OnceLock::new();
@@ -93,7 +93,7 @@ pub fn format_tray_tooltip(st: &TrayStatusUpdate) -> String {
         st.profile_name.trim()
     };
     if !st.connected {
-        return format!("X20CTL • Controller Offline • Profile: {profile}");
+        return format!("Voltgeist • Controller Offline • Profile: {profile}");
     }
     let pad = if st.controller_name.trim().is_empty() {
         "EasySMX Controller"
@@ -116,7 +116,7 @@ pub fn format_tray_tooltip(st: &TrayStatusUpdate) -> String {
     parts.join(" • ")
 }
 
-/// Builds a full-brightness 64x64 RGBA icon from the official X20CTL mark and optionally draws
+/// Builds a full-brightness 64x64 RGBA icon from the official Voltgeist mark and optionally draws
 /// a subtle live battery progress bar across the bottom edge when battery % is known.
 pub fn build_dynamic_tray_image(connected: bool, battery_pct: Option<u8>, charging: bool) -> Option<Image<'static>> {
     // Always keep the brand mark vibrant and crisp (reuse cached decoded 64x64 RGBA bytes).
@@ -509,7 +509,7 @@ mod tests {
         };
         assert_eq!(
             format_tray_tooltip(&offline),
-            "X20CTL • Controller Offline • Profile: FPS"
+            "Voltgeist • Controller Offline • Profile: FPS"
         );
     }
 

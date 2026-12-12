@@ -18,9 +18,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use x20_haptics::WasapiHapticsRuntime;
-use x20_protocol::AppState;
-use x20_transport::{classify_pnp_instances, enumerate_pnp_instance_ids, poll_all_xinput_slots};
+use voltgeist_haptics::WasapiHapticsRuntime;
+use voltgeist_protocol::AppState;
+use voltgeist_transport::{classify_pnp_instances, enumerate_pnp_instance_ids, poll_all_xinput_slots};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -456,7 +456,7 @@ fn query_recent_windows_usb_events() -> Vec<WindowsUsbSystemEvent> {
 
 pub fn format_diagnostic_report(snapshot: &DisconnectWatchdogSnapshot) -> String {
     let mut lines = Vec::new();
-    lines.push("X20CTL Controller Disconnect & USB Stability Report".to_string());
+    lines.push("Voltgeist Controller Disconnect & USB Stability Report".to_string());
     lines.push("===================================================".to_string());
     lines.push(format!(
         "Active Controller: {}",
@@ -714,9 +714,9 @@ impl DisconnectWatchdogManager {
         let snap = self.snapshot();
         let content = format_diagnostic_report(&snap);
         let dir = if let Ok(local) = std::env::var("LOCALAPPDATA") {
-            PathBuf::from(local).join("X20Ctl")
+            PathBuf::from(local).join("Voltgeist")
         } else {
-            std::env::temp_dir().join("X20Ctl")
+            std::env::temp_dir().join("Voltgeist")
         };
         let _ = fs::create_dir_all(&dir);
         let path = dir.join("disconnect-diagnostics-report.txt");

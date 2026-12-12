@@ -1,6 +1,6 @@
 //! Bluetooth-safe PC Mode driver management and 1-click HidHide / Bluetooth stack repair.
 //!
-//! X20CTL keeps its main installer and Microsoft Store MSIX 100% driver-free. When a user opts into
+//! Voltgeist keeps its main installer and Microsoft Store MSIX 100% driver-free. When a user opts into
 //! virtual Xbox 360 gamepad output, this module downloads and SHA-256-verifies ONLY the Microsoft
 //! WHQL-signed ViGEmBus 1.22.0 bus driver (which never touches Bluetooth or HIDClass UpperFilters).
 //! For users whose Bluetooth was previously disrupted by HidHide, it also provides a safe 1-click
@@ -12,8 +12,8 @@ use std::path::Path;
 use std::process::Command;
 
 use serde::{Deserialize, Serialize};
-use x20_pcmode::probe_driver_environment;
-use x20_protocol::updater::sha256_hex;
+use voltgeist_pcmode::probe_driver_environment;
+use voltgeist_protocol::updater::sha256_hex;
 
 pub const VIGEMBUS_INSTALLER_NAME: &str = "ViGEmBus_1.22.0_x64_x86_arm64.exe";
 pub const VIGEMBUS_DOWNLOAD_URL: &str =
@@ -104,7 +104,7 @@ pub fn install_vigembus_driver() -> DriverActionResult {
         };
     }
 
-    let dir = std::env::temp_dir().join("X20CTL-Drivers");
+    let dir = std::env::temp_dir().join("Voltgeist-Drivers");
     let _ = fs::create_dir_all(&dir);
     let dest = dir.join(VIGEMBUS_INSTALLER_NAME);
 
@@ -127,7 +127,7 @@ pub fn install_vigembus_driver() -> DriverActionResult {
                 "--max-time",
                 "90",
                 "-H",
-                "User-Agent: X20CTL/0.27",
+                "User-Agent: Voltgeist/0.27",
                 "-o",
             ])
             .arg(&dest)
@@ -231,7 +231,7 @@ pub fn install_vigembus_driver() -> DriverActionResult {
 #[cfg(target_os = "linux")]
 pub fn install_vigembus_driver() -> DriverActionResult {
     // On Linux, PC Mode uses the kernel's built-in /dev/uinput + udev rules (zero third-party drivers).
-    let rules = r#"# X20CTL controller & PC Mode udev rules
+    let rules = r#"# Voltgeist controller & PC Mode udev rules
 KERNEL=="uinput", MODE="0660", GROUP="input", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3537", MODE="0660", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTR{idVendor}=="3537", MODE="0660", TAG+="uaccess"
@@ -240,7 +240,7 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="413d", MODE="0660", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTR{idVendor}=="2345", ATTR{idProduct}=="e062", MODE="0660", TAG+="uaccess"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="eeef", ATTRS{idProduct}=="268a", MODE="0660", TAG+="uaccess"
 "#;
-    let tmp = std::env::temp_dir().join("99-x20ctl-controllers.rules");
+    let tmp = std::env::temp_dir().join("99-voltgeist-controllers.rules");
     if let Err(e) = fs::write(&tmp, rules) {
         return DriverActionResult {
             ok: false,
@@ -250,8 +250,8 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="eeef", ATTRS{idProduct}=="268a", MODE="0660"
         };
     }
     let script = format!(
-        "install -m 644 '{}' /etc/udev/rules.d/99-x20ctl-controllers.rules && \
-         printf 'uinput\\n' > /etc/modules-load.d/x20ctl-uinput.conf && \
+        "install -m 644 '{}' /etc/udev/rules.d/99-voltgeist-controllers.rules && \
+         printf 'uinput\\n' > /etc/modules-load.d/voltgeist-uinput.conf && \
          modprobe uinput && \
          udevadm control --reload-rules && udevadm trigger",
         tmp.to_string_lossy().replace('\'', "'\\''")
@@ -343,7 +343,7 @@ Restart-Service -Name bthserv -Force -ErrorAction SilentlyContinue
 if ($removed) { exit 10 } else { exit 0 }
 "#;
 
-    let script_path = std::env::temp_dir().join("x20ctl_bt_hidhide_repair.ps1");
+    let script_path = std::env::temp_dir().join("voltgeist_bt_hidhide_repair.ps1");
     if let Err(e) = fs::write(&script_path, repair_script) {
         return DriverActionResult {
             ok: false,

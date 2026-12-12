@@ -132,7 +132,7 @@ export function OverlaySettingsPanel({
     setSaving(true);
     try {
       await backend.setSlotFinish(activeSlot.slot_index, finishId);
-      onStatusMessage?.("Updated controller colorway across X20CTL and HUD Overlay.");
+      onStatusMessage?.("Updated controller colorway across Voltgeist and HUD Overlay.");
     } finally {
       setSaving(false);
     }
@@ -194,7 +194,7 @@ export function OverlaySettingsPanel({
             </div>
             <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "rgba(226,232,240,0.74)" }}>
               Floats completely transparent over borderless games and your desktop with a compact
-              console glass battery bar. Drag it anywhere, zoom up or down cleanly, and X20CTL
+              console glass battery bar. Drag it anywhere, zoom up or down cleanly, and Voltgeist
               remembers a separate screen placement for each game.
             </p>
           </div>

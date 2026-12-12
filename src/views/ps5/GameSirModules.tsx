@@ -119,7 +119,7 @@ export function GameSirOverviewExtension({
     try {
       const code = await encodeGameSirConnectCode({
         v: 2,
-        appVer: "x20ctl-gamesir",
+        appVer: "voltgeist-gamesir",
         productType: slot.model_id,
         ts: Date.now(),
         diff: {
@@ -1096,7 +1096,7 @@ export function GameSirDeviceExtension({ slot, ws, mutateWs }: GameSirModuleProp
               const url = URL.createObjectURL(blob);
               const a = document.createElement("a");
               a.href = url;
-              a.download = `x20ctl-${slot.model_id}-backup.json`;
+              a.download = `voltgeist-${slot.model_id}-backup.json`;
               a.click();
               URL.revokeObjectURL(url);
               setNote("Exported full GameSir banks & hardware backup JSON.");

@@ -27,18 +27,18 @@ use tray::{
     hide_popover_to_tray, init_system_tray, refresh_tray_and_taskbar, reveal_popover_if_pending,
     show_full_window, show_quick_tray_popover, TrayController, TrayStatusUpdate,
 };
-use x20_agent::{recommend_for_prompt_with_standby, AgentResponse};
-use x20_community::{
+use voltgeist_agent::{recommend_for_prompt_with_standby, AgentResponse};
+use voltgeist_community::{
     validate_avatar_bytes, AvatarValidationResult, CommunityActionResult, CommunityFeedResponse,
     CommunityStore, IdentityVaultProfile, PublicChatMessage, WorkerHttpResponse,
 };
-use x20_protocol::discovery::DiscoveryPreset;
-use x20_protocol::models::{controller_catalog, make_slot, make_slot_with_link};
-use x20_protocol::{
+use voltgeist_protocol::discovery::DiscoveryPreset;
+use voltgeist_protocol::models::{controller_catalog, make_slot, make_slot_with_link};
+use voltgeist_protocol::{
     add_custom_game_exe, add_custom_game_folder, build_d10_hardware_insights,
     cache_and_read_artwork_data_uri, check_github_updates, cleanup_previous_exe_backup,
-    compile_studio_packets, crc8, create_backup_snapshot, decode_x20c1_code,
-    download_and_install_update, encode_curves_payload, encode_motor_payload, encode_x20c1_code,
+    compile_studio_packets, crc8, create_backup_snapshot, decode_vgc1_code,
+    download_and_install_update, encode_curves_payload, encode_motor_payload, encode_vgc1_code,
     gamesir_device_from_vid_pid, gamesir_model_has_battery,
     get_artwork_cache_stats as protocol_artwork_cache_stats, get_gamedb_status,
     inspect_descriptor_bits, launch_game_entry, list_backups, list_cached_game_icons,
@@ -57,19 +57,19 @@ use x20_protocol::{
     StudioApplyPayload, UpdateCheckResult, UpdateInstallResult, UpdateRelease, CURRENT_APP_VERSION,
     STICK_MAX_PROGRESS, TRIGGER_MAX_PROGRESS,
 };
-use x20_haptics::{
+use voltgeist_haptics::{
     builtin_vibration_patterns, compute_haptics_telemetry, export_x20hap_json, import_x20hap_json,
     sample_screen_ambient_rgb, trigger_soundboard_haptic as haptics_trigger_soundboard,
     AmbientRgbSample, HapticsConfig, HapticsProfileExport, HapticsTelemetrySnapshot,
     SoundboardPreset, SoundboardResult, VibrationPattern, WasapiHapticsRuntime,
     WasapiLoopbackStatus,
 };
-use x20_pcmode::{
+use voltgeist_pcmode::{
     detect_currently_playing_game as pcmode_detect_currently_playing_game, ForegroundGameMatch,
     MacroRunner, MacroStep, MacroTickOutput, PcMacroOptions, PcModeConfig, PcModeEngine,
     PcModeRuntime, PcModeRuntimeStatus, PcModeStatusReport, VirtualControllerFrame,
 };
-use x20_transport::{
+use voltgeist_transport::{
     apply_eco_mode_ble, apply_eco_mode_gamesir_hid, apply_gamesir_advanced_hid,
     apply_gamesir_full_hid, apply_gamesir_rgb_fast_hid, apply_gamesir_studio_hid,
     apply_lighting_fast_ble, apply_studio_ble_transaction, apply_x10_studio_ble,
@@ -256,7 +256,7 @@ mod win_frameless_apps {
 #[cfg(target_os = "windows")]
 fn ensure_windows_app_window(window: &tauri::WebviewWindow) {
     let _ = window.set_skip_taskbar(false);
-    let _ = window.set_title("X20CTL");
+    let _ = window.set_title("Voltgeist");
     if let Ok(hwnd) = window.hwnd() {
         #[link(name = "user32")]
         extern "system" {
@@ -289,7 +289,7 @@ fn ensure_windows_app_window(window: &tauri::WebviewWindow) {
         unsafe {
             let raw = hwnd.0 as *mut std::ffi::c_void;
             // Install WM_NCCALCSIZE subclass BEFORE adding WS_CAPTION so native chrome never flashes,
-            // while Windows 11 Task Manager classifies X20CTL under "Apps" instead of Background processes.
+            // while Windows 11 Task Manager classifies Voltgeist under "Apps" instead of Background processes.
             win_frameless_apps::install(raw);
             let style = GetWindowLongPtrW(raw, GWL_STYLE);
             let next_style =
@@ -593,7 +593,7 @@ fn build_slots_from_report(hw: &LiveHardwareReport) -> Vec<PlayerSlot> {
     } else if hw
         .usb_links
         .iter()
-        .any(|u| matches!(u.kind, x20_transport::UsbLinkKind::UsbOrDongle24G))
+        .any(|u| matches!(u.kind, voltgeist_transport::UsbLinkKind::UsbOrDongle24G))
     {
         ConnectionMode::Dongle24G
     } else {
@@ -794,7 +794,7 @@ fn remove_slot(
         if let Ok(mut w) = store.wasapi_runtime.lock() {
             let _ = w.stop();
         }
-        let _ = x20_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
+        let _ = voltgeist_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
         let _ = stop_rgb_effect_stream_ble();
         let _ = app.emit("pc-mode-auto-disconnected", serde_json::json!({ "slot_index": slot_index }));
     }
@@ -941,7 +941,7 @@ async fn toggle_eco_mode(
             if let Ok(mut w) = wasapi_arc.lock() {
                 let _ = w.stop();
             }
-            let _ = x20_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
+            let _ = voltgeist_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
         }
         // Route hardware Eco Mode strictly by brand so EasySMX BLE and GameSir 0xFFF0 HID stay isolated
         if model_id.is_gamesir() {
@@ -1380,12 +1380,12 @@ fn evaluate_analog_studio_sample(
 
 #[tauri::command]
 fn encode_analog_studio_code(config: AnalogStudioChannel) -> Result<String, String> {
-    encode_x20c1_code(&config)
+    encode_vgc1_code(&config)
 }
 
 #[tauri::command]
 fn decode_analog_studio_code(code: String) -> Result<AnalogStudioChannel, String> {
-    decode_x20c1_code(&code)
+    decode_vgc1_code(&code)
 }
 
 #[tauri::command]
@@ -1523,7 +1523,7 @@ async fn fetch_screen_asset_data_uri(url: String) -> Result<String, String> {
             "--max-time",
             "15",
             "-H",
-            "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) X20CTL/0.028",
+            "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Voltgeist/0.028",
             &trimmed,
         ]);
         #[cfg(target_os = "windows")]
@@ -1675,7 +1675,7 @@ async fn read_controller_macros(
                 }
                 let mut steps = Vec::new();
                 match assign.kind {
-                    x20_protocol::KrlyPaddleKind::Macro => {
+                    voltgeist_protocol::KrlyPaddleKind::Macro => {
                         for st in &assign.steps {
                             steps.push(ReadMacroStep {
                                 keys: vec![st.key.clone()],
@@ -1691,7 +1691,7 @@ async fn read_controller_macros(
                             }
                         }
                     }
-                    x20_protocol::KrlyPaddleKind::Passthrough => {
+                    voltgeist_protocol::KrlyPaddleKind::Passthrough => {
                         if let Some(ref target) = assign.target_key {
                             steps.push(ReadMacroStep {
                                 keys: vec![target.clone()],
@@ -2506,12 +2506,12 @@ async fn configure_pc_mode(
 async fn detect_foreground_game(store: tauri::State<'_, AppStore>) -> Result<ForegroundGameMatch, String> {
     let state_arc = Arc::clone(&store.state);
     tauri::async_runtime::spawn_blocking(move || {
-        let games: Vec<x20_protocol::GameEntry> = state_arc
+        let games: Vec<voltgeist_protocol::GameEntry> = state_arc
             .lock()
             .map_err(|e| e.to_string())?
             .games
             .iter()
-            .map(|g| x20_protocol::GameEntry {
+            .map(|g| voltgeist_protocol::GameEntry {
                 id: g.id.clone(),
                 title: g.title.clone(),
                 platform: g.platform.clone(),
@@ -2657,7 +2657,7 @@ fn export_setup_json(
     payload: StudioApplyPayload,
 ) -> Result<String, String> {
     let envelope = ExportedSetupEnvelope {
-        format: "x20ctl-setup".into(),
+        format: "voltgeist-setup".into(),
         version: 1,
         name: if name.trim().is_empty() {
             "Custom Setup".into()
@@ -2678,8 +2678,8 @@ fn export_setup_json(
 fn import_setup_json(raw_json: String) -> Result<ImportedSetupSummary, String> {
     let env: ExportedSetupEnvelope =
         serde_json::from_str(&raw_json).map_err(|e| format!("Invalid setup JSON: {e}"))?;
-    if env.format != "x20ctl-setup" || env.version != 1 {
-        return Err("Unsupported setup format (expected x20ctl-setup v1)".into());
+    if (env.format != "voltgeist-setup" && env.format != concat!("x20", "ctl-setup")) || env.version != 1 {
+        return Err("Unsupported setup format (expected voltgeist-setup v1)".into());
     }
     let remap_count = env.payload.remaps.len();
     let macro_count = env.payload.macros.len();
@@ -2808,7 +2808,7 @@ fn community_validate_avatar(bytes: Vec<u8>) -> AvatarValidationResult {
 }
 
 #[tauri::command]
-fn ask_x20_agent(
+fn ask_voltgeist_agent(
     store: tauri::State<'_, AppStore>,
     slot_index: u8,
     prompt: String,
@@ -2951,7 +2951,11 @@ async fn community_sync_online(
 #[tauri::command]
 async fn load_local_studio_config() -> Result<Option<String>, String> {
     tauri::async_runtime::spawn_blocking(|| {
-        let path = x20_community::community_data_dir().join("x20ctl-studio-draft.json");
+        let dir = voltgeist_community::community_data_dir();
+        let mut path = dir.join("voltgeist-studio-draft.json");
+        if !path.exists() {
+            path = dir.join("x20ctl-studio-draft.json");
+        }
         if !path.is_file() {
             return Ok(None);
         }
@@ -2965,10 +2969,10 @@ async fn load_local_studio_config() -> Result<Option<String>, String> {
 #[tauri::command]
 async fn save_local_studio_config(json: String) -> Result<String, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let dir = x20_community::community_data_dir();
+        let dir = voltgeist_community::community_data_dir();
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let path = dir.join("x20ctl-studio-draft.json");
-        let tmp = dir.join(".x20ctl-studio-draft.tmp");
+        let path = dir.join("voltgeist-studio-draft.json");
+        let tmp = dir.join(".voltgeist-studio-draft.tmp");
         std::fs::write(&tmp, json.as_bytes()).map_err(|e| e.to_string())?;
         std::fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
         Ok(path.to_string_lossy().to_string())
@@ -3112,7 +3116,7 @@ async fn sleep_active_controller(
         if let Ok(mut w) = wasapi_arc.lock() {
             let _ = w.stop();
         }
-        let _ = x20_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
+        let _ = voltgeist_transport::set_xinput_rumble_continuous(slot_index.clamp(1, 4), 0, 0);
         let mut target_model: Option<ControllerModelId> = None;
         if let Ok(mut state) = state_arc.lock() {
             if let Some(slot) = state
@@ -3373,6 +3377,7 @@ async fn get_overlay_live_snapshot(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    voltgeist_community::migrate_legacy_data_once();
     #[cfg(target_os = "windows")]
     register_windows_app_user_model_id();
 
@@ -3557,7 +3562,7 @@ pub fn run() {
 
             // Low-overhead physical controller hot-swap watcher (starts after wake intro settles).
             // Automatically swaps EasySMX <-> GameSir slots and pushes Discord Rich Presence even
-            // while X20CTL is minimized to the system tray or behind a fullscreen game.
+            // while Voltgeist is minimized to the system tray or behind a fullscreen game.
             let app_hw = app.handle().clone();
             let state_hw = Arc::clone(&state_for_hw_watch);
             let sig_hw = Arc::clone(&hw_sig_for_watch);
@@ -3688,7 +3693,7 @@ pub fn run() {
             community_list_chat,
             community_send_chat,
             community_validate_avatar,
-            ask_x20_agent,
+            ask_voltgeist_agent,
             ble_transmit_packets,
             start_pc_mode_runtime,
             stop_pc_mode_runtime,
@@ -3795,13 +3800,13 @@ pub fn run() {
             get_overlay_live_snapshot,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running X20CTL");
+        .expect("error while running Voltgeist");
 }
 
 #[cfg(test)]
 mod slot_sync_tests {
     use super::*;
-    use x20_transport::{DetectedUsbLink, UsbLinkKind};
+    use voltgeist_transport::{DetectedUsbLink, UsbLinkKind};
 
     fn empty_state_with_slots(slots: Vec<PlayerSlot>, active_slot: u8) -> AppState {
         AppState {

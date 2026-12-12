@@ -316,7 +316,7 @@ export function TrayQuickPopover({
         userSelect: "none",
       }}
     >
-      {/* Top Bar: New X20CTL Logo + Live Status + Expand / Hide */}
+      {/* Top Bar: New Voltgeist Logo + Live Status + Expand / Hide */}
       <header
         data-tauri-drag-region
         style={{
@@ -329,8 +329,8 @@ export function TrayQuickPopover({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <img
-            src="/brand/x20ctl-icon.png"
-            alt="X20CTL"
+            src="/brand/voltgeist-icon.png"
+            alt="Voltgeist"
             style={{
               width: 30,
               height: 30,
@@ -339,7 +339,7 @@ export function TrayQuickPopover({
           />
           <div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 700, letterSpacing: "-0.01em" }}>
-              X20CTL
+              Voltgeist
             </div>
             <div style={{ fontSize: 10.5, color: connected ? "#6EE7B7" : "rgba(196, 206, 220, 0.62)" }}>
               {connected ? "Connected · Ready" : "Standby · Offline"}
@@ -395,7 +395,7 @@ export function TrayQuickPopover({
               type="button"
               data-testid="tray-quit-btn"
               onClick={onQuitApp}
-              title="Quit X20CTL"
+              title="Quit Voltgeist"
               style={{
                 width: 28,
                 height: 28,

@@ -46,7 +46,7 @@ export interface HorizonAgentSharedProps {
 }
 
 /**
- * Shared Horizon-native Agent XCTL surface used inside both the Spatial Agent Spotlight
+ * Shared Horizon-native Voltgeist surface used inside both the Spatial Agent Spotlight
  * and the Control Center Agent card. Built around the 3,048-phrase offline Phrasebook,
  * 800-game catalog lookup, deterministic RGB color mixer, exact diff preview, and Undo.
  */
@@ -92,7 +92,7 @@ export function HorizonAgentSurface({
           ? err.message
           : typeof err === "string"
             ? err
-            : "Agent XCTL could not process that request."
+            : "Voltgeist could not process that request."
       );
     } finally {
       setBusy(false);
@@ -178,7 +178,7 @@ export function HorizonAgentSurface({
         .catch(() => {});
     }
     setUndoSnapshot(null);
-    setAppliedNotice("Undid last Agent XCTL patch.");
+    setAppliedNotice("Undid last Voltgeist patch.");
   }
 
   const targetLabel = activeSlot
@@ -230,7 +230,7 @@ export function HorizonAgentSurface({
                   color: "#F8FAFC",
                 }}
               >
-                Agent XCTL
+                Voltgeist
               </span>
               <span
                 style={{
@@ -653,7 +653,7 @@ interface HorizonAgentSpotlightProps extends HorizonAgentSharedProps {
 }
 
 /**
- * Horizon Spatial Agent XCTL Spotlight Sheet:
+ * Horizon Spatial Voltgeist Spotlight Sheet:
  * Console-native liquid-glass command sheet replacing Apex's small corner chat popup.
  */
 export function HorizonAgentSpotlight({

@@ -215,7 +215,7 @@ export function StudioShell({
           ? err.message
           : typeof err === "string"
             ? err
-            : "Agent XCTL failed to process that request."
+            : "Voltgeist failed to process that request."
       );
     }
   }
@@ -267,8 +267,8 @@ export function StudioShell({
       >
         <div className="x20-no-drag" style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <img
-            src="/brand/x20ctl-icon.png"
-            alt="X20CTL"
+            src="/brand/voltgeist-icon.png"
+            alt="Voltgeist"
             style={{ width: 28, height: 28, borderRadius: 7 }}
           />
           <span
@@ -280,7 +280,7 @@ export function StudioShell({
               letterSpacing: "-0.02em",
             }}
           >
-            X20CTL
+            Voltgeist
           </span>
 
           <span
@@ -312,7 +312,7 @@ export function StudioShell({
             }}
           >
             <AgentBotIcon />
-            <span>Agent XCTL</span>
+            <span>Voltgeist</span>
           </button>
 
           <button
@@ -510,7 +510,7 @@ export function StudioShell({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: "#EDF2F8" }}>
-                Agent XCTL Assistant
+                Voltgeist Assistant
               </div>
               <span style={{ fontSize: 10.5, color: "#78C39D", fontWeight: 600 }}>Safe Write Policy</span>
             </div>

@@ -70,17 +70,18 @@ import {
 export type AppMode = "zone" | "studio" | "tools";
 export type AppTheme = "v027" | "ps5";
 
-const THEME_STORAGE_KEY = "x20ctl_ui_theme";
-const LANG_STORAGE_KEY = "x20ctl_ui_lang";
-const CONFIG_STORAGE_KEY = "x20ctl_studio_config_v2";
-const CLOCK_FORMAT_KEY = "x20ctl_clock_24h";
-const CACHED_IDENTITY_KEY = "x20ctl_cached_identity";
-const DISCORD_ENABLED_KEY = "x20ctl_discord_rpc_enabled";
-const DISCORD_TRACK_GAMES_KEY = "x20ctl_discord_rpc_track_games";
-const DISCORD_CLIENT_ID_KEY = "x20ctl_discord_rpc_client_id";
-const TRAY_POPOVER_MODE_KEY = "x20ctl_tray_popover_mode";
-const INTRO_AT_LAUNCH_KEY = "x20ctl_intro_at_launch";
-const GUIDE_DAEMON_KEY = "x20ctl_guide_daemon_v1";
+
+const THEME_STORAGE_KEY = "voltgeist_ui_theme";
+const LANG_STORAGE_KEY = "voltgeist_ui_lang";
+const CONFIG_STORAGE_KEY = "voltgeist_studio_config_v2";
+const CLOCK_FORMAT_KEY = "voltgeist_clock_24h";
+const CACHED_IDENTITY_KEY = "voltgeist_cached_identity";
+const DISCORD_ENABLED_KEY = "voltgeist_discord_rpc_enabled";
+const DISCORD_TRACK_GAMES_KEY = "voltgeist_discord_rpc_track_games";
+const DISCORD_CLIENT_ID_KEY = "voltgeist_discord_rpc_client_id";
+const TRAY_POPOVER_MODE_KEY = "voltgeist_tray_popover_mode";
+const INTRO_AT_LAUNCH_KEY = "voltgeist_intro_at_launch";
+const GUIDE_DAEMON_KEY = "voltgeist_guide_daemon_v1";
 
 function loadGuideDaemonConfig(): GuideDaemonConfig {
   const fallback: GuideDaemonConfig = {
@@ -418,17 +419,17 @@ export function App() {
           available: {
             tag: "v0.028",
             version: "0.028",
-            title: "X20CTL v0.028 - Console Parity Release",
-            page_url: "https://github.com/AmjadAAYD/x20ctl/releases/latest",
+            title: "Voltgeist v0.028 - Console Parity Release",
+            page_url: "https://github.com/AmjadAAYD/voltgeist/releases/latest",
             changelog:
               "### What's New in v0.028\n- In-app GitHub release download with SHA-256 verification and atomic swap.\n- Full X20 Pro M1-M6 macro paddle contour highlights and PC Mode loop engine.\n- Rebuilt Dual Optical LED Strip RGB visualizer and 3D Kinetic Acoustic Orb.\n- Strict Eco Mode lock curtains across Vibration, RGB, and Front Color Display.",
-            exe_name: "X20CTL-V0.029-windows-x64.exe",
-            exe_url: "https://github.com/AmjadAAYD/x20ctl/releases/latest",
+            exe_name: "Voltgeist-V0.029-windows-x64.exe",
+            exe_url: "https://github.com/AmjadAAYD/voltgeist/releases/latest",
             exe_size: 28_450_000,
             sums_url: null,
             published_at: new Date().toISOString(),
           },
-          checked_url: "https://api.github.com/repos/AmjadAAYD/x20ctl/releases?per_page=30",
+          checked_url: "https://api.github.com/repos/AmjadAAYD/voltgeist/releases?per_page=30",
           status_message: "Update v0.028 available from GitHub.",
           can_self_install: true,
         });
@@ -586,7 +587,7 @@ export function App() {
     void bootPreloadDashboardMedia(list, 12);
   }, [appState?.games]);
 
-  // Silent startup GitHub release check against AmjadAAYD/x20ctl
+  // Silent startup GitHub release check against AmjadAAYD/voltgeist
   useEffect(() => {
     if (!autoUpdate || offlineMode) return;
     if (
@@ -936,7 +937,7 @@ export function App() {
 
     void backend
       .updateTrayAndTaskbar({
-        controller_name: controllerName || "X20CTL Controller",
+        controller_name: controllerName || "Voltgeist Controller",
         connected,
         transport,
         battery_pct: batteryPct,

@@ -81,7 +81,7 @@ const HUB_TILES: HubTile[] = [
   {
     id: "replay-intro",
     title: "Replay Intro",
-    subtitle: "Watch the X20CTL opening again.",
+    subtitle: "Watch the Voltgeist opening again.",
     accentBg: "rgba(47, 123, 255, 0.24)",
     accentBorder: "rgba(125, 182, 255, 0.45)",
     accentColor: "#7DB6FF",
@@ -90,7 +90,7 @@ const HUB_TILES: HubTile[] = [
   {
     id: "about",
     title: "About",
-    subtitle: "What X20CTL is, who made it, and credits.",
+    subtitle: "What Voltgeist is, who made it, and credits.",
     accentBg: "rgba(96, 165, 250, 0.22)",
     accentBorder: "rgba(147, 197, 253, 0.40)",
     accentColor: "#93C5FD",
@@ -98,7 +98,7 @@ const HUB_TILES: HubTile[] = [
   },
   {
     id: "support",
-    title: "Support X20CTL",
+    title: "Support Voltgeist",
     subtitle: "Ko-fi or 10% off EasySMX referral.",
     accentBg: "rgba(244, 63, 94, 0.22)",
     accentBorder: "rgba(251, 113, 133, 0.44)",
@@ -108,7 +108,7 @@ const HUB_TILES: HubTile[] = [
   {
     id: "star",
     title: "Star on GitHub",
-    subtitle: "AmjadAAYD/x20ctl",
+    subtitle: "AmjadAAYD/voltgeist",
     accentBg: "rgba(245, 158, 11, 0.22)",
     accentBorder: "rgba(251, 191, 36, 0.44)",
     accentColor: "#FCD34D",
@@ -252,12 +252,12 @@ export function ToolsHubView({
     playCue("enter");
     const title = encodeURIComponent(`[${fbCategory}] ${fbModel}`);
     const body = encodeURIComponent(
-      `Controller: ${fbModel}\nCategory: ${fbCategory}\nApp: X20CTL V0.028\n\n${fbMessage.trim() || "(Please describe the issue or request here)"}`
+      `Controller: ${fbModel}\nCategory: ${fbCategory}\nApp: Voltgeist V0.028\n\n${fbMessage.trim() || "(Please describe the issue or request here)"}`
     );
     void backend
       .openExternalUrl(`${GITHUB_ISSUES_URL}?title=${title}&body=${body}`)
       .catch(() => {});
-    setFbSent("Opened prefilled feedback form on GitHub (AmjadAAYD/x20ctl).");
+    setFbSent("Opened prefilled feedback form on GitHub (AmjadAAYD/voltgeist).");
   };
 
   const copyDiagnosticsBundle = () => {
@@ -304,8 +304,8 @@ export function ToolsHubView({
       >
         <div className="x20-no-drag" style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <img
-            src="/brand/x20ctl-icon.png"
-            alt="X20CTL"
+            src="/brand/voltgeist-icon.png"
+            alt="Voltgeist"
             style={{ width: 44, height: 44, borderRadius: 11 }}
           />
           <div>
@@ -322,7 +322,7 @@ export function ToolsHubView({
               {variant === "ps5" ? "Settings & Tools" : "Tools"}
             </h1>
             <p style={{ marginTop: 4, fontSize: 15, color: "#A9B6C8" }}>
-              Help, diagnostics, updates, themes, and everything about X20CTL
+              Help, diagnostics, updates, themes, and everything about Voltgeist
             </p>
           </div>
         </div>
@@ -883,13 +883,13 @@ export function ToolsHubView({
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                   <img
-                    src="/brand/x20ctl-icon.png"
-                    alt="X20CTL"
+                    src="/brand/voltgeist-icon.png"
+                    alt="Voltgeist"
                     style={{ width: 58, height: 58, borderRadius: 14 }}
                   />
                   <div>
                     <h2 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700 }}>
-                      X20CTL (V0.028)
+                      Voltgeist (V0.028)
                     </h2>
                     <div style={{ fontSize: 13.5, color: "#A9B6C8", marginTop: 3 }}>
                       Native Rust + Tauri v2 controller studio for EasySMX, GameSir, and Xbox controllers.
@@ -909,7 +909,7 @@ export function ToolsHubView({
                       MADE BY &amp; THANKS
                     </div>
                     <p style={{ fontSize: 13.5, color: "#EDF2F8", lineHeight: 1.5 }}>
-                      <strong>Amjad AAYD</strong>, who designs and builds X20CTL.
+                      <strong>Amjad AAYD</strong>, who designs and builds Voltgeist.
                     </p>
                     <p style={{ fontSize: 13, color: "#CBD8EE", lineHeight: 1.5 }}>
                       Special thanks to <strong>Kiin from Team EasySMX</strong> for sending a free X20 Pro controller.
@@ -918,7 +918,7 @@ export function ToolsHubView({
                       Thanks to <strong>Edgard (edgardmessias)</strong> for decoding the X10 Bluetooth protocol in EasyGamepad, and to <strong>Murphy605 (PadLab) &amp; diniskss</strong> for EasySMX D10 protocol, motion cadence, and WinUSB research.
                     </p>
                     <p style={{ fontSize: 12.5, color: "#9CB2CC", lineHeight: 1.48 }}>
-                      The console-style look of X20CTL was inspired by <strong>ApexSenseBridge by ReynArts</strong>. Desktop-control layout inspired by <strong>Gopher360 (Tylemagne, GPL-3.0)</strong>. X20CTL is not affiliated with, endorsed by, or sponsored by EasySMX.
+                      The console-style look of Voltgeist was inspired by <strong>ApexSenseBridge by ReynArts</strong>. Desktop-control layout inspired by <strong>Gopher360 (Tylemagne, GPL-3.0)</strong>. Voltgeist is not affiliated with, endorsed by, or sponsored by EasySMX.
                     </p>
                   </div>
                   <div className="panel-navy" style={{ padding: 18, borderRadius: 16 }}>
@@ -927,7 +927,7 @@ export function ToolsHubView({
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       {[
-                        { label: "GitHub · AmjadAAYD/x20ctl", url: GITHUB_REPO_URL },
+                        { label: "GitHub · AmjadAAYD/voltgeist", url: GITHUB_REPO_URL },
                         { label: "EasySMX D10 Protocol & Motion · Murphy605/PadLab", url: "https://github.com/Murphy605/PadLab" },
                         { label: "Inspiration · ReynArts/ApexSenseBridge", url: "https://github.com/ReynArts/ApexSenseBridge" },
                         { label: "X10 Protocol · edgardmessias/easygamepad", url: "https://github.com/edgardmessias/easygamepad" },
@@ -954,10 +954,10 @@ export function ToolsHubView({
               <>
                 <div>
                   <h2 style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 700 }}>
-                    Support X20CTL
+                    Support Voltgeist
                   </h2>
                   <p style={{ marginTop: 4, fontSize: 13.5, color: "#A9B6C8" }}>
-                    X20CTL is 100% free and open-source. You can support ongoing controller research and testing in two ways:
+                    Voltgeist is 100% free and open-source. You can support ongoing controller research and testing in two ways:
                   </p>
                 </div>
 
@@ -981,7 +981,7 @@ export function ToolsHubView({
                       Buy Me a Coffee (Ko-fi)
                     </div>
                     <div style={{ fontSize: 13.5, color: "#A9B6C8" }}>
-                      Support X20CTL development directly on ko-fi.com/x20ctl.
+                      Support Voltgeist development directly on Ko-fi.
                     </div>
                     <div style={{ fontSize: 12.5, color: "#93C5FD", marginTop: 4 }}>
                       Open Ko-fi &#x2197;
@@ -1007,7 +1007,7 @@ export function ToolsHubView({
                       Use My EasySMX Referral (10% Off)
                     </div>
                     <div style={{ fontSize: 13.5, color: "#A9B6C8" }}>
-                      Get 10% off controllers at easysmx.com while supporting X20CTL.
+                      Get 10% off controllers at easysmx.com while supporting Voltgeist.
                     </div>
                     <div style={{ fontSize: 12.5, color: "#93C5FD", marginTop: 4 }}>
                       Open EasySMX Store (10% Off) &#x2197;
@@ -1217,11 +1217,11 @@ export function ToolsHubView({
             <TogglePill checked={autoUpdate} onToggle={onToggleAutoUpdate} label="Auto update" />
             <div>
               <div style={{ fontSize: 14.5, fontWeight: 700, color: "#EDF2F8" }}>
-                Keep X20CTL up to date
+                Keep Voltgeist up to date
               </div>
               <div style={{ fontSize: 12, color: "#A9B6C8", marginTop: 2 }}>
                 {updateInfo?.available
-                  ? `X20CTL V${updateInfo.available.version} is out. You have V${updateInfo.current_version}.`
+                  ? `Voltgeist V${updateInfo.available.version} is out. You have V${updateInfo.current_version}.`
                   : `You are on the latest release (V${updateInfo?.current_version ?? "0.028"}).`}
               </div>
             </div>

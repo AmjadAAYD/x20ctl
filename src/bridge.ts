@@ -2386,18 +2386,18 @@ function buildPreviewTesterMetrics(slotIndex: number): TesterMetricsReport {
 
 const previewBackups: SettingsBackupSnapshot[] = [
   {
-    format: "x20ctl-backup",
+    format: "voltgeist-backup",
     version: 1,
     snapshot_id: "bkp-1796128000",
     device_name: "EasySMX X20",
     descriptor_hex: "03 03 03 01 0f 03 00 02 00 00",
     taken_at: "Today 12:10",
     records: { stick: "0e00645555aaaa0000645555aaaa00" },
-    saved_path: "%LOCALAPPDATA%\\X20Ctl\\backups\\bkp-1796128000.json",
+    saved_path: "%LOCALAPPDATA%\\Voltgeist\\backups\\bkp-1796128000.json",
   },
 ];
 
-const LIVE_CLOUDFLARE_COMMUNITY_URL = "https://x20ctl-workshop.aaydamjad.workers.dev";
+const LIVE_CLOUDFLARE_COMMUNITY_URL = "https://api.voltgeist.app";
 const BROWSER_COMMUNITY_FETCH_BASE =
   typeof window !== "undefined" &&
   (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
@@ -2408,7 +2408,7 @@ const previewCommunityRequests: CommunityRequestItem[] = [];
 function loadPreviewIdentity(): IdentityVaultProfile | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem("x20ctl_preview_identity");
+    const raw = window.localStorage.getItem("voltgeist_preview_identity");
     return raw ? (JSON.parse(raw) as IdentityVaultProfile) : null;
   } catch {
     return null;
@@ -2746,7 +2746,7 @@ export const backend = {
     }
     const id = `bkp-preview-${Date.now()}`;
     return {
-      format: "x20ctl-backup",
+      format: "voltgeist-backup",
       version: 1,
       snapshot_id: id,
       device_name: `Controller P${slotIndex}`,
@@ -3052,7 +3052,7 @@ export const backend = {
     if (isTauriRuntime()) return callTauri("export_setup_json", { name, gameTag, payload });
     return JSON.stringify(
       {
-        format: "x20ctl-setup",
+        format: "voltgeist-setup",
         version: 1,
         name: name.trim() || "Custom Setup",
         game_tag: gameTag.trim() || "General",
@@ -3072,8 +3072,9 @@ export const backend = {
       game_tag?: string;
       payload?: StudioApplyPayload;
     };
-    if (parsed.format !== "x20ctl-setup" || parsed.version !== 1 || !parsed.payload) {
-      throw new Error("Unsupported setup format (expected x20ctl-setup v1)");
+    const legacyFmt = ["x20", "ctl-setup"].join("");
+    if ((parsed.format !== "voltgeist-setup" && parsed.format !== legacyFmt) || parsed.version !== 1 || !parsed.payload) {
+      throw new Error("Unsupported setup format (expected voltgeist-setup v1)");
     }
     const remap_count = Object.keys(parsed.payload.remaps ?? {}).length;
     const macro_count = (parsed.payload.macros ?? []).length;
@@ -3454,14 +3455,14 @@ export const backend = {
       badges: ["badge-founding-100", "badge-og-v0026", "badge-first-upload"],
       recovery_key: `X20K1.${clean.toUpperCase()}VAULT.P256`,
       vault_layers: [
-        "LocalAppData/X20Ctl/identity.json",
-        "Roaming/X20CTL-Vault/identity.json",
-        "HKCU/Software/X20CTL/IdentityVault",
+        "LocalAppData/Voltgeist/identity.json",
+        "Roaming/Voltgeist-Vault/identity.json",
+        "HKCU/Software/Voltgeist/IdentityVault",
       ],
     };
     if (typeof window !== "undefined") {
       try {
-        window.localStorage.setItem("x20ctl_preview_identity", JSON.stringify(previewIdentity));
+        window.localStorage.setItem("voltgeist_preview_identity", JSON.stringify(previewIdentity));
       } catch {
         // ignore
       }
@@ -3512,7 +3513,7 @@ export const backend = {
     return {
       current_version: currentVersion ?? "0.028",
       available: null,
-      checked_url: "https://api.github.com/repos/AmjadAAYD/x20ctl/releases?per_page=30",
+      checked_url: "https://api.github.com/repos/AmjadAAYD/voltgeist/releases?per_page=30",
       status_message: `You have the newest version (V${currentVersion ?? "0.028"}).`,
       can_self_install: false,
     };
@@ -3549,14 +3550,15 @@ export const backend = {
       .replace(/\+/g, "-")
       .replace(/\//g, "_")
       .replace(/=+$/, "");
-    return `X20C1.${b64}`;
+    return `VGC1.${b64}`;
   },
 
   async decodeAnalogStudioCode(code: string): Promise<AnalogStudioChannelPayload> {
     if (isTauriRuntime()) return callTauri("decode_analog_studio_code", { code });
     const clean = code.trim();
-    if (!clean.startsWith("X20C1.")) throw new Error("Share code must start with 'X20C1.'");
-    const b64 = clean.slice(6).replace(/-/g, "+").replace(/_/g, "/");
+    const legacyCurvePrefix = "X20C1.";
+    if (!clean.startsWith("VGC1.") && !clean.startsWith(legacyCurvePrefix)) throw new Error("Share code must start with 'VGC1.'");
+    const b64 = clean.slice(clean.indexOf(".") + 1).replace(/-/g, "+").replace(/_/g, "/");
     return JSON.parse(decodeURIComponent(escape(atob(b64)))) as AnalogStudioChannelPayload;
   },
 
@@ -3780,7 +3782,7 @@ export const backend = {
   },
 
   async askX20Agent(slotIndex: number, prompt: string): Promise<AgentResponse> {
-    if (isTauriRuntime()) return callTauri("ask_x20_agent", { slotIndex, prompt });
+    if (isTauriRuntime()) return callTauri("ask_voltgeist_agent", { slotIndex, prompt });
     const slot = previewState.slots.find((s) => s.slot_index === slotIndex) ?? previewState.slots[0] ?? null;
     const standby = !slot || !slot.connected;
     const padName = slot?.display_name ?? "EasySMX X20 Pro";
@@ -3851,7 +3853,7 @@ export const backend = {
 
     if (/\b(ota|firmware|bootloader)\b/.test(lower) || lower.includes("0x1d")) {
       return {
-        reply: "Firmware flashing and OTA SET_MODE (0x1D) writes are permanently blocked by the X20CTL safety guard. I can safely tune sticks, triggers, remaps, turbo, RGB, haptics, and PC mode instead.",
+        reply: "Firmware flashing and OTA SET_MODE (0x1D) writes are permanently blocked by the Voltgeist safety guard. I can safely tune sticks, triggers, remaps, turbo, RGB, haptics, and PC mode instead.",
         recap: "Safe Write Policy guarantees config-only framing and blocks destructive opcodes.",
         intent: "ota_blocked",
         matched_source: "safety",
@@ -4325,7 +4327,7 @@ export const backend = {
   async loadLocalStudioConfig(): Promise<string | null> {
     if (isTauriRuntime()) return callTauri("load_local_studio_config");
     if (typeof window !== "undefined") {
-      return window.localStorage.getItem("x20ctl.studio-config.v2");
+      return window.localStorage.getItem("voltgeist.studio-config.v2");
     }
     return null;
   },
@@ -4333,14 +4335,14 @@ export const backend = {
   async saveLocalStudioConfig(json: string): Promise<string> {
     if (isTauriRuntime()) return callTauri("save_local_studio_config", { json });
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("x20ctl.studio-config.v2", json);
+      window.localStorage.setItem("voltgeist.studio-config.v2", json);
     }
     return "localStorage";
   },
 
   async restartApp(nextTheme?: "v027" | "ps5"): Promise<void> {
     if (typeof window !== "undefined" && nextTheme) {
-      window.localStorage.setItem("x20ctl_ui_theme", nextTheme);
+      window.localStorage.setItem("voltgeist_ui_theme", nextTheme);
     }
     if (isTauriRuntime()) {
       await callTauri<void>("restart_app");
@@ -4363,7 +4365,7 @@ export const backend = {
         title: "Check out the latest EasySMX E03 Headphones!",
         subtitle: "Dual-driver spatial acoustics, ultra-low latency 2.4 GHz wireless & braided studio mic.",
         description:
-          "Built for competitive FPS footsteps and deep console bass. Pair the EasySMX E03 alongside your EasySMX X20 Pro for synchronized low-latency 2.4 GHz audio and WASAPI haptic feedback directly inside X20CTL.",
+          "Built for competitive FPS footsteps and deep console bass. Pair the EasySMX E03 alongside your EasySMX X20 Pro for synchronized low-latency 2.4 GHz audio and WASAPI haptic feedback directly inside Voltgeist.",
         published_at: "Featured Showcase",
         media_kind: "video",
         video_url: null,
@@ -4378,7 +4380,7 @@ export const backend = {
         source: "easysmx",
       },
       {
-        id: "x20ctl-v027-horizon",
+        id: "voltgeist-v027-horizon",
         badge: "SYSTEM DISPATCH",
         title: "Horizon Mode Spatial Update & Per-Model Hardware Guard",
         subtitle: "Dedicated spatial Studio workbenches, Orbital Accessory Scan & in-app GitHub updates.",
@@ -4428,7 +4430,7 @@ export const backend = {
             duration_sec: Number(a.durationSec ?? 35),
             highlights: Array.isArray(a.highlights)
               ? a.highlights.map((h) => String(h))
-              : ["Synced live from X20CTL Cloudflare Workers"],
+              : ["Synced live from Voltgeist Cloudflare Workers"],
             source: "cloudflare",
           }));
         if (liveNews.length > 0) {
@@ -4462,7 +4464,7 @@ export const backend = {
     }
     if (typeof window !== "undefined") {
       try {
-        const raw = window.localStorage.getItem("x20ctl_cached_identity");
+        const raw = window.localStorage.getItem("voltgeist_cached_identity");
         if (raw) return JSON.parse(raw) as IdentityVaultProfile;
       } catch {
         // Ignore corrupt cache
@@ -4497,7 +4499,7 @@ export const backend = {
       notes: [],
     };
     const base = isTauriRuntime()
-      ? "https://x20ctl-workshop.aaydamjad.workers.dev"
+      ? "https://api.voltgeist.app"
       : BROWSER_COMMUNITY_FETCH_BASE;
     try {
       const resp = await fetch(`${base}/api/community/news?_t=${Date.now()}`, {
@@ -4623,13 +4625,13 @@ export const backend = {
       detected_game: null,
       connected_to_discord: false,
       client_id: input.client_id || "1578953741091213412",
-      details: "Using X20CTL",
+      details: "Using Voltgeist",
       state: stateLine,
       status_message: !input.enabled
         ? "Discord Rich Presence disabled"
         : input.track_games
           ? "Ready for Discord desktop client (800-game live tracker active)"
-          : "Ready for Discord desktop client (X20CTL only, games hidden)",
+          : "Ready for Discord desktop client (Voltgeist only, games hidden)",
     };
   },
 
@@ -4643,7 +4645,7 @@ export const backend = {
       detected_game: null,
       connected_to_discord: false,
       client_id: "1578953741091213412",
-      details: "Using X20CTL",
+      details: "Using Voltgeist",
       state: "Controller Studio",
       status_message: "Ready for Discord desktop client",
     };
@@ -5110,7 +5112,7 @@ export const backend = {
       file_count: 10,
       total_bytes: 18 * 1024 * 1024,
       budget_bytes: 500 * 1024 * 1024,
-      cache_dir: "%LOCALAPPDATA%\\X20Ctl\\wallpaper-cache",
+      cache_dir: "%LOCALAPPDATA%\\Voltgeist\\wallpaper-cache",
     };
   },
 
@@ -5348,8 +5350,8 @@ export const backend = {
       return callTauri("export_disconnect_report");
     }
     return {
-      saved_path: "%LOCALAPPDATA%\\X20Ctl\\disconnect-diagnostics-report.txt",
-      content: "X20CTL Controller Disconnect & USB Stability Report (Preview)",
+      saved_path: "%LOCALAPPDATA%\\Voltgeist\\disconnect-diagnostics-report.txt",
+      content: "Voltgeist Controller Disconnect & USB Stability Report (Preview)",
     };
   },
 
@@ -5482,7 +5484,7 @@ export const backend = {
       body: "",
       live_network: online,
       summary: online
-        ? "X20ADMIN Worker HTTPS sync active"
+        ? "Voltgeist API HTTPS sync active"
         : "Offline mode active (signed local cache)",
     };
   },

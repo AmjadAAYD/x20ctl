@@ -1466,7 +1466,7 @@ export function PS5HardwareView({
                 </span>
               </div>
               <div style={{ fontSize: 11.5, color: "rgba(220, 232, 250, 0.82)", lineHeight: 1.48 }}>
-                {slot.display_name} is configured cleanly through X20CTL PC Mode on Windows (buttons, stick/trigger curves, macros, keyboard, mouse, and audio haptics). Nothing is written to controller flash.
+                {slot.display_name} is configured cleanly through Voltgeist PC Mode on Windows (buttons, stick/trigger curves, macros, keyboard, mouse, and audio haptics). Nothing is written to controller flash.
               </div>
             </div>
           )}
@@ -1783,7 +1783,7 @@ export function PS5SetupsView({
     playCue("enter");
     const payload = JSON.stringify(
       {
-        schema: "x20ctl-setup-v2",
+        schema: "voltgeist-setup-v2",
         model: slot.model_id,
         curves: config.curves,
         triggerStopLevel: config.triggerStopLevel,
@@ -1894,7 +1894,7 @@ export function PS5SetupsView({
               </span>
             </div>
             <div style={{ fontSize: 11.5, color: "rgba(202,218,242,0.74)" }}>
-              Persisted automatically at <code>%LocalAppData%\X20Ctl\x20ctl-studio-draft.json</code>.
+              Persisted automatically at <code>%LocalAppData%\Voltgeist\voltgeist-studio-draft.json</code>.
             </div>
             {statusNote && <div style={{ fontSize: 12, color: "#6EE7B7", fontWeight: 600 }}>{statusNote}</div>}
           </div>

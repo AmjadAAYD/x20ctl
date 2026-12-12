@@ -1348,7 +1348,7 @@ export function ScreenPage({ slot, config, variant, onChange, onToggleEco }: Har
                   height="1024"
                   preserveAspectRatio="none"
                 />
-                {/* Pixel-locked bezel frame matching X20Ctl.Zone ScreenWorkbench.cs (x=627, y=113, w=280, h=140, rx=12) */}
+                {/* Pixel-locked bezel frame matching Voltgeist.Zone ScreenWorkbench.cs (x=627, y=113, w=280, h=140, rx=12) */}
                 <rect
                   x="623"
                   y="109"
@@ -1542,7 +1542,7 @@ export function PcModePage({ slot, config, variant, onChange }: HardwarePageProp
                 {driverHealth?.bluetooth_filter_risk ? "HidHide Filter Detected" : "Bluetooth Stack Clean"}
               </div>
               <div style={{ fontSize: 11, color: "rgba(255,255,255,0.68)" }}>
-                X20CTL never auto-installs HidHide. Clean orphan filters and refresh Bluetooth in 1 click.
+                Voltgeist never auto-installs HidHide. Clean orphan filters and refresh Bluetooth in 1 click.
               </div>
               <button
                 type="button"

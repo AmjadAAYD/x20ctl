@@ -13,7 +13,7 @@ interface ThemeRestartModalProps {
 
 /**
  * Enforces an explicit full application restart when switching between
- * X20CTL Classic (V0.027) and Horizon Mode because each interface runs as its own standalone experience.
+ * Voltgeist Classic (V0.027) and Horizon Mode because each interface runs as its own standalone experience.
  */
 export function ThemeRestartModal({
   targetTheme,

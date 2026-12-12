@@ -623,11 +623,11 @@ export function createDefaultWorkspace(modelId: string): GameSirWorkspaceState {
 // ---------------------------------------------------------------------------
 
 function hwStorageKey(modelId: string): string {
-  return `x20ctl.gamesir.hw.v3.${modelId}`;
+  return `voltgeist.gamesir.hw.v3.${modelId}`;
 }
 
 function studioStorageKey(modelId: string): string {
-  return `x20ctl.gamesir.studio.v3.${modelId}`;
+  return `voltgeist.gamesir.studio.v3.${modelId}`;
 }
 
 export function loadGameSirWorkspace(modelId: string): GameSirWorkspaceState {

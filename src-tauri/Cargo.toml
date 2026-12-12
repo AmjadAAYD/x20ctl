@@ -1,11 +1,11 @@
 [package]
-name = "x20ctl"
+name = "voltgeist"
 version = "0.28.0"
 license = "GPL-3.0-or-later"
 edition = "2021"
 
 [lib]
-name = "x20ctl_lib"
+name = "voltgeist_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -15,12 +15,12 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-x20-protocol = { path = "../crates/x20-protocol" }
-x20-transport = { path = "../crates/x20-transport" }
-x20-pcmode = { path = "../crates/x20-pcmode" }
-x20-haptics = { path = "../crates/x20-haptics" }
-x20-community = { path = "../crates/x20-community" }
-x20-agent = { path = "../crates/x20-agent" }
+voltgeist-protocol = { path = "../crates/voltgeist-protocol" }
+voltgeist-transport = { path = "../crates/voltgeist-transport" }
+voltgeist-pcmode = { path = "../crates/voltgeist-pcmode" }
+voltgeist-haptics = { path = "../crates/voltgeist-haptics" }
+voltgeist-community = { path = "../crates/voltgeist-community" }
+voltgeist-agent = { path = "../crates/voltgeist-agent" }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { version = "0.61", features = [

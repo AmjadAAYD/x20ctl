@@ -70,7 +70,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
   const [fbMessage, setFbMessage] = useState("");
   const [fbNotice, setFbNotice] = useState<string | null>(null);
 
-  // Section 2: Classic X20CTL Controller Scan Wizard
+  // Section 2: Classic Voltgeist Controller Scan Wizard
   const [scanController, setScanController] = useState<string>(
     activeSlot?.model_id || "gamesir_g7_pro_8k"
   );
@@ -244,7 +244,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
 
   function buildFullDiagnosticReport(): string {
     return [
-      `## X20CTL Controller Scan Diagnostic Report`,
+      `## Voltgeist Controller Scan Diagnostic Report`,
       `- **Controller:** ${controllerLabel} (${scanController})`,
       `- **Reported Issue:** ${issueLabel}`,
       `- **Hold A (1s) Test:** ${results.aHoldStatus}`,
@@ -385,7 +385,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
         </div>
       </form>
 
-      {/* SECTION 2: Classic X20CTL Controller Scan Wizard */}
+      {/* SECTION 2: Classic Voltgeist Controller Scan Wizard */}
       <div
         data-testid="controller-scan-section"
         className="ps5-gloss-panel"
@@ -399,7 +399,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
           <div>
             <span className="ps5-status-indicator" style={{ fontSize: 11 }}>
-              Interactive Hardware Bench · Classic X20CTL Scan
+              Interactive Hardware Bench · Classic Voltgeist Scan
             </span>
             <h3 style={{ margin: "8px 0 0", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, color: "#FFFFFF" }}>
               Controller Scan &amp; Guided Issue Router
@@ -493,14 +493,14 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
                   Safe Official Firmware Portal ({isGsSelected ? "GameSir" : "EasySMX"})
                 </div>
                 <p style={{ margin: 0, fontSize: 13.5, color: "rgba(214, 228, 244, 0.84)", lineHeight: 1.55 }}>
-                  For your hardware safety, X20CTL permanently blocks OTA firmware writes so it can never brick your controller. Use the official manufacturer updater directly:
+                  For your hardware safety, Voltgeist permanently blocks OTA firmware writes so it can never brick your controller. Use the official manufacturer updater directly:
                 </p>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: "rgba(205, 222, 242, 0.82)", lineHeight: 1.65 }}>
                   {isGsSelected ? (
                     <>
                       <li>Connect your {controllerLabel} via a direct wired USB-C cable to a rear PC port.</li>
                       <li>Open GameSir Nexus (Xbox/G7 series) or GameSir Connect (Cyclone 2 / Tarantula Pro / G7 Pro 8K) to apply verified firmware updates.</li>
-                      <li>Close the official app when finished, then return to X20CTL for live tuning.</li>
+                      <li>Close the official app when finished, then return to Voltgeist for live tuning.</li>
                     </>
                   ) : (
                     <>
@@ -540,7 +540,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
                   Downgrading firmware requires the signed bootloader package from the manufacturer so the controller MCU does not lock out:
                 </p>
                 <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: "rgba(205, 222, 242, 0.84)", lineHeight: 1.7 }}>
-                  <li>Close X20CTL completely (Quit from the system tray so no HID handle is open).</li>
+                  <li>Close Voltgeist completely (Quit from the system tray so no HID handle is open).</li>
                   <li>
                     {isGsSelected
                       ? "Open GameSir Discord / Official Support or GameSir Connect -> Firmware History to download the signed rollback utility for your exact model."
@@ -548,7 +548,7 @@ export function FeedbackSupportPanel({ activeSlot }: { activeSlot: PlayerSlot | 
                   </li>
                   <li>Plug the controller directly into a rear motherboard USB port (never downgrade over Bluetooth or a wireless dongle).</li>
                   <li>Follow the manufacturer bootloader key combo (usually holding View/Menu or Home while plugging USB) and wait until verification succeeds.</li>
-                  <li>Unplug, reconnect normally, and launch X20CTL to confirm the firmware string in Device Info.</li>
+                  <li>Unplug, reconnect normally, and launch Voltgeist to confirm the firmware string in Device Info.</li>
                 </ol>
                 <div>
                   <button

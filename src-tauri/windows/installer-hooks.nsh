@@ -7,7 +7,7 @@
   IfFileExists "$WINDIR\System32\drivers\ViGEmBus.sys" skip_pc_mode
 
   MessageBox MB_YESNO|MB_ICONQUESTION \
-    "Install optional PC Mode virtual gamepad driver (ViGEmBus WHQL)?$\r$\n$\r$\nPC Mode enables software remapping, precision curves, keyboard bindings, and macros on Xbox/Generic and non-native controllers. Bluetooth-safe (never installs HidHide).$\r$\n$\r$\nYou can also install or manage PC Mode anytime inside X20CTL Studio." \
+    "Install optional PC Mode virtual gamepad driver (ViGEmBus WHQL)?$\r$\n$\r$\nPC Mode enables software remapping, precision curves, keyboard bindings, and macros on Xbox/Generic and non-native controllers. Bluetooth-safe (never installs HidHide).$\r$\n$\r$\nYou can also install or manage PC Mode anytime inside Voltgeist Studio." \
     IDNO skip_pc_mode
 
   DetailPrint "Downloading and verifying Microsoft WHQL-signed ViGEmBus 1.22.0..."

@@ -91,7 +91,7 @@ interface PS5SettingsViewProps {
 /**
  * Spatial Horizon Settings:
  * Full-scale console system layer with distinct obsidian-graphite & deep teal-slate atmosphere,
- * spatial depth entrance transition, instant zero-stall tab switches, and original X20CTL credits.
+ * spatial depth entrance transition, instant zero-stall tab switches, and original Voltgeist credits.
  */
 export function PS5SettingsView({
   open,
@@ -139,7 +139,7 @@ export function PS5SettingsView({
   const [apexNoticeOpen, setApexNoticeOpen] = useState(false);
   const [hiddenCount, setHiddenCount] = useState<number>(() => {
     try {
-      const raw = window.localStorage.getItem("x20ctl_hidden_games_v1");
+      const raw = window.localStorage.getItem("voltgeist_hidden_games_v1");
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr.length : 0;
     } catch {
@@ -223,7 +223,7 @@ export function PS5SettingsView({
   function handleRestoreHiddenGames() {
     playCue("enter");
     try {
-      window.localStorage.removeItem("x20ctl_hidden_games_v1");
+      window.localStorage.removeItem("voltgeist_hidden_games_v1");
       window.dispatchEvent(new CustomEvent("x20-hidden-games-updated"));
       setHiddenCount(0);
     } catch {
@@ -282,8 +282,8 @@ export function PS5SettingsView({
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <img
-              src="/brand/x20ctl-icon.png"
-              alt="X20CTL"
+              src="/brand/voltgeist-icon.png"
+              alt="Voltgeist"
               style={{
                 width: 36,
                 height: 36,
@@ -771,7 +771,7 @@ export function PS5SettingsView({
 
                   <HairlineSwitchRow
                     title="Startup Console Wake"
-                    desc="Play the calm twilight console wake animation and warm low-pass chord when X20CTL launches."
+                    desc="Play the calm twilight console wake animation and warm low-pass chord when Voltgeist launches."
                     checked={introAtLaunch}
                     onToggle={onToggleIntroAtLaunch}
                   />
@@ -895,14 +895,14 @@ export function PS5SettingsView({
 
                   <HairlineSwitchRow
                     title="Discord Rich Presence"
-                    desc="Displays X20CTL and your active controller on Discord over local IPC."
+                    desc="Displays Voltgeist and your active controller on Discord over local IPC."
                     checked={discordEnabled && !offlineMode}
                     onToggle={() => onToggleDiscord?.()}
                   />
 
                   <HairlineSwitchRow
                     title="Share Current Game on Discord (800-Game Catalog)"
-                    desc="Automatically detects running games from the 800-game catalog and displays 'Playing <Game>' on Discord. Turn off to hide what game you are playing and only show 'Using X20CTL'."
+                    desc="Automatically detects running games from the 800-game catalog and displays 'Playing <Game>' on Discord. Turn off to hide what game you are playing and only show 'Using Voltgeist'."
                     checked={discordTrackGames}
                     onToggle={() => onToggleDiscordTrackGames?.()}
                   />
@@ -917,7 +917,7 @@ export function PS5SettingsView({
                             : !discordEnabled
                               ? "Rich Presence is currently disabled."
                               : !discordTrackGames
-                                ? "Game tracking is off. Discord only shows that you are using X20CTL."
+                                ? "Game tracking is off. Discord only shows that you are using Voltgeist."
                                 : discordStatus?.detected_game
                                   ? `Live 800-game match detected: ${discordStatus.detected_game}`
                                   : discordStatus?.connected_to_discord
@@ -956,7 +956,7 @@ export function PS5SettingsView({
                         {offlineMode || !discordEnabled
                           ? "Paused"
                           : !discordTrackGames
-                            ? "X20CTL Only"
+                            ? "Voltgeist Only"
                             : discordStatus?.detected_game
                               ? `Playing ${discordStatus.detected_game}`
                               : discordStatus?.connected_to_discord
@@ -977,14 +977,14 @@ export function PS5SettingsView({
                       }}
                     >
                       <img
-                        src="/brand/x20ctl-icon.png"
-                        alt="X20CTL Discord Icon"
+                        src="/brand/voltgeist-icon.png"
+                        alt="Voltgeist Discord Icon"
                         style={{ width: 54, height: 54, borderRadius: 12, flexShrink: 0 }}
                       />
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: 14.5, fontWeight: 700, color: "#FFFFFF" }}>X20CTL</div>
+                        <div style={{ fontSize: 14.5, fontWeight: 700, color: "#FFFFFF" }}>Voltgeist</div>
                         <div style={{ fontSize: 13.5, color: "#E2E8F0", marginTop: 2 }}>
-                          {discordStatus?.details || "Using X20CTL"}
+                          {discordStatus?.details || "Using Voltgeist"}
                         </div>
                         <div style={{ fontSize: 12.5, color: "rgba(186, 204, 224, 0.74)", marginTop: 2 }}>
                           {discordStatus?.state ||
@@ -1002,7 +1002,7 @@ export function PS5SettingsView({
                     <div style={{ minWidth: 260, flex: 1 }}>
                       <div style={{ fontSize: 17, fontWeight: 500, color: "#FFFFFF" }}>Discord Application ID (Optional)</div>
                       <div style={{ fontSize: 14, color: "rgba(195, 214, 226, 0.7)", marginTop: 4 }}>
-                        Leave blank for the built-in X20CTL App ID, or enter your own Discord Developer Portal ID with an x20ctl_logo artwork asset.
+                        Leave blank for the built-in Voltgeist App ID, or enter your own Discord Developer Portal ID with an x20ctl_logo artwork asset.
                       </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -1040,7 +1040,7 @@ export function PS5SettingsView({
 
                   <HairlineSwitchRow
                     title="Quick Tray Popover"
-                    desc="Single left-click on the X20CTL tray icon anchors a compact quick-control blade right above the Windows taskbar and hides automatically when you click away."
+                    desc="Single left-click on the Voltgeist tray icon anchors a compact quick-control blade right above the Windows taskbar and hides automatically when you click away."
                     checked={trayPopoverMode}
                     onToggle={() => onToggleTrayPopoverMode?.()}
                   />
@@ -1061,7 +1061,7 @@ export function PS5SettingsView({
                   <HairlineInfoRow
                     kicker="WINDOWS SHELL INTEGRATION"
                     title="Taskbar Battery Progress & Zero-Friction Tray Clicks"
-                    desc="Left-click on the vibrant X20CTL tray icon opens the compact Quick Tray Popover above the taskbar; Right-click or Double-click opens the Full App directly. When connected, Windows ITaskbarList3 shows a live battery progress overlay directly on the taskbar icon (green healthy, amber <= 35%, red warning <= 20%) and rich hover status."
+                    desc="Left-click on the vibrant Voltgeist tray icon opens the compact Quick Tray Popover above the taskbar; Right-click or Double-click opens the Full App directly. When connected, Windows ITaskbarList3 shows a live battery progress overlay directly on the taskbar icon (green healthy, amber <= 35%, red warning <= 20%) and rich hover status."
                   />
                 </div>
               </>
@@ -1133,7 +1133,7 @@ export function PS5SettingsView({
               <>
                 <SettingsSectionTitle
                   title={tr(language, "updatesTitle")}
-                  subtitle="Checks AmjadAAYD/x20ctl releases on GitHub with SHA-256 verification and safe in-app replacement."
+                  subtitle="Checks AmjadAAYD/voltgeist releases on GitHub with SHA-256 verification and safe in-app replacement."
                 />
                 <div className="hz-hairline-list">
                   <HairlineActionRow
@@ -1229,16 +1229,16 @@ export function PS5SettingsView({
               <>
                 <SettingsSectionTitle
                   title={tr(language, "settings_about")}
-                  subtitle="X20CTL is an independent, open-source controller studio for EasySMX, GameSir, and Generic Xbox controllers. Every change stays local until applied and verified."
+                  subtitle="Voltgeist is an independent, open-source controller studio for EasySMX, GameSir, and Generic Xbox controllers. Every change stays local until applied and verified."
                 />
 
-                {/* Original X20CTL Credits + EasySMX D10 PadLab Research */}
+                {/* Original Voltgeist Credits + EasySMX D10 PadLab Research */}
                 <div className="hz-hairline-list">
                   <HairlineInfoRow
                     kicker="MADE BY"
                     title="Amjad AAYD"
-                    desc="Designs and builds X20CTL."
-                    cta="X20CTL on GitHub"
+                    desc="Designs and builds Voltgeist."
+                    cta="Voltgeist on GitHub"
                     onClick={() => void backend.openExternalUrl(GITHUB_REPO_URL).catch(() => {})}
                   />
                   <HairlineInfoRow
@@ -1249,7 +1249,7 @@ export function PS5SettingsView({
                   <HairlineInfoRow
                     kicker="X10 BLUETOOTH PROTOCOL"
                     title="Edgard (edgardmessias) · EasyGamepad"
-                    desc="Thanks to Edgard for decoding the X10 Bluetooth protocol in EasyGamepad. X20CTL's X10 support is built on his work."
+                    desc="Thanks to Edgard for decoding the X10 Bluetooth protocol in EasyGamepad. Voltgeist's X10 support is built on his work."
                     cta="EasyGamepad"
                     onClick={() => void backend.openExternalUrl("https://github.com/edgardmessias/easygamepad").catch(() => {})}
                   />
@@ -1275,7 +1275,7 @@ export function PS5SettingsView({
                   />
                   <HairlineActionRow
                     title="EasySMX Referral Link (10% Off)"
-                    desc="Get 10% off official EasySMX controllers while supporting X20CTL."
+                    desc="Get 10% off official EasySMX controllers while supporting Voltgeist."
                     cta="Open Store"
                     onClick={() => void backend.openExternalUrl(SUPPORT_REFERRAL_URL).catch(() => {})}
                   />
@@ -1285,7 +1285,7 @@ export function PS5SettingsView({
                   data-testid="about-non-affiliation-disclaimer"
                   style={{ fontSize: 13.5, color: "rgba(182, 204, 218, 0.72)", lineHeight: 1.55 }}
                 >
-                  X20CTL is not affiliated with, endorsed by, or sponsored by EasySMX or GameSir. All product names, logos, and trademarks belong to their respective owners.
+                  Voltgeist is not affiliated with, endorsed by, or sponsored by EasySMX or GameSir. All product names, logos, and trademarks belong to their respective owners.
                 </p>
               </>
             )}

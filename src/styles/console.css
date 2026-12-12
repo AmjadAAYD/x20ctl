@@ -7,7 +7,7 @@
 }
 
 :root {
-  /* X20CTL V0.027 ZoneSurfaces.xaml + Design.xaml exact tokens */
+  /* Voltgeist V0.027 ZoneSurfaces.xaml + Design.xaml exact tokens */
   --zone-backdrop: #080E22;
   --zone-chrome-surface: rgba(14, 24, 52, 0.086);
   --zone-border-default: #26375A;
@@ -861,7 +861,7 @@ html.a11y-high-contrast .ps5-focus-halo {
 
 
 /* ============================================================================
- * X20CTL V0.027 FX.CS CONSOLE MOTION, SPRING PRESS FEEDBACK, POPOVERS & PILLS
+ * Voltgeist V0.027 FX.CS CONSOLE MOTION, SPRING PRESS FEEDBACK, POPOVERS & PILLS
  * ============================================================================ */
 
 /* Clean GPU-friendly button transitions (never shift hover hitboxes or override Framer Motion transforms) */
@@ -973,7 +973,7 @@ button:not(.no-spring):not(:disabled):active {
   color: #ffffff;
 }
 
-/* Traditional X20CTL Rainbow-Ring Coral Support Pill (Image 7 parity) */
+/* Traditional Voltgeist Rainbow-Ring Coral Support Pill (Image 7 parity) */
 .x20-support-wrap {
   padding: 2px;
   border-radius: 999px;

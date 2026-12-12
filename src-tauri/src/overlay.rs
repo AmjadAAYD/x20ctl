@@ -14,9 +14,9 @@ use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize};
-use x20_pcmode::detect_currently_playing_game;
-use x20_protocol::PlayerSlot;
-use x20_transport::{poll_xinput_slot, XInputSnapshot};
+use voltgeist_pcmode::detect_currently_playing_game;
+use voltgeist_protocol::PlayerSlot;
+use voltgeist_transport::{poll_xinput_slot, XInputSnapshot};
 
 use crate::AppStore;
 
@@ -87,13 +87,13 @@ pub struct OverlayManager {
 
 fn overlay_config_path() -> PathBuf {
     let dir = if let Ok(local) = std::env::var("LOCALAPPDATA") {
-        PathBuf::from(local).join("X20Ctl")
+        PathBuf::from(local).join("Voltgeist")
     } else if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME") {
-        PathBuf::from(xdg).join("x20ctl")
+        PathBuf::from(xdg).join("voltgeist")
     } else if let Ok(home) = std::env::var("HOME") {
-        PathBuf::from(home).join(".config").join("x20ctl")
+        PathBuf::from(home).join(".config").join("voltgeist")
     } else {
-        std::env::temp_dir().join("X20Ctl")
+        std::env::temp_dir().join("Voltgeist")
     };
     let _ = fs::create_dir_all(&dir);
     dir.join("overlay-config.json")
@@ -266,7 +266,7 @@ impl OverlayManager {
     pub fn start_game_position_watcher(
         self: &Arc<Self>,
         app: AppHandle,
-        store_state: Arc<Mutex<x20_protocol::AppState>>,
+        store_state: Arc<Mutex<voltgeist_protocol::AppState>>,
     ) {
         // Keep the pre-declared overlay window reusable on Alt+F4 instead of destroying it,
         // and cleanly exit the whole process when the main window is destroyed.

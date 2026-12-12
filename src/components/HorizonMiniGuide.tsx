@@ -71,8 +71,8 @@ const GUIDE_DATA: Record<MiniGuideTopic, GuideMeta> = {
         text: "Move your real sticks to see raw physical input versus curved output in real time, then dial inner deadzone to kill drift.",
       },
       {
-        title: "Share Exact Curves with X20C1 Codes",
-        text: "Copy an X20C1 curve code to share your aim profile with friends or paste a pro curve right into this channel.",
+        title: "Share Exact Curves with VGC1 Codes",
+        text: "Copy a VGC1 curve code to share your aim profile with friends or paste a pro curve right into this channel.",
       },
     ],
   },

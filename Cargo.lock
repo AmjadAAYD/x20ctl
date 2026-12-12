@@ -3889,6 +3889,90 @@ dependencies = [
 ]
 
 [[package]]
+name = "voltgeist"
+version = "0.28.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "voltgeist-agent",
+ "voltgeist-community",
+ "voltgeist-haptics",
+ "voltgeist-pcmode",
+ "voltgeist-protocol",
+ "voltgeist-transport",
+ "windows 0.61.3",
+]
+
+[[package]]
+name = "voltgeist-agent"
+version = "0.28.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "voltgeist-protocol",
+]
+
+[[package]]
+name = "voltgeist-community"
+version = "0.28.0"
+dependencies = [
+ "base64 0.23.1",
+ "getrandom 0.4.3",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "voltgeist-haptics"
+version = "0.28.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "voltgeist-protocol",
+ "voltgeist-transport",
+]
+
+[[package]]
+name = "voltgeist-pcmode"
+version = "0.28.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "vigem-client",
+ "voltgeist-protocol",
+ "voltgeist-transport",
+]
+
+[[package]]
+name = "voltgeist-protocol"
+version = "0.28.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "voltgeist-transport"
+version = "0.28.0"
+dependencies = [
+ "btleplug",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "uuid",
+ "voltgeist-protocol",
+]
+
+[[package]]
 name = "vswhom"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4558,90 +4642,6 @@ dependencies = [
  "libc",
  "once_cell",
  "pkg-config",
-]
-
-[[package]]
-name = "x20-agent"
-version = "0.28.0"
-dependencies = [
- "serde",
- "serde_json",
- "x20-protocol",
-]
-
-[[package]]
-name = "x20-community"
-version = "0.28.0"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.4.3",
- "serde",
- "serde_json",
- "sha2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "x20-haptics"
-version = "0.28.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "x20-protocol",
- "x20-transport",
-]
-
-[[package]]
-name = "x20-pcmode"
-version = "0.28.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "vigem-client",
- "x20-protocol",
- "x20-transport",
-]
-
-[[package]]
-name = "x20-protocol"
-version = "0.28.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "x20-transport"
-version = "0.28.0"
-dependencies = [
- "btleplug",
- "futures",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "uuid",
- "x20-protocol",
-]
-
-[[package]]
-name = "x20ctl"
-version = "0.28.0"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "windows 0.61.3",
- "x20-agent",
- "x20-community",
- "x20-haptics",
- "x20-pcmode",
- "x20-protocol",
- "x20-transport",
 ]
 
 [[package]]

@@ -4,10 +4,10 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use x20_pcmode::detect_live_catalog800_game;
-use x20_protocol::{AppState, ConnectionMode};
+use voltgeist_pcmode::detect_live_catalog800_game;
+use voltgeist_protocol::{AppState, ConnectionMode};
 
-/// Verified X20CTL Discord Application ID (with uploaded `x20ctl_logo` Rich Presence asset).
+/// Verified Voltgeist Discord Application ID (with uploaded `x20ctl_logo` Rich Presence asset).
 /// Users can also override with their own Discord Developer Portal Application ID in Settings.
 pub const DEFAULT_DISCORD_APP_ID: &str = "1578953741091213412";
 
@@ -68,7 +68,7 @@ impl Default for DiscordRpcStatus {
             detected_game: None,
             connected_to_discord: false,
             client_id: DEFAULT_DISCORD_APP_ID.into(),
-            details: "Using X20CTL".into(),
+            details: "Using Voltgeist".into(),
             state: "Controller Studio".into(),
             status_message: "Waiting for Discord desktop client...".into(),
         }
@@ -205,7 +205,7 @@ pub fn format_presence_lines(
     let details = if let Some(game) = shown_game {
         format!("Playing {game}")
     } else {
-        "Using X20CTL".to_string()
+        "Using Voltgeist".to_string()
     };
 
     let extra_count = input
@@ -243,7 +243,7 @@ pub fn format_presence_lines(
             format!("{pad} ({})", input.theme_name)
         }
     } else {
-        format!("X20CTL ({})", input.theme_name)
+        format!("Voltgeist ({})", input.theme_name)
     };
 
     (details, state, small_text)
@@ -263,7 +263,7 @@ pub fn build_set_activity_json(
                 "pid": pid,
                 "activity": null
             },
-            "nonce": format!("x20ctl-clear-{nonce}")
+            "nonce": format!("voltgeist-clear-{nonce}")
         })
         .to_string();
     }
@@ -271,9 +271,9 @@ pub fn build_set_activity_json(
     let (details, state, small_text) = format_presence_lines(input, live_game);
     let pad = input.controller_name.trim();
     let large_text = if !pad.is_empty() {
-        format!("{pad} • X20CTL")
+        format!("{pad} • Voltgeist")
     } else {
-        "X20CTL Controller Studio".to_string()
+        "Voltgeist Controller Studio".to_string()
     };
     serde_json::json!({
         "cmd": "SET_ACTIVITY",
@@ -293,13 +293,13 @@ pub fn build_set_activity_json(
                 },
                 "buttons": [
                     {
-                        "label": "Get X20CTL",
-                        "url": "https://github.com/AmjadAAYD/x20ctl"
+                        "label": "Get Voltgeist",
+                        "url": "https://voltgeist.app"
                     }
                 ]
             }
         },
-        "nonce": format!("x20ctl-{nonce}")
+        "nonce": format!("voltgeist-{nonce}")
     })
     .to_string()
 }
@@ -609,12 +609,12 @@ impl DiscordRpcManager {
 
                     // Live strict 800-game catalog detection (strip base64 art URIs before copying out of AppState!)
                     let live_game: Option<String> = if input.enabled && input.track_games {
-                        let installed: Vec<x20_protocol::GameEntry> = state_bg
+                        let installed: Vec<voltgeist_protocol::GameEntry> = state_bg
                             .lock()
                             .map(|s| {
                                 s.games
                                     .iter()
-                                    .map(|g| x20_protocol::GameEntry {
+                                    .map(|g| voltgeist_protocol::GameEntry {
                                         id: g.id.clone(),
                                         title: g.title.clone(),
                                         platform: g.platform.clone(),
@@ -804,7 +804,7 @@ impl DiscordRpcManager {
                                         st.details = details;
                                         st.state = state;
                                         st.status_message = if !input.track_games {
-                                            "Connected (X20CTL only, game tracking hidden)".into()
+                                            "Connected (Voltgeist only, game tracking hidden)".into()
                                         } else if let Some(ref g) = live_game {
                                             format!("Connected · Tracking {g}")
                                         } else {
@@ -975,13 +975,13 @@ mod tests {
             build_set_activity_json(&input, Some("Rocket League"), 1234, 1_700_000_000, 9);
         assert!(json_str.contains("Playing Rocket League"));
         assert!(json_str.contains("x20ctl_logo"));
-        assert!(json_str.contains("EasySMX X20 Pro • X20CTL"));
-        assert!(json_str.contains("Get X20CTL"));
+        assert!(json_str.contains("EasySMX X20 Pro • Voltgeist"));
+        assert!(json_str.contains("Get Voltgeist"));
     }
 
     #[test]
     fn every_catalog_controller_including_all_gamesir_models_appears_in_discord_presence() {
-        let catalog = x20_protocol::controller_catalog();
+        let catalog = voltgeist_protocol::controller_catalog();
         assert!(catalog.len() >= 14, "expected all EasySMX + GameSir + Generic controllers");
         for required_gamesir in [
             "GameSir G7 Pro 8K",
@@ -1032,7 +1032,7 @@ mod tests {
     }
 
     #[test]
-    fn privacy_mode_hides_game_and_shows_using_x20ctl_only() {
+    fn privacy_mode_hides_game_and_shows_using_voltgeist_only() {
         let input = DiscordPresenceInput {
             enabled: true,
             track_games: false,
@@ -1050,14 +1050,14 @@ mod tests {
         };
         // Even if a live game string were passed, track_games=false must NEVER display it
         let (details, state, _) = format_presence_lines(&input, Some("Rocket League"));
-        assert_eq!(details, "Using X20CTL");
+        assert_eq!(details, "Using Voltgeist");
         assert!(!details.contains("Rocket League"));
         assert!(!state.contains("Rocket League"));
         assert_eq!(state, "EasySMX X20 Pro • 2.4 GHz • 90%");
     }
 
     #[test]
-    fn idle_x20ctl_with_chosen_controller_shows_controller_without_offline_or_profile() {
+    fn idle_voltgeist_with_chosen_controller_shows_controller_without_offline_or_profile() {
         let input = DiscordPresenceInput {
             enabled: true,
             track_games: true,
@@ -1074,7 +1074,7 @@ mod tests {
             theme_name: "Horizon".into(),
         };
         let (details, state, _) = format_presence_lines(&input, None);
-        assert_eq!(details, "Using X20CTL");
+        assert_eq!(details, "Using Voltgeist");
         assert_eq!(state, "GameSir G7 Pro 8K");
         assert!(!state.contains("Offline"));
         assert!(!state.contains("Profile"));
@@ -1101,7 +1101,7 @@ mod tests {
         assert!(json_str.contains("\"activity\":null"));
     }
 
-    fn make_test_app_state(slots: Vec<x20_protocol::PlayerSlot>, active_slot: u8) -> Arc<Mutex<AppState>> {
+    fn make_test_app_state(slots: Vec<voltgeist_protocol::PlayerSlot>, active_slot: u8) -> Arc<Mutex<AppState>> {
         Arc::new(Mutex::new(AppState {
             slots,
             active_slot,
@@ -1116,9 +1116,9 @@ mod tests {
 
     #[test]
     fn explicit_controller_switch_never_reverts_to_connected_easysmx_x20() {
-        let x20_live = x20_protocol::make_slot_with_link(
+        let x20_live = voltgeist_protocol::make_slot_with_link(
             1,
-            x20_protocol::ControllerModelId::X20,
+            voltgeist_protocol::ControllerModelId::X20,
             None,
             ConnectionMode::Dongle24G,
             true,
@@ -1154,18 +1154,18 @@ mod tests {
 
     #[test]
     fn force_sync_from_state_switches_controllers_immediately_and_clears_when_empty() {
-        let x20 = x20_protocol::make_slot_with_link(
+        let x20 = voltgeist_protocol::make_slot_with_link(
             1,
-            x20_protocol::ControllerModelId::X20,
+            voltgeist_protocol::ControllerModelId::X20,
             None,
             ConnectionMode::Dongle24G,
             true,
             None,
             None,
         );
-        let mut cyclone = x20_protocol::make_slot_with_link(
+        let mut cyclone = voltgeist_protocol::make_slot_with_link(
             2,
-            x20_protocol::ControllerModelId::GamesirCyclone2,
+            voltgeist_protocol::ControllerModelId::GamesirCyclone2,
             None,
             ConnectionMode::UsbWired,
             true,
@@ -1202,8 +1202,8 @@ mod tests {
         assert!(small.contains("GameSir Cyclone 2 + EasySMX X20"));
 
         // Payload signature changes between X20 and Cyclone 2, preventing stale Discord caching
-        let sig_old = compute_payload_signature(DEFAULT_DISCORD_APP_ID, &old_input, "Using X20CTL", "EasySMX X20 • 2.4 GHz", "EasySMX X20 (Horizon)", 100);
-        let sig_new = compute_payload_signature(DEFAULT_DISCORD_APP_ID, &switched, "Using X20CTL", &s_line, &small, 100);
+        let sig_old = compute_payload_signature(DEFAULT_DISCORD_APP_ID, &old_input, "Using Voltgeist", "EasySMX X20 • 2.4 GHz", "EasySMX X20 (Horizon)", 100);
+        let sig_new = compute_payload_signature(DEFAULT_DISCORD_APP_ID, &switched, "Using Voltgeist", &s_line, &small, 100);
         assert_ne!(sig_old, sig_new);
 
         // Removing all controllers clears Discord line cleanly back to Controller Studio

@@ -8,7 +8,7 @@ interface UpdateBannerProps {
 
 /**
  * Slim top-center notched trapezoid update tab matching the user's requested shape
- * from the X20CTL V0.027 reference screenshot.
+ * from the Voltgeist V0.027 reference screenshot.
  */
 export function UpdateBanner({
   release,

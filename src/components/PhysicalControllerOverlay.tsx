@@ -167,7 +167,7 @@ interface PhysicalControllerOverlayProps {
 
 /**
  * Renders the real controller photograph overlaid with exact 1536x1024 SVG physical button
- * and paddle geometry from X20CTL V0.027 control-shapes.json (including X20 Pro M1-M6).
+ * and paddle geometry from Voltgeist V0.027 control-shapes.json (including X20 Pro M1-M6).
  */
 export function PhysicalControllerOverlay({
   modelId,

@@ -63,7 +63,7 @@ import { HorizonSupportWidget } from "./ps5/HorizonSupportWidget";
 
 export type PS5Section = "games" | "controllers" | "studio" | "community";
 
-export const HIDDEN_GAMES_STORAGE_KEY = "x20ctl_hidden_games_v1";
+export const HIDDEN_GAMES_STORAGE_KEY = "voltgeist_hidden_games_v1";
 
 function loadHiddenGameIds(): string[] {
   if (typeof window === "undefined") return [];
@@ -952,7 +952,7 @@ export function PS5ThemeShell({
             type="button"
             data-testid="horizon-brand-logo"
             onClick={() => onSelectSection("games")}
-            title="X20CTL Home"
+            title="Voltgeist Home"
             style={{
               width: 38,
               height: 38,
@@ -969,8 +969,8 @@ export function PS5ThemeShell({
             }}
           >
             <img
-              src="/brand/x20ctl-icon.png"
-              alt="X20CTL"
+              src="/brand/voltgeist-icon.png"
+              alt="Voltgeist"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           </button>
@@ -2065,7 +2065,7 @@ export function PS5ThemeShell({
                   ...(commandQuery.trim().length > 0
                     ? [
                         {
-                          label: `Ask Agent XCTL: "${commandQuery.trim()}"`,
+                          label: `Ask Voltgeist: "${commandQuery.trim()}"`,
                           run: () => {
                             setAgentInitialPrompt(commandQuery.trim());
                             setControlCenterRequestedDock("agent");
@@ -2075,7 +2075,7 @@ export function PS5ThemeShell({
                       ]
                     : []),
                   {
-                    label: "Open Agent XCTL (Control Center Pop-Up)",
+                    label: "Open Voltgeist (Control Center Pop-Up)",
                     run: () => {
                       setControlCenterRequestedDock("agent");
                       setControlCenterOpen(true);

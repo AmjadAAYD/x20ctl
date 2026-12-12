@@ -4,8 +4,8 @@ import { playCue } from "../audio";
 
 export const SUPPORT_KOFI_URL = "https://ko-fi.com/x20ctl";
 export const SUPPORT_REFERRAL_URL = "https://www.easysmx.com/?ref=X20CTL";
-export const GITHUB_REPO_URL = "https://github.com/AmjadAAYD/x20ctl";
-export const GITHUB_ISSUES_URL = "https://github.com/AmjadAAYD/x20ctl/issues/new";
+export const GITHUB_REPO_URL = "https://github.com/AmjadAAYD/voltgeist";
+export const GITHUB_ISSUES_URL = "https://github.com/AmjadAAYD/voltgeist/issues/new";
 
 interface SupportPopoverProps {
   onClose: () => void;
@@ -84,7 +84,7 @@ export function SupportPopover({ onClose, style }: SupportPopoverProps) {
             Buy Me a Coffee (Ko-fi)
           </div>
           <div style={{ fontSize: 12.5, color: "#9BB0CC", marginTop: 2 }}>
-            Support X20CTL development
+            Support Voltgeist development
           </div>
         </div>
       </button>

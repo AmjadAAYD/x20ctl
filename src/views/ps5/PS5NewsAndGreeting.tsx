@@ -19,7 +19,7 @@ import {
   SUPPORT_REFERRAL_URL,
 } from "../../components/SupportPopover";
 
-const SESSION_PHRASE_SEED_KEY = "x20ctl_session_phrase_seed_v2";
+const SESSION_PHRASE_SEED_KEY = "voltgeist_session_phrase_seed_v2";
 
 function getLaunchPhraseSeed(): number {
   if (typeof window === "undefined") return 0;
@@ -254,7 +254,7 @@ export function HorizonRainmeterGreeting({
         {weekdayUpper}
       </div>
 
-      {/* Line 3: FULL FOCUS TONIGHT, @AMJADXCTL */}
+      {/* Line 3: FULL FOCUS TONIGHT, @VOLTGEIST */}
       <div
         style={{
           marginTop: 2,
@@ -675,7 +675,7 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
           kind: p.imageUrl ? "image" : "announcement",
           tag: formatTagCase(p.tag || "Creator Note"),
           title: p.title,
-          subtitle: p.subtitle || p.body || "Support X20CTL development",
+          subtitle: p.subtitle || p.body || "Support Voltgeist development",
           body: p.body,
           imageUrl: p.imageUrl || undefined,
           linkUrl: p.linkUrl || undefined,
@@ -691,7 +691,7 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
           tag: "Ko-fi",
           meta: "Direct Support",
           title: "Buy Me a Coffee on Ko-fi",
-          subtitle: "X20CTL is 100% free and built independently. Back future updates on ko-fi.com/x20ctl.",
+          subtitle: "Voltgeist is 100% free and built independently. Back future updates on Ko-fi.",
           linkUrl: SUPPORT_KOFI_URL,
           accent: "#FB7185",
         },
@@ -702,7 +702,7 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
           tag: "10% Off",
           meta: "EasySMX Referral",
           title: "Save 10% on EasySMX Controllers",
-          subtitle: "Use the X20CTL referral link for 10% off EasySMX gear while supporting the project.",
+          subtitle: "Use the Voltgeist referral link for 10% off EasySMX gear while supporting the project.",
           linkUrl: SUPPORT_REFERRAL_URL,
           accent: "#34D399",
         },
@@ -712,8 +712,8 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
           supportIcon: "github",
           tag: "Open Source",
           meta: "Free Support",
-          title: "Star X20CTL on GitHub",
-          subtitle: "Drop a star or share X20CTL with friends to help more players discover it.",
+          title: "Star Voltgeist on GitHub",
+          subtitle: "Drop a star or share Voltgeist with friends to help more players discover it.",
           linkUrl: GITHUB_REPO_URL,
           accent: "#7DD3FC",
         }
@@ -750,10 +750,10 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
     if (list.length < 3) {
       const relTitle = updateInfo?.available
         ? `Update ${updateInfo.available.version} Available`
-        : "X20CTL v0.27 Active Build";
+        : "Voltgeist v0.27 Active Build";
       const relBody = updateInfo?.available
         ? updateInfo.available.changelog
-        : "5-World WebGL2 Living Atmosphere, live BLE 4-level battery telemetry, global Xbox/Home Console Mode, and offline Agent XCTL Phrasebook.";
+        : "5-World WebGL2 Living Atmosphere, live BLE 4-level battery telemetry, global Xbox/Home Console Mode, and offline Voltgeist Phrasebook.";
       list.push({
         id: "build-changelog",
         kind: "changelog",
@@ -889,7 +889,7 @@ export const HorizonNewsHub = memo(function HorizonNewsHub({
 
           {/* Subtle Live Dot Indicator */}
           <span
-            title="Auto-synced live with X20CTL Newsroom"
+            title="Auto-synced live with Voltgeist Newsroom"
             style={{
               width: 6,
               height: 6,

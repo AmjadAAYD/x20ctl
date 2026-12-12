@@ -256,7 +256,7 @@ export function CurvesPage({ slot, config, variant, onChange, onApplyConfig }: C
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(code).catch(() => {});
     }
-    setShareNote(`Copied X20C1 code (${code.slice(0, 18)}...)`);
+    setShareNote(`Copied VGC1 code (${code.slice(0, 18)}...)`);
   }
 
   const samplePoints: string[] = [];
@@ -689,7 +689,7 @@ export function CurvesPage({ slot, config, variant, onChange, onApplyConfig }: C
             <div>
               <div style={{ fontSize: 12.5, fontWeight: 700, color: "#FFFFFF" }}>Analog Studio</div>
               <div style={{ fontSize: 10.5, color: "#9BB0CC" }}>
-                10-pt splines · Gate morph · Rapid-trigger · SOCD · X20C1 codes
+                10-pt splines · Gate morph · Rapid-trigger · SOCD · VGC1 codes
               </div>
             </div>
             <button
