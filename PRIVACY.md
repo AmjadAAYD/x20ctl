@@ -2,6 +2,10 @@
 
 Voltgeist is **local first**: it requires no account, collects zero background telemetry, and stores your controller setups, drafts, and diagnostic logs on your own device.
 
+## Website and Workshop
+
+The main site remembers the last opening controller image in local storage. The LCD editor creates PNG and GIF files in your browser. Cloudflare handles web traffic and request protection. Downloads go to GitHub, which provides aggregate release file counts. The website displays public Workshop handles, badge information and published work. Joining is optional. Avoid sharing personal information in public submissions. The owner area uses Cloudflare Access.
+
 ## What stays on your computer
 
 - **Setups, drafts & PC Mode profiles:** Button assignments, stick and trigger curves, macros, RGB lighting presets, keyboard/mouse bindings, vibration calibration, and preferences stay locally in `%LocalAppData%\Voltgeist` on Windows or `~/.config/voltgeist` / `~/.local/share/voltgeist` on Linux.

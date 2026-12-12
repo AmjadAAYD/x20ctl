@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: FAQ & Quick Answers
-    url: https://github.com/AmjadAAYD/voltgeist/blob/main/docs/FAQ.md
+    url: https://faq.voltgeist.app/
     about: Answers on open-source safety, SmartScreen, EasySMX, GameSir, Xbox, PC Mode, and Linux
   - name: Troubleshooting Guide
     url: https://github.com/AmjadAAYD/voltgeist/blob/main/IF-YOUR-CONTROLLER-ISNT-WORKING.md

@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://ko-fi.com/x20ctl"><img src="https://img.shields.io/badge/Support-Ko--fi-E11D48?style=flat-square&logo=kofi&logoColor=white" alt="Support on Ko-fi" /></a>
-  <a href="https://www.easysmx.com/?ref=X20CTL"><img src="https://img.shields.io/badge/Shop-EasySMX%20(?ref%3DVoltgeist)-059669?style=flat-square" alt="EasySMX Referral" /></a>
+  <a href="https://www.easysmx.com/?ref=X20CTL"><img src="https://img.shields.io/badge/Shop-EasySMX%20(?ref%3DX20CTL)-059669?style=flat-square" alt="EasySMX Referral" /></a>
   <a href="https://x.com/AmjadCTL"><img src="https://img.shields.io/badge/Updates-%40AmjadCTL-09090B?style=flat-square&logo=x&logoColor=white" alt="Follow @AmjadCTL on X" /></a>
 </p>
 
@@ -27,7 +27,7 @@
   <a href="#core-capabilities"><strong>Capabilities</strong></a> &nbsp;|&nbsp;
   <a href="#installation"><strong>Install</strong></a> &nbsp;|&nbsp;
   <a href="#building-from-source"><strong>Build</strong></a> &nbsp;|&nbsp;
-  <a href="docs/FAQ.md"><strong>FAQ</strong></a> &nbsp;|&nbsp;
+  <a href="https://faq.voltgeist.app/"><strong>FAQ</strong></a> &nbsp;|&nbsp;
   <a href="IF-YOUR-CONTROLLER-ISNT-WORKING.md"><strong>Troubleshooting</strong></a> &nbsp;|&nbsp;
   <a href="CHANGELOG.md"><strong>Changelog</strong></a>
 </p>
@@ -274,6 +274,8 @@ npm run tauri build
 ---
 
 ## Credits &amp; Acknowledgments
+
+Thanks to [Monratis](https://github.com/Monratis), [SalimKr](https://github.com/SalimKr), [SpookyyQ](https://github.com/SpookyyQ) and the players who tested and documented controller behavior. Browse [community work](https://workshop.voltgeist.app/). Purchases through the EasySMX referral link may earn the maintainer a commission.
 
 - **Amjad AAYD**: Creator and maintainer of Voltgeist.
 - **Kiin &amp; Team EasySMX**: Special thanks for providing an EasySMX X20 Pro controller for direct hardware testing ([Shop EasySMX with `?ref=X20CTL`](https://www.easysmx.com/?ref=X20CTL)).

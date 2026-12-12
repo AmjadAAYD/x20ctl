@@ -1,17 +1,10 @@
 # Frequently Asked Questions (FAQ)
 
-## Is Voltgeist a virus? Why did Windows SmartScreen warn me?
+[Search the complete FAQ](https://faq.voltgeist.app/) · [Installation](../README.plain.md#installation) · [Workshop](https://workshop.voltgeist.app/)
 
-**No. Voltgeist is 100% open-source, local-first software licensed under GPL-3.0.**
+## Why did Windows SmartScreen warn me?
 
-Windows Defender SmartScreen shows an *"Unknown publisher"* warning on almost every independent open-source Windows executable that does not pay annually for an Extended Validation (EV) code-signing certificate. That prompt means *"this binary is new or unsigned"*, not that malware was detected.
-
-You can verify Voltgeist yourself:
-
-1. **Full source code is public** right here in [`AmjadAAYD/voltgeist`](https://github.com/AmjadAAYD/voltgeist) (Rust backend + React/TypeScript UI).
-2. **Reproducible CI builds & checksums:** Every official release is built from source by GitHub Actions (`.github/workflows/release.yml`) and published with `SHA256SUMS.txt`.
-3. **Standard-user app:** Voltgeist does not require permanent administrator privileges, never injects into game processes, never flashes firmware, and never installs HidHide.
-4. **Build it yourself:** Anyone can clone the repo and run `cargo test --workspace` and `npm run tauri build` locally.
+Stop and check the publisher, source and release tag. Compare the SHA-256 hash with the matching checksum published for that package. A matching hash cannot guarantee safety. If you are unsure, leave the file unopened and ask in [Discussions](https://github.com/AmjadAAYD/voltgeist/discussions).
 
 ## Which controllers are supported?
 

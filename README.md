@@ -2,11 +2,24 @@
 
 # Voltgeist
 
-Tune sticks and triggers, remap buttons and save per-game profiles for EasySMX, GameSir and Xbox controllers. Available for Windows and Linux.
+Tune sticks and triggers, remap buttons and save game profiles for EasySMX, GameSir and Xbox controllers. Free and open source for Windows and Linux.
 
-[Download Voltgeist](https://voltgeist.app/#download) · [Supported hardware](https://voltgeist.app/#controllers) · [Installation and usage](README.plain.md) · [Upgrade guide](UPGRADING.md)
+[Download Voltgeist](https://voltgeist.app/#download) · [Controller lineup](https://voltgeist.app/#controllers) · [FAQ](https://faq.voltgeist.app/) · [Community Workshop](https://workshop.voltgeist.app/) · [Upgrade guide](UPGRADING.md)
 
-Earlier builds carry the X20CTL name. Your sharing codes and backups still work.
+[![Release asset downloads](https://img.shields.io/github/downloads/AmjadAAYD/voltgeist/total?style=flat-square&label=release%20downloads&color=6633ed)](https://github.com/AmjadAAYD/voltgeist/releases)
+
+## Get started
+
+1. Choose Windows or Linux in the [download chooser](https://voltgeist.app/#download). The release page lists checksums and package sizes. Historical builds still carry the X20CTL name.
+2. Open Studio and connect your controller. To explore first, choose **Add Controller** and **Assign Offline**. See [installation and usage](README.plain.md).
+3. Try the [stick response preview](https://voltgeist.app/#curves) or design a [160 × 80 screen animation](https://voltgeist.app/#display) for the EasySMX X20 Pro.
+4. Browse [community setups](https://workshop.voltgeist.app/) or claim a handle in the desktop app to share your own.
+
+## Behind the project
+
+I’m Amjad AAYD, an independent data scientist and controller owner. Voltgeist started as a spare-time project, inspired by the people sharing their findings in r/EasySMX and r/GameSir. [Read the story and credits](https://voltgeist.app/#about).
+
+If Voltgeist helps you, a star makes it easier for other players to find. You can also [support development on Ko-fi](https://ko-fi.com/x20ctl) or [shop EasySMX](https://www.easysmx.com/?ref=X20CTL). I may earn a commission on qualifying purchases through the EasySMX link.
 
 <details>
 <summary><strong>V0.028 Release Highlights &amp; Build Verification</strong></summary>
