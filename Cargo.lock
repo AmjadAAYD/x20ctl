@@ -3902,7 +3902,7 @@ dependencies = [
  "voltgeist-pcmode",
  "voltgeist-protocol",
  "voltgeist-transport",
- "windows 0.61.3",
+ "windows 0.62.2",
 ]
 
 [[package]]
