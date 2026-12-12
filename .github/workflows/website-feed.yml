@@ -1,0 +1,73 @@
+name: Website release feed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  release:
+    types: [published, edited, deleted, unpublished, released, prereleased]
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: website-release-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository_id == '1329215309' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send published releases to Voltgeist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto'
+          const started = Date.now()
+          const base = 'https://api.github.com/repositories/1329215309/releases'
+          async function read(path) {
+            const response = await fetch(base + path, {
+              headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json'},
+              redirect: 'error'
+            })
+            if (!response.ok) throw Error('Release query failed with ' + response.status)
+            return response.json()
+          }
+          function slim({id,draft,prerelease,tag_name,html_url,published_at,body,assets}, notes) {
+            return {id,draft,prerelease,tag_name,html_url,published_at,
+              body: notes ? (body || '').slice(0,24000) : '',
+              assets: assets.map(({id,state,name,size,browser_download_url,download_count,digest}) =>
+                ({id,state,name,size,browser_download_url,download_count,digest}))}
+          }
+          const latest = slim(await read('/latest'), true)
+          const rows = []
+          for (let page = 1; page <= 30; page++) {
+            const batch = await read('?per_page=100&page=' + page)
+            for (const r of batch) {
+              if (!r.draft && r.published_at) rows.push(slim(r, r.prerelease))
+            }
+            if (batch.length < 100) break
+            if (page === 30) throw Error('Incomplete pagination')
+          }
+          const body = JSON.stringify({started,latest,rows})
+          const endpoint = 'https://voltgeist.app/api/release-sync'
+          const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL)
+          url.searchParams.set('audience', endpoint + '/' + createHash('sha256').update(body).digest('hex'))
+          const token = await fetch(url, {
+            headers: {Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},
+            redirect: 'error'
+          })
+          if (!token.ok) throw Error('OIDC request failed with ' + token.status)
+          const {value} = await token.json()
+          console.log('::add-mask::' + value)
+          const result = await fetch(endpoint, {method: 'POST', body, redirect: 'error',
+            headers: {'Content-Type':'application/json', Authorization:'Bearer ' + value}})
+          if (!result.ok) throw Error('Website sync returned ' + result.status)
+          console.log('Website sync', result.status, rows.length, 'releases', latest.tag_name)
+          JS
