@@ -184,7 +184,7 @@ jobs:
           ref: ${{ env.TAG }}
 
       - name: Download all release artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
